@@ -83,7 +83,7 @@ class CombatUtilities {
                 targetEvasionRating = target.combatDetails.magicEvasionRating;
                 break;
             case "/combat_styles/dragonbreath":
-                sourceAccuracyRating = 10 + source.combatDetails.defenseLevel;
+                sourceAccuracyRating = 10 + source.combatDetails.attackLevel;
                 sourceAutoAttackMaxDamage = 10 + source.combatDetails.attackLevel;
                 targetEvasionRating = 10 + target.combatDetails.defenseLevel;
                 break;
