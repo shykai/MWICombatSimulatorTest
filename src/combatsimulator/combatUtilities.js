@@ -146,6 +146,8 @@ class CombatUtilities {
                 sourceResistance = source.combatDetails.totalOverallResistance;
                 sourcePenetration = 0;
                 targetResistance = target.combatDetails.totalOverallResistance;
+                let overallResistanceBuffBoost = target.getBuffBoost("/buff_types/dragonbreath_resistance");
+                targetResistance += overallResistanceBuffBoost.flatBoost;
                 targetThornPower = 0; 
                 targetPenetration = 0;
                 thornType = "";
@@ -230,7 +232,7 @@ class CombatUtilities {
 
             let penetratedTargetResistance = targetResistance;
 
-            let totalPenetration = sourcePenetration + source.combatDetails.combatStats.shatter;
+            let totalPenetration = sourcePenetration + (isCrit ? source.combatDetails.combatStats.shatter : 0);
 
             if (totalPenetration > 0 && targetResistance > 0) {
                 penetratedTargetResistance = targetResistance / (1 + totalPenetration);
@@ -250,14 +252,15 @@ class CombatUtilities {
             }
         }
 
-        let targetCritChance = target.combatDetails.combatStats.criticalRate;
+        let targetCritChance = target.combatDetails.combatStats.criticalRate; // TODO ranged or not?
         let targetCritDamage = target.combatDetails.combatStats.criticalDamage;
 
         if (targetThornPower > 0.0 && targetResistance > -99.0) {
-            let penetratedSourceResistance = sourceResistance
+            let thornsIsCrit = targetCritChance > Math.random();
 
+            let penetratedSourceResistance = sourceResistance;
             if (sourceResistance > 0) {
-                penetratedSourceResistance = sourceResistance / (1 + targetPenetration);
+                penetratedSourceResistance = sourceResistance / (1 + targetPenetration + (thornsIsCrit ? target.combatDetails.combatStats.shatter : 0));
             }
 
             let sourceDamageTakenRatio = 100.0 / (100 + penetratedSourceResistance);
@@ -275,7 +278,7 @@ class CombatUtilities {
                 * (1.0 + targetResistance / 100.0)
                 * targetThornPower;
 
-            if (targetCritChance > Math.random()) {
+            if (thornsIsCrit) {
                 thornsMaxDamage *= (1 + targetCritDamage);
                 thornsMinDamage = thornsMaxDamage;
             }
@@ -295,9 +298,11 @@ class CombatUtilities {
                 (Math.pow(target.combatDetails.smashAccuracyRating, 1.4) + Math.pow(source.combatDetails.smashEvasionRating, 1.4));
 
             if (retaliationHitChance > Math.random()) {
+                let retaliationIsCrit = targetCritChance > Math.random();
+
                 let sourceEffectiveArmor = source.combatDetails.totalArmor;
                 if (sourceEffectiveArmor > 0) {
-                    sourceEffectiveArmor = sourceEffectiveArmor / (1.0 + target.combatDetails.combatStats.armorPenetration);
+                    sourceEffectiveArmor = sourceEffectiveArmor / (1.0 + target.combatDetails.combatStats.armorPenetration + (retaliationIsCrit ? target.combatDetails.combatStats.shatter : 0));
                 }
 
                 let sourceDamageTakenRatio = 100.0 / (100.0 + sourceEffectiveArmor);
@@ -316,7 +321,7 @@ class CombatUtilities {
                 let retaliationMinDamage = retaliationDamageMultiplier * target.combatDetails.combatStats.retaliation * premitigatedDamage;
                 let retaliationMaxDamage = retaliationDamageMultiplier * target.combatDetails.combatStats.retaliation * (target.combatDetails.defensiveMaxDamage + premitigatedDamage);
 
-                if (targetCritChance > Math.random()) {
+                if (retaliationIsCrit) {
                     retaliationMaxDamage *= (1 + targetCritDamage);
                     retaliationMinDamage = retaliationMaxDamage;
                 }
