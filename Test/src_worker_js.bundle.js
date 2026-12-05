@@ -2981,7 +2981,7 @@ class CombatUtilities {
                 break;
             case "/damage_types/water":
                 sourceDamageMultiplier = 1 + source.combatDetails.combatStats.waterAmplify;
-                targetDamageMultiplier = 1 + target.com.combatDetails.combatStats.waterAmplify;
+                targetDamageMultiplier = 1 + target.combatDetails.combatStats.waterAmplify;
                 sourceResistance = source.combatDetails.totalWaterResistance;
                 sourcePenetration = source.combatDetails.combatStats.waterPenetration;
                 targetResistance = target.combatDetails.totalWaterResistance;
@@ -3135,10 +3135,10 @@ class CombatUtilities {
 
             let targetTaskDamageMultiplier = 1.0 + target.combatDetails.combatStats.taskDamage;
             let sourceDamageTakenMultiplier = 1.0 + source.combatDetails.totalDamageTaken;
-            let targetDamageMultiplier = targetTaskDamageMultiplier * sourceDamageTakenMultiplier * targetDamageMultiplier;
+            let targetDamageDoneMultiplier = targetTaskDamageMultiplier * sourceDamageTakenMultiplier * targetDamageMultiplier;
 
             let thornsMinDamage = 1;
-            let thornsMaxDamage = targetDamageMultiplier
+            let thornsMaxDamage = targetDamageDoneMultiplier
                 * target.combatDetails.defensiveMaxDamage
                 * (1.0 + targetResistance / 100.0)
                 * targetThornPower;
