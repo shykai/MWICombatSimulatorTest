@@ -141,6 +141,7 @@ class Ability {
         this.cooldownDuration = gameAbility.cooldownDuration;
         this.castDuration = gameAbility.castDuration;
         this.isSpecialAbility = gameAbility.isSpecialAbility;
+        this.isCharged = gameAbility.isCharged;
 
         this.abilityEffects = [];
 
@@ -1788,7 +1789,7 @@ class Trigger {
                 return source.isBlinded || source.blindExpireTime == currentTime;
             case "/combat_trigger_conditions/silence_status":
                 return source.isSilenced || source.silenceExpireTime == currentTime;
-            case "/combat_trigger_conditions/charged_status":
+            case "/combat_trigger_conditions/charging_status":
                 return source.isCharged;
             default:
                 throw new Error("Unknown conditionHrid in trigger: " + this.conditionHrid);
