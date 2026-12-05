@@ -124,6 +124,7 @@ class Ability {
         this.cooldownDuration = gameAbility.cooldownDuration;
         this.castDuration = gameAbility.castDuration;
         this.isSpecialAbility = gameAbility.isSpecialAbility;
+        this.isCharged = gameAbility.isCharged;
 
         this.abilityEffects = [];
 
