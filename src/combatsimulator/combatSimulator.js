@@ -16,6 +16,7 @@ import CurseExpirationEvent from "./events/curseExpirationEvent";
 import WeakenExpirationEvent from "./events/weakenExpirationEvent";
 import FortifyExpirationEvent from "./events/fortifyExpirationEvent";
 import FuryExpirationEvent from "./events/furyExpirationEvent";
+import ProvokeExposeExpirationEvent from "./events/provokeExposeExpirationEvent";
 import EnrageTickEvent from "./events/enrageTickEvent";
 import SimResult from "./simResult";
 import AbilityCastEndEvent from "./events/abilityCastEndEvent";
@@ -316,6 +317,9 @@ class CombatSimulator extends EventTarget {
                 break;
             case FuryExpirationEvent.type:
                 this.processFuryExpirationEvent(event);
+                break;
+            case ProvokeExposeExpirationEvent.type:
+                this.processProvokeExposeExpirationEvent(event);
                 break;
             case EnrageTickEvent.type:
                 this.processEnrageTickEvent(event);
@@ -1005,7 +1009,11 @@ class CombatSimulator extends EventTarget {
 
     processFuryExpirationEvent(event) {
         event.source.removeExpiredBuffs(this.simulationTime);
-        console.log("Fury Timeout");
+        // console.log("Fury Timeout");
+    }
+
+    processProvokeExposeExpirationEvent(event) {
+        event.source.removeExpiredBuffs(this.simulationTime);
     }
 
     processEnrageTickEvent(event) {
@@ -1194,6 +1202,9 @@ class CombatSimulator extends EventTarget {
     }
 
     tryUseAbility(source, ability) {
+        if (ability.isCharged) {
+            source.isCharged = false;
+        }
 
         if (!this.canUseAbility(source, ability, true)) {
             // console.log("Falseeeeeee");
@@ -1339,7 +1350,16 @@ class CombatSimulator extends EventTarget {
         }
 
         for (const buff of abilityEffect.buffs) {
-            source.addBuff(buff, this.simulationTime);
+            if (buff.isPerDamageDealt) {
+                if (source.lastDamageDone == 0) {
+                    continue;
+                }
+                const currentBuff = structuredClone(buff);
+                currentBuff.flatBoost = source.lastDamageDone * currentBuff.flatBoost;
+                source.addBuff(currentBuff, this.simulationTime);
+            } else {
+                source.addBuff(buff, this.simulationTime);
+            }
             // console.log("Added buff:", abilityEffect.buff);
             let checkBuffExpirationEvent = new CheckBuffExpirationEvent(this.simulationTime + buff.duration, source);
             this.eventQueue.addEvent(checkBuffExpirationEvent);
@@ -1451,6 +1471,8 @@ class CombatSimulator extends EventTarget {
                     this.addToWipeLogs(log);
                 }
 
+                source.lastDamageDone = attackResult.damageDone;
+
                 if (attackResult.hpDrain > 0) {
                     this.simResult.addHitpointsGained(source, ability.hrid, attackResult.hpDrain);
                 }
@@ -1480,6 +1502,7 @@ class CombatSimulator extends EventTarget {
 
                 if (attackResult.didHit && abilityEffect.stunChance > 0 && Math.random() < (abilityEffect.stunChance * 100 / (100 + target.combatDetails.combatStats.tenacity))) {
                     target.isStunned = true;
+                    target.isCharged = false;
                     target.stunExpireTime = this.simulationTime + abilityEffect.stunDuration;
                     this.eventQueue.clearMatching((event) => (event.type == AutoAttackEvent.type || event.type == AbilityCastEndEvent.type || event.type == StunExpirationEvent.type) && event.source == target);
                     let stunExpirationEvent = new StunExpirationEvent(target.stunExpireTime, target);
@@ -1500,6 +1523,7 @@ class CombatSimulator extends EventTarget {
 
                 if (attackResult.didHit && abilityEffect.silenceChance > 0 && Math.random() < (abilityEffect.silenceChance * 100 / (100 + target.combatDetails.combatStats.tenacity))) {
                     target.isSilenced = true;
+                    target.isCharged = false;
                     target.silenceExpireTime = this.simulationTime + abilityEffect.silenceDuration;
                     this.eventQueue.clearMatching((event) => event.type == SilenceExpirationEvent.type && event.source == target)
                     if (this.eventQueue.clearMatching((event) => event.type == AbilityCastEndEvent.type && event.source == target)) {
@@ -1611,6 +1635,15 @@ class CombatSimulator extends EventTarget {
                     this.processFortifyEffect(target);
                 }
 
+
+                if (attackResult.didHit) {
+                    let provokeExposeBuffBoost = target.getBuffBoost("/buff_types/expose");
+                    if (provokeExposeBuffBoost.ratioBoost > 0) {
+                        const provokeExposeRatio = Math.min(.5, target.combatDetails.totalOverallResistance * provokeExposeBuffBoost.ratioBoost);
+                        this.processProvokeExposeEffect(source, provokeExposeRatio);
+                    }
+                }
+
                 this.simResult.addAttack(
                     source,
                     target,
@@ -1695,6 +1728,36 @@ class CombatSimulator extends EventTarget {
         );
 
         this.eventQueue.addEvent(fortifyExpirationEvent);
+    }
+
+    processProvokeExposeEffect(source, provokeExposeRatioBoost) {
+        const provokeExposeExpireTime = 6 * ONE_SECOND;
+
+        this.eventQueue.clearMatching((event) => event.type == ProvokeExposeExpirationEvent.type && event.source == source);
+        let provokeExposeExpirationEvent = new ProvokeExposeExpirationEvent(this.simulationTime + provokeExposeExpireTime, source);
+
+        const provokeExposeBuffTypes = [
+            "/buff_types/armor",
+            "/buff_types/fire_resistance",
+            "/buff_types/nature_resistance",
+            "/buff_types/water_resistance",
+        ];
+
+        source.addBuffs(
+            provokeExposeBuffTypes.map((typeHrid) => ({
+                "uniqueHrid": "/buff_uniques/provoke_expose" + typeHrid.replace("/buff_types/", "_"),
+                "typeHrid": typeHrid,
+                "ratioBoost": -1 * provokeExposeRatioBoost,
+                "ratioBoostLevelBonus": 0,
+                "flatBoost": 0,
+                "flatBoostLevelBonus": 0,
+                "startTime": "0001-01-01T00:00:00Z",
+                "duration": provokeExposeExpireTime
+            })),
+            this.simulationTime
+        );
+
+        this.eventQueue.addEvent(provokeExposeExpirationEvent);
     }
 
     processAbilityHealEffect(source, ability, abilityEffect) {

@@ -19,7 +19,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 26
+        "sortIndex": 27
     },
     "/combat_trigger_conditions/blind_status": {
         "hrid": "/combat_trigger_conditions/blind_status",
@@ -30,7 +30,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 52
+        "sortIndex": 53
     },
     "/combat_trigger_conditions/boss_status": {
         "hrid": "/combat_trigger_conditions/boss_status",
@@ -41,7 +41,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 55
+        "sortIndex": 56
     },
     "/combat_trigger_conditions/channeling_coffee": {
         "hrid": "/combat_trigger_conditions/channeling_coffee",
@@ -54,6 +54,17 @@
         ],
         "sortIndex": 18
     },
+    "/combat_trigger_conditions/charging_status": {
+        "hrid": "/combat_trigger_conditions/charging_status",
+        "name": "Charging Status",
+        "isSingleTarget": true,
+        "isMultiTarget": false,
+        "allowedComparatorHrids": [
+            "/combat_trigger_comparators/is_active",
+            "/combat_trigger_comparators/is_inactive"
+        ],
+        "sortIndex": 57
+    },
     "/combat_trigger_conditions/crippling_slash": {
         "hrid": "/combat_trigger_conditions/crippling_slash",
         "name": "Crippling Slash Debuff",
@@ -63,7 +74,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 41
+        "sortIndex": 42
     },
     "/combat_trigger_conditions/critical_aura": {
         "hrid": "/combat_trigger_conditions/critical_aura",
@@ -74,7 +85,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 37
+        "sortIndex": 38
     },
     "/combat_trigger_conditions/critical_coffee": {
         "hrid": "/combat_trigger_conditions/critical_coffee",
@@ -118,7 +129,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 50
+        "sortIndex": 51
     },
     "/combat_trigger_conditions/defense_coffee": {
         "hrid": "/combat_trigger_conditions/defense_coffee",
@@ -131,6 +142,17 @@
         ],
         "sortIndex": 10
     },
+    "/combat_trigger_conditions/dragon_scale_coffee": {
+        "hrid": "/combat_trigger_conditions/dragon_scale_coffee",
+        "name": "Dragon Scale Coffee",
+        "isSingleTarget": true,
+        "isMultiTarget": false,
+        "allowedComparatorHrids": [
+            "/combat_trigger_comparators/is_active",
+            "/combat_trigger_comparators/is_inactive"
+        ],
+        "sortIndex": 20
+    },
     "/combat_trigger_conditions/elemental_affinity": {
         "hrid": "/combat_trigger_conditions/elemental_affinity",
         "name": "Elemental Affinity",
@@ -140,7 +162,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 28
+        "sortIndex": 29
     },
     "/combat_trigger_conditions/elusiveness": {
         "hrid": "/combat_trigger_conditions/elusiveness",
@@ -151,7 +173,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 24
+        "sortIndex": 25
     },
     "/combat_trigger_conditions/enrage": {
         "hrid": "/combat_trigger_conditions/enrage",
@@ -162,7 +184,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 51
+        "sortIndex": 52
     },
     "/combat_trigger_conditions/fierce_aura": {
         "hrid": "/combat_trigger_conditions/fierce_aura",
@@ -173,7 +195,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 36
+        "sortIndex": 37
     },
     "/combat_trigger_conditions/fracturing_impact": {
         "hrid": "/combat_trigger_conditions/fracturing_impact",
@@ -184,7 +206,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 42
+        "sortIndex": 43
     },
     "/combat_trigger_conditions/frenzy": {
         "hrid": "/combat_trigger_conditions/frenzy",
@@ -195,7 +217,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 27
+        "sortIndex": 28
     },
     "/combat_trigger_conditions/frost_surge": {
         "hrid": "/combat_trigger_conditions/frost_surge",
@@ -206,7 +228,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 45
+        "sortIndex": 46
     },
     "/combat_trigger_conditions/fury": {
         "hrid": "/combat_trigger_conditions/fury",
@@ -217,7 +239,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 49
+        "sortIndex": 50
     },
     "/combat_trigger_conditions/guardian_aura": {
         "hrid": "/combat_trigger_conditions/guardian_aura",
@@ -228,7 +250,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 35
+        "sortIndex": 36
     },
     "/combat_trigger_conditions/ice_spear": {
         "hrid": "/combat_trigger_conditions/ice_spear",
@@ -239,7 +261,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 44
+        "sortIndex": 45
     },
     "/combat_trigger_conditions/insanity": {
         "hrid": "/combat_trigger_conditions/insanity",
@@ -250,7 +272,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 32
+        "sortIndex": 33
     },
     "/combat_trigger_conditions/intelligence_coffee": {
         "hrid": "/combat_trigger_conditions/intelligence_coffee",
@@ -272,7 +294,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 33
+        "sortIndex": 34
     },
     "/combat_trigger_conditions/lowest_hp_percentage": {
         "hrid": "/combat_trigger_conditions/lowest_hp_percentage",
@@ -316,7 +338,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 40
+        "sortIndex": 41
     },
     "/combat_trigger_conditions/mana_spring": {
         "hrid": "/combat_trigger_conditions/mana_spring",
@@ -327,7 +349,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 20
+        "sortIndex": 21
     },
     "/combat_trigger_conditions/melee_coffee": {
         "hrid": "/combat_trigger_conditions/melee_coffee",
@@ -371,7 +393,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 38
+        "sortIndex": 39
     },
     "/combat_trigger_conditions/number_of_active_units": {
         "hrid": "/combat_trigger_conditions/number_of_active_units",
@@ -404,7 +426,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 43
+        "sortIndex": 44
     },
     "/combat_trigger_conditions/precision": {
         "hrid": "/combat_trigger_conditions/precision",
@@ -415,7 +437,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 25
+        "sortIndex": 26
     },
     "/combat_trigger_conditions/provoke": {
         "hrid": "/combat_trigger_conditions/provoke",
@@ -426,7 +448,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 22
+        "sortIndex": 23
     },
     "/combat_trigger_conditions/puncture": {
         "hrid": "/combat_trigger_conditions/puncture",
@@ -437,7 +459,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 39
+        "sortIndex": 40
     },
     "/combat_trigger_conditions/ranged_coffee": {
         "hrid": "/combat_trigger_conditions/ranged_coffee",
@@ -459,7 +481,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 30
+        "sortIndex": 31
     },
     "/combat_trigger_conditions/silence_status": {
         "hrid": "/combat_trigger_conditions/silence_status",
@@ -470,7 +492,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 53
+        "sortIndex": 54
     },
     "/combat_trigger_conditions/smoke_burst": {
         "hrid": "/combat_trigger_conditions/smoke_burst",
@@ -481,7 +503,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 47
+        "sortIndex": 48
     },
     "/combat_trigger_conditions/speed_aura": {
         "hrid": "/combat_trigger_conditions/speed_aura",
@@ -492,7 +514,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 34
+        "sortIndex": 35
     },
     "/combat_trigger_conditions/spike_shell": {
         "hrid": "/combat_trigger_conditions/spike_shell",
@@ -503,7 +525,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 29
+        "sortIndex": 30
     },
     "/combat_trigger_conditions/stamina_coffee": {
         "hrid": "/combat_trigger_conditions/stamina_coffee",
@@ -525,7 +547,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 54
+        "sortIndex": 55
     },
     "/combat_trigger_conditions/swiftness_coffee": {
         "hrid": "/combat_trigger_conditions/swiftness_coffee",
@@ -547,7 +569,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 21
+        "sortIndex": 22
     },
     "/combat_trigger_conditions/toughness": {
         "hrid": "/combat_trigger_conditions/toughness",
@@ -558,7 +580,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 23
+        "sortIndex": 24
     },
     "/combat_trigger_conditions/toxic_pollen": {
         "hrid": "/combat_trigger_conditions/toxic_pollen",
@@ -569,7 +591,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 46
+        "sortIndex": 47
     },
     "/combat_trigger_conditions/vampirism": {
         "hrid": "/combat_trigger_conditions/vampirism",
@@ -580,7 +602,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 31
+        "sortIndex": 32
     },
     "/combat_trigger_conditions/weaken": {
         "hrid": "/combat_trigger_conditions/weaken",
@@ -591,7 +613,7 @@
             "/combat_trigger_comparators/is_active",
             "/combat_trigger_comparators/is_inactive"
         ],
-        "sortIndex": 48
+        "sortIndex": 49
     },
     "/combat_trigger_conditions/wisdom_coffee": {
         "hrid": "/combat_trigger_conditions/wisdom_coffee",

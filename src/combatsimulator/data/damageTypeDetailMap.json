@@ -1,4 +1,9 @@
 {
+    "/damage_types/dragonbreath": {
+        "hrid": "/damage_types/dragonbreath",
+        "name": "Dragonbreath",
+        "sortIndex": 5
+    },
     "/damage_types/fire": {
         "hrid": "/damage_types/fire",
         "name": "Fire",

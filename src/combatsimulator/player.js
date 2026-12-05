@@ -165,6 +165,7 @@ class Player extends CombatUnit {
             "waterResistance",
             "natureResistance",
             "fireResistance",
+            "overallResistance",
             "maxHitpoints",
             "maxManapoints",
             "lifeSteal",

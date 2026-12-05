@@ -53,12 +53,13 @@ class Monster extends CombatUnit {
         let gameMonster = combatMonsterDetailMap[this.hrid];
 
         let levelMultiplier = 1.0 + 0.25 * this.difficultyTier;
+        let staminaLevelMultiplier = 1.0 + 0.5 * this.difficultyTier;
         let defLevelMultiplier = 1.0 + 0.15 * this.difficultyTier;
         let levelBonus = 20.0 * this.difficultyTier;
 
         let labyrinthScaleFactor = this.roomLevel / this.LabyrinthMonsterBaseRoomLevel;
 
-        this.staminaLevel = levelMultiplier * (gameMonster.combatDetails.staminaLevel + levelBonus) * labyrinthScaleFactor;
+        this.staminaLevel = staminaLevelMultiplier * (gameMonster.combatDetails.staminaLevel + levelBonus) * labyrinthScaleFactor;
         this.intelligenceLevel = levelMultiplier * (gameMonster.combatDetails.intelligenceLevel + levelBonus) * labyrinthScaleFactor;
         this.attackLevel = levelMultiplier * (gameMonster.combatDetails.attackLevel + levelBonus) * labyrinthScaleFactor;
         this.meleeLevel = levelMultiplier * (gameMonster.combatDetails.meleeLevel + levelBonus) * labyrinthScaleFactor;
@@ -66,7 +67,8 @@ class Monster extends CombatUnit {
         this.rangedLevel = levelMultiplier * (gameMonster.combatDetails.rangedLevel + levelBonus) * labyrinthScaleFactor;
         this.magicLevel = levelMultiplier * (gameMonster.combatDetails.magicLevel + levelBonus) * labyrinthScaleFactor;
         
-        let expMultiplier = 1.0 + 0.5 * this.difficultyTier;
+        // T1-T5 experience multipliers: x1.5 / 2.25 / 3.25 / 4.5 / 6
+        let expMultiplier = 1.0 + 0.375 * this.difficultyTier + 0.125 * this.difficultyTier * this.difficultyTier;
         let expBonus = 5.0 * this.difficultyTier;
 
         this.experience = expMultiplier * (gameMonster.experience + expBonus);
@@ -109,6 +111,7 @@ class Monster extends CombatUnit {
             "waterResistance",
             "natureResistance",
             "fireResistance",
+            "overallResistance",
             "maxHitpoints",
             "maxManapoints",
             "lifeSteal",

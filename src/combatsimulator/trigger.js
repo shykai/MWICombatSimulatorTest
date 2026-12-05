@@ -96,6 +96,7 @@ class Trigger {
             case "/combat_trigger_conditions/ranged_coffee":
             case "/combat_trigger_conditions/swiftness_coffee":
             case "/combat_trigger_conditions/wisdom_coffee":
+            case "/combat_trigger_conditions/dragon_scale_coffee":
             case "/combat_trigger_conditions/ice_spear":
             case "/combat_trigger_conditions/puncture":
             case "/combat_trigger_conditions/frost_surge":
@@ -157,6 +158,8 @@ class Trigger {
                 return source.isBlinded || source.blindExpireTime == currentTime;
             case "/combat_trigger_conditions/silence_status":
                 return source.isSilenced || source.silenceExpireTime == currentTime;
+            case "/combat_trigger_conditions/charged_status":
+                return source.isCharged;
             default:
                 throw new Error("Unknown conditionHrid in trigger: " + this.conditionHrid);
         }

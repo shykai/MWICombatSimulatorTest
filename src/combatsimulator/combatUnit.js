@@ -7,6 +7,7 @@ class CombatUnit {
     blindExpireTime = null;
     isSilenced = false;
     silenceExpireTime = null;
+    isCharged = false;
 
     isOutOfMana = false;
 
@@ -34,6 +35,7 @@ class CombatUnit {
     rareDropTable = [];
     abilityManaCosts = new Map();
     overkillPool = 0;
+    lastDamageDone = 0;
 
     // Calculated combat stats including temporary buffs
     combatDetails = {
@@ -69,6 +71,7 @@ class CombatUnit {
         totalWaterResistance: 0.4,
         totalNatureResistance: 0.4,
         totalFireResistance: 0.4,
+        totalOverallResistance: 0.3,
         abilityHaste: 0,
         tenacity: 0,
         totalThreat: 100,
@@ -110,6 +113,7 @@ class CombatUnit {
             waterResistance: 0,
             natureResistance: 0,
             fireResistance: 0,
+            overallResistance: 0,
             lifeSteal: 0,
             hpRegenPer10: 0.01,
             mpRegenPer10: 0.01,
@@ -290,9 +294,6 @@ class CombatUnit {
             this.combatDetails.magicEvasionRating += baseMagicEvasion * boost.ratioBoost;
         }
 
-        this.combatDetails.combatStats.physicalAmplify += this.getBuffBoost("/buff_types/physical_amplify").flatBoost;
-        this.combatDetails.combatStats.waterAmplify += this.getBuffBoost("/buff_types/water_amplify").flatBoost;
-        this.combatDetails.combatStats.natureAmplify += this.getBuffBoost("/buff_types/nature_amplify").flatBoost;
         this.combatDetails.combatStats.fireAmplify += this.getBuffBoost("/buff_types/fire_amplify").flatBoost;
         this.combatDetails.combatStats.healingAmplify += this.getBuffBoost("/buff_types/healing_amplify").flatBoost;
 
@@ -343,6 +344,10 @@ class CombatUnit {
             this.combatDetails.totalFireResistance += boost.flatBoost;
             this.combatDetails.totalFireResistance += baseFireResistance * boost.ratioBoost;
         }
+
+        let baseOverallResistance = (this.combatDetails.totalFireResistance + this.combatDetails.totalNatureResistance + this.combatDetails.totalWaterResistance) / 3;
+        baseOverallResistance = (baseOverallResistance + this.combatDetails.totalArmor) / 2;
+        this.combatDetails.totalOverallResistance = baseOverallResistance;
 
         let hpRegenBoosts = this.getBuffBoost("/buff_types/hp_regen");
         this.combatDetails.combatStats.hpRegenPer10 += this.combatDetails.combatStats.hpRegenPer10 * hpRegenBoosts.ratioBoost;
@@ -520,6 +525,7 @@ class CombatUnit {
         this.silenceExpireTime = null;
         this.isBlinded = false;
         this.blindExpireTime = null;
+        this.isCharged = false;
         this.updateCombatDetails();
     }
 
@@ -586,7 +592,13 @@ class CombatUnit {
                     if (haste > 0) {
                         cooldownDuration = cooldownDuration * 100 / (100 + haste);
                     }
-                    ability.lastUsed = currentTime - Math.floor(cooldownDuration * 0.5) + Math.floor(Math.random() * cooldownDuration * 0.5);
+                    if (ability.isSpecialAbility) {
+                        // Special abilities start 10%-40% into their cooldown
+                        ability.lastUsed = currentTime - Math.floor(cooldownDuration * 0.4) + Math.floor(Math.random() * cooldownDuration * 0.3);
+                    } else {
+                        // Regular abilities start 30%-70% into their cooldown (was 50%-100%)
+                        ability.lastUsed = currentTime - Math.floor(cooldownDuration * 0.7) + Math.floor(Math.random() * cooldownDuration * 0.4);
+                    }
                 }
             });
     }

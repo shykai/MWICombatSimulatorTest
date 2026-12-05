@@ -1,4 +1,10 @@
 {
+    "/combat_styles/dragonbreath": {
+        "hrid": "/combat_styles/dragonbreath",
+        "name": "Dragonbreath",
+        "skillExpMap": null,
+        "sortIndex": 7
+    },
     "/combat_styles/heal": {
         "hrid": "/combat_styles/heal",
         "name": "Heal",
