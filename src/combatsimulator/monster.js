@@ -67,8 +67,8 @@ class Monster extends CombatUnit {
         this.rangedLevel = levelMultiplier * (gameMonster.combatDetails.rangedLevel + levelBonus) * labyrinthScaleFactor;
         this.magicLevel = levelMultiplier * (gameMonster.combatDetails.magicLevel + levelBonus) * labyrinthScaleFactor;
         
-        // T1-T5 experience multipliers: x1.5 / 2.25 / 3.25 / 4.5 / 6
-        let expMultiplier = 1.0 + 0.375 * this.difficultyTier + 0.125 * this.difficultyTier * this.difficultyTier;
+        // T1-T5 experience multipliers: x1.6 / 2.5 / 3.7 / 5.2 / 7
+        let expMultiplier = 1.0 + 0.45 * this.difficultyTier + 0.15 * this.difficultyTier * this.difficultyTier;
         let expBonus = 5.0 * this.difficultyTier;
 
         this.experience = expMultiplier * (gameMonster.experience + expBonus);

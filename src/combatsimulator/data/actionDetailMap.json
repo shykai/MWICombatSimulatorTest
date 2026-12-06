@@ -16593,18 +16593,7 @@
             }
         },
         "maxPartySize": 5,
-        "buffs": [
-            {
-                "uniqueHrid": "/buff_uniques/experience_action_buff",
-                "typeHrid": "/buff_types/wisdom",
-                "ratioBoost": 0,
-                "ratioBoostLevelBonus": 0,
-                "flatBoost": 0.2,
-                "flatBoostLevelBonus": 0,
-                "startTime": "0001-01-01T00:00:00Z",
-                "duration": 0
-            }
-        ],
+        "buffs": null,
         "sortIndex": 60
     },
     "/actions/combat/crab": {
@@ -16697,7 +16686,7 @@
                             "strength": 70
                         },
                         {
-                            "combatMonsterHrid": "/monsters/thorn_dragon",
+                            "combatMonsterHrid": "/monsters/evergreen_dragon",
                             "difficultyTier": 0,
                             "rate": 1,
                             "strength": 80
@@ -17230,19 +17219,61 @@
             }
         },
         "maxPartySize": 5,
-        "buffs": [
-            {
-                "uniqueHrid": "/buff_uniques/experience_action_buff",
-                "typeHrid": "/buff_types/wisdom",
-                "ratioBoost": 0,
-                "ratioBoostLevelBonus": 0,
-                "flatBoost": 0.2,
-                "flatBoostLevelBonus": 0,
-                "startTime": "0001-01-01T00:00:00Z",
-                "duration": 0
-            }
-        ],
+        "buffs": null,
         "sortIndex": 62
+    },
+    "/actions/combat/evergreen_dragon": {
+        "hrid": "/actions/combat/evergreen_dragon",
+        "function": "/action_functions/combat",
+        "type": "/action_types/combat",
+        "category": "/action_categories/combat/dragon_planet",
+        "name": "Evergreen Dragon",
+        "maxDifficulty": 5,
+        "levelRequirement": {
+            "skillHrid": "",
+            "level": 0
+        },
+        "baseTimeCost": 3000000000,
+        "experienceGain": {
+            "skillHrid": "",
+            "value": 0
+        },
+        "dropTable": null,
+        "essenceDropTable": null,
+        "rareDropTable": null,
+        "upgradeItemHrid": "",
+        "retainAllEnhancement": false,
+        "inputItems": null,
+        "outputItems": null,
+        "combatZoneInfo": {
+            "isDungeon": false,
+            "fightInfo": {
+                "randomSpawnInfo": {
+                    "maxSpawnCount": 1,
+                    "maxTotalStrength": 1,
+                    "spawns": [
+                        {
+                            "combatMonsterHrid": "/monsters/evergreen_dragon",
+                            "difficultyTier": 0,
+                            "rate": 1,
+                            "strength": 1
+                        }
+                    ]
+                },
+                "bossSpawns": null,
+                "battlesPerBoss": 0
+            },
+            "dungeonInfo": {
+                "keyItemHrid": "",
+                "rewardDropTable": null,
+                "maxWaves": 0,
+                "randomSpawnInfoMap": null,
+                "fixedSpawnsMap": null
+            }
+        },
+        "maxPartySize": 1,
+        "buffs": null,
+        "sortIndex": 57
     },
     "/actions/combat/eye": {
         "hrid": "/actions/combat/eye",
@@ -19137,18 +19168,7 @@
             }
         },
         "maxPartySize": 5,
-        "buffs": [
-            {
-                "uniqueHrid": "/buff_uniques/experience_action_buff",
-                "typeHrid": "/buff_types/wisdom",
-                "ratioBoost": 0,
-                "ratioBoostLevelBonus": 0,
-                "flatBoost": 0.2,
-                "flatBoostLevelBonus": 0,
-                "startTime": "0001-01-01T00:00:00Z",
-                "duration": 0
-            }
-        ],
+        "buffs": null,
         "sortIndex": 63
     },
     "/actions/combat/planet_of_the_eyes": {
@@ -19944,18 +19964,7 @@
             }
         },
         "maxPartySize": 5,
-        "buffs": [
-            {
-                "uniqueHrid": "/buff_uniques/experience_action_buff",
-                "typeHrid": "/buff_types/wisdom",
-                "ratioBoost": 0,
-                "ratioBoostLevelBonus": 0,
-                "flatBoost": 0.2,
-                "flatBoostLevelBonus": 0,
-                "startTime": "0001-01-01T00:00:00Z",
-                "duration": 0
-            }
-        ],
+        "buffs": null,
         "sortIndex": 61
     },
     "/actions/combat/skunk": {
@@ -20561,59 +20570,6 @@
         "maxPartySize": 1,
         "buffs": null,
         "sortIndex": 9
-    },
-    "/actions/combat/thorn_dragon": {
-        "hrid": "/actions/combat/thorn_dragon",
-        "function": "/action_functions/combat",
-        "type": "/action_types/combat",
-        "category": "/action_categories/combat/dragon_planet",
-        "name": "Thorn Dragon",
-        "maxDifficulty": 5,
-        "levelRequirement": {
-            "skillHrid": "",
-            "level": 0
-        },
-        "baseTimeCost": 3000000000,
-        "experienceGain": {
-            "skillHrid": "",
-            "value": 0
-        },
-        "dropTable": null,
-        "essenceDropTable": null,
-        "rareDropTable": null,
-        "upgradeItemHrid": "",
-        "retainAllEnhancement": false,
-        "inputItems": null,
-        "outputItems": null,
-        "combatZoneInfo": {
-            "isDungeon": false,
-            "fightInfo": {
-                "randomSpawnInfo": {
-                    "maxSpawnCount": 1,
-                    "maxTotalStrength": 1,
-                    "spawns": [
-                        {
-                            "combatMonsterHrid": "/monsters/thorn_dragon",
-                            "difficultyTier": 0,
-                            "rate": 1,
-                            "strength": 1
-                        }
-                    ]
-                },
-                "bossSpawns": null,
-                "battlesPerBoss": 0
-            },
-            "dungeonInfo": {
-                "keyItemHrid": "",
-                "rewardDropTable": null,
-                "maxWaves": 0,
-                "randomSpawnInfoMap": null,
-                "fixedSpawnsMap": null
-            }
-        },
-        "maxPartySize": 1,
-        "buffs": null,
-        "sortIndex": 57
     },
     "/actions/combat/treant": {
         "hrid": "/actions/combat/treant",

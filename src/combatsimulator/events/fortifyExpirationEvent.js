@@ -2,7 +2,7 @@ import CombatEvent from "./combatEvent";
 
 class FortifyExpirationEvent extends CombatEvent {
     static type = "fortifyExpiration";
-    static maxFortifyStacks = 4;
+    static maxFortifyStacks = 3;
 
     constructor(time, fortifyAmount, source) {
         super(FortifyExpirationEvent.type, time);
