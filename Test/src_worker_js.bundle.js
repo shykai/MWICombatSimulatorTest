@@ -948,7 +948,7 @@ class CombatSimulator extends EventTarget {
                 this.eventQueue.addEvent(weakenExpirationEvent);
             }
 
-            if (attackResult.didHit && target.combatDetails.combatStats.fortify > 0) {
+            if (target.combatDetails.combatStats.fortify > 0) {
                 this.processFortifyEffect(target);
             }
 
@@ -1981,7 +1981,7 @@ class CombatSimulator extends EventTarget {
                     this.eventQueue.addEvent(weakenExpirationEvent);
                 }
 
-                if (attackResult.didHit && target.combatDetails.combatStats.fortify > 0) {
+                if (target.combatDetails.combatStats.fortify > 0) {
                     this.processFortifyEffect(target);
                 }
 
