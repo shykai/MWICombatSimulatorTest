@@ -193,6 +193,13 @@ class Ability {
             }
         }
 
+        this.allBuffs = [];
+        for (const abilityEffect of this.abilityEffects) {
+            if (abilityEffect.buffs) {
+                this.allBuffs.push(...abilityEffect.buffs);
+            }
+        }
+
         this.lastUsed = Number.MIN_SAFE_INTEGER;
     }
 
@@ -226,6 +233,8 @@ class Ability {
             return true;
         }
 
+        this.updateExpectedBuffStrength(source);
+
         let shouldTrigger = true;
         for (const trigger of this.triggers) {
             if (!trigger.isActive(source, target, friendlies, enemies, currentTime)) {
@@ -234,6 +243,42 @@ class Ability {
         }
 
         return shouldTrigger;
+    }
+
+    updateExpectedBuffStrength(source) {
+        for (const trigger of this.triggers) {
+            if (trigger.comparatorHrid != "/combat_trigger_comparators/is_inactive") {
+                continue;
+            }
+
+            let buffPrefix = "/buff_uniques";
+            buffPrefix += trigger.conditionHrid.slice(trigger.conditionHrid.lastIndexOf("/"));
+
+            let strongest = null;
+            for (const buff of this.allBuffs) {
+                if (!buff.uniqueHrid.startsWith(buffPrefix)) {
+                    continue;
+                }
+
+                let ratioBoost = buff.ratioBoost;
+                let flatBoost = buff.flatBoost;
+                if (this.isSpecialAbility && buff.multiplierForSkillHrid && buff.multiplierPerSkillLevel > 0) {
+                    let multiplier =
+                        1.0 +
+                        source.combatDetails[buff.multiplierForSkillHrid.split("/")[2] + "Level"] *
+                            buff.multiplierPerSkillLevel;
+                    ratioBoost *= multiplier;
+                    flatBoost *= multiplier;
+                }
+
+                let strength = Math.abs(ratioBoost) + Math.abs(flatBoost);
+                if (strongest == null || strength > strongest) {
+                    strongest = strength;
+                }
+            }
+
+            trigger.expectedStrength = strongest;
+        }
     }
 }
 
@@ -306,6 +351,8 @@ class Buff {
         this.duration = buff.duration;
         this.multiplierForSkillHrid = buff.multiplierForSkillHrid ?? "";
         this.multiplierPerSkillLevel = buff.multiplierPerSkillLevel ?? 0;
+        this.isPerDamageDealt = buff.isPerDamageDealt ?? false;
+        this.casterHrid = buff.casterHrid ?? "";
     }
 }
 
@@ -327,6 +374,7 @@ __webpack_require__.r(__webpack_exports__);
 class CombatUnit {
     isPlayer;
     isBoss = false;
+    isTaskMonster = false;
     isStunned = false;
     stunExpireTime = null;
     isBlinded = false;
@@ -535,12 +583,6 @@ class CombatUnit {
             * (1 + this.combatDetails.combatStats.maxManapointsRatio + maxManapointsRatio)
         );
 
-        let accuracyRatioBoostFromFury = this.getBuffBoost("/buff_types/fury_accuracy").ratioBoost;
-        let damageRatioBoostFromFury = this.getBuffBoost("/buff_types/fury_damage").ratioBoost;
-        // if (accuracyRatioBoostFromFury > 0) {
-        //     console.log("Fury Boost: " + accuracyRatioBoostFromFury);
-        // }
-
         let accuracyRatioBoost = this.getBuffBoost("/buff_types/accuracy").ratioBoost;
         let damageRatioBoost = this.getBuffBoost("/buff_types/damage").ratioBoost;
 
@@ -548,13 +590,11 @@ class CombatUnit {
             this.combatDetails[style + "AccuracyRating"] =
                 (10 + this.combatDetails.attackLevel) *
                 (1 + this.combatDetails.combatStats[style + "Accuracy"]) *
-                (1 + accuracyRatioBoost) *
-                (1 + accuracyRatioBoostFromFury);
+                (1 + accuracyRatioBoost);
             this.combatDetails[style + "MaxDamage"] =
                 (10 + this.combatDetails.meleeLevel) *
                 (1 + this.combatDetails.combatStats[style + "Damage"]) *
-                (1 + damageRatioBoost) *
-                (1 + damageRatioBoostFromFury);
+                (1 + damageRatioBoost);
             let baseEvasion = (10 + this.combatDetails.defenseLevel) * (1 + this.combatDetails.combatStats[style + "Evasion"]);
             this.combatDetails[style + "EvasionRating"] = baseEvasion;
             let evasionBoosts = this.getBuffBoosts("/buff_types/evasion");
@@ -567,8 +607,7 @@ class CombatUnit {
         this.combatDetails.defensiveMaxDamage = 
             (10 + this.combatDetails.defenseLevel) * 
             (1 + this.combatDetails.combatStats.defensiveDamage) *
-            (1 + damageRatioBoost) *
-            (1 + damageRatioBoostFromFury);
+            (1 + damageRatioBoost);
 
         // when equiped bulwark
         if (this.equipment?.['/equipment_types/two_hand']?.hrid.includes("bulwark")) {
@@ -578,13 +617,11 @@ class CombatUnit {
         this.combatDetails.rangedAccuracyRating =
             (10 + this.combatDetails.attackLevel) *
             (1 + this.combatDetails.combatStats.rangedAccuracy) *
-            (1 + accuracyRatioBoost) *
-            (1 + accuracyRatioBoostFromFury);
+            (1 + accuracyRatioBoost);
         this.combatDetails.rangedMaxDamage =
             (10 + this.combatDetails.rangedLevel) *
             (1 + this.combatDetails.combatStats.rangedDamage) *
-            (1 + damageRatioBoost) *
-            (1 + damageRatioBoostFromFury);
+            (1 + damageRatioBoost);
 
         let baseRangedEvasion = (10 + this.combatDetails.defenseLevel) * (1 + this.combatDetails.combatStats.rangedEvasion);
         this.combatDetails.rangedEvasionRating = baseRangedEvasion;
@@ -605,13 +642,11 @@ class CombatUnit {
         this.combatDetails.magicAccuracyRating =
             (10 + this.combatDetails.attackLevel) *
             (1 + this.combatDetails.combatStats.magicAccuracy) *
-            (1 + accuracyRatioBoost) *
-            (1 + accuracyRatioBoostFromFury);
+            (1 + accuracyRatioBoost);
         this.combatDetails.magicMaxDamage =
             (10 + this.combatDetails.magicLevel) *
             (1 + this.combatDetails.combatStats.magicDamage) *
-            (1 + damageRatioBoost) *
-            (1 + damageRatioBoostFromFury);
+            (1 + damageRatioBoost);
 
         let baseMagicEvasion = (10 + this.combatDetails.defenseLevel) * (1 + this.combatDetails.combatStats.magicEvasion);
         this.combatDetails.magicEvasionRating = baseMagicEvasion;
@@ -635,6 +670,9 @@ class CombatUnit {
             .map((boost) => boost.ratioBoost)
             .reduce((prev, cur) => prev + cur, 0);
         this.combatDetails.combatStats.attackInterval /= (1 + attackIntervalRatioBoost);
+
+        // Attack interval has a hard floor of 0.5s
+        this.combatDetails.combatStats.attackInterval = Math.max(5e8, this.combatDetails.combatStats.attackInterval);
 
         let baseArmor = 0.2 * this.combatDetails.defenseLevel + this.combatDetails.combatStats.armor;
         this.combatDetails.totalArmor = baseArmor;
@@ -711,14 +749,9 @@ class CombatUnit {
         this.combatDetails.combatStats.combatDropQuantity += combatDropQuantityBoosts.flatBoost;
 
         let baseThreat = 100 + this.combatDetails.combatStats.threat;
-        this.combatDetails.totalThreat = baseThreat;
         let threatBoosts = this.getBuffBoost("/buff_types/threat");
-        if (threatBoosts.ratioBoost !== 0) {
-            this.combatDetails.combatStats.threat += baseThreat * threatBoosts.ratioBoost;
-        } else {
-            this.combatDetails.combatStats.threat = baseThreat;
-        }
-        this.combatDetails.combatStats.threat += threatBoosts.flatBoost;
+        this.combatDetails.combatStats.threat = baseThreat * (1 + threatBoosts.ratioBoost) + threatBoosts.flatBoost;
+        this.combatDetails.totalThreat = this.combatDetails.combatStats.threat;
 
         this.combatDetails.combatStats.retaliation += this.getBuffBoost("/buff_types/retaliation").flatBoost;
         this.combatDetails.combatStats.tenacity += this.getBuffBoost("/buff_types/tenacity").flatBoost;
@@ -729,10 +762,11 @@ class CombatUnit {
 
         let needUpdate = false;
         for (const buff of buffs) {
-            if (!this.combatBuffs[buff.uniqueHrid] || this.combatBuffs[buff.uniqueHrid].ratioBoost != buff.ratioBoost || this.combatBuffs[buff.uniqueHrid].flatBoost != buff.flatBoost) {
+            const buffKey = buff.casterHrid ? buff.uniqueHrid + "|" + buff.casterHrid : buff.uniqueHrid;
+            if (!this.combatBuffs[buffKey] || this.combatBuffs[buffKey].ratioBoost != buff.ratioBoost || this.combatBuffs[buffKey].flatBoost != buff.flatBoost) {
                 needUpdate = true;
             }
-            this.combatBuffs[buff.uniqueHrid] = buff;
+            this.combatBuffs[buffKey] = buff;
         }
 
         if (needUpdate) {
@@ -743,12 +777,14 @@ class CombatUnit {
     addBuff(buff, currentTime) {
         buff.startTime = currentTime;
 
+        const buffKey = buff.casterHrid ? buff.uniqueHrid + "|" + buff.casterHrid : buff.uniqueHrid;
+
         let needUpdate = true;
-        if (this.combatBuffs[buff.uniqueHrid] && this.combatBuffs[buff.uniqueHrid].ratioBoost === buff.ratioBoost && this.combatBuffs[buff.uniqueHrid].flatBoost === buff.flatBoost) {
+        if (this.combatBuffs[buffKey] && this.combatBuffs[buffKey].ratioBoost === buff.ratioBoost && this.combatBuffs[buffKey].flatBoost === buff.flatBoost) {
             needUpdate = false;
         }
 
-        this.combatBuffs[buff.uniqueHrid] = buff;
+        this.combatBuffs[buffKey] = buff;
 
         if (needUpdate) {
             this.updateCombatDetails();
@@ -758,10 +794,11 @@ class CombatUnit {
     removeBuffs(buffs) {
         let needUpdate = false;
         buffs.forEach(buff => {
-            if (!this.combatBuffs[buff.uniqueHrid]) {
+            const buffKey = buff.casterHrid ? buff.uniqueHrid + "|" + buff.casterHrid : buff.uniqueHrid;
+            if (!this.combatBuffs[buffKey]) {
                 return;
             }
-            delete this.combatBuffs[buff.uniqueHrid];
+            delete this.combatBuffs[buffKey];
             needUpdate = true;
         })
 
@@ -772,10 +809,11 @@ class CombatUnit {
     }
 
     removeBuff(buff) {
-        if (!this.combatBuffs[buff.uniqueHrid]) {
+        const buffKey = buff.casterHrid ? buff.uniqueHrid + "|" + buff.casterHrid : buff.uniqueHrid;
+        if (!this.combatBuffs[buffKey]) {
             return;
         }
-        delete this.combatBuffs[buff.uniqueHrid];
+        delete this.combatBuffs[buffKey];
 
         this.updateCombatDetails();
     }
@@ -836,7 +874,7 @@ class CombatUnit {
             (buff) => buff.startTime + buff.duration <= currentTime
         );
         expiredBuffs.forEach((buff) => {
-            delete this.combatBuffs[buff.uniqueHrid];
+            delete this.combatBuffs[buff.casterHrid ? buff.uniqueHrid + "|" + buff.casterHrid : buff.uniqueHrid];
         });
 
         this.updateCombatDetails();
@@ -859,12 +897,24 @@ class CombatUnit {
     }
 
     getBuffBoosts(type) {
-        let boosts = [];
+        // Buffs sharing the same unique hrid are stored per caster; only the strongest
+        // one applies, and the weaker one takes over once the stronger expires.
+        let strongestByUnique = new Map();
         Object.values(this.combatBuffs)
             .filter((buff) => buff.typeHrid == type)
             .forEach((buff) => {
-                boosts.push({ ratioBoost: buff.ratioBoost, flatBoost: buff.flatBoost });
+                let strength = Math.abs(buff.ratioBoost ?? 0) + Math.abs(buff.flatBoost ?? 0);
+                let existing = strongestByUnique.get(buff.uniqueHrid);
+                let existingStrength = existing ? Math.abs(existing.ratioBoost ?? 0) + Math.abs(existing.flatBoost ?? 0) : -1;
+                if (strength > existingStrength) {
+                    strongestByUnique.set(buff.uniqueHrid, buff);
+                }
             });
+
+        let boosts = [];
+        strongestByUnique.forEach((buff) => {
+            boosts.push({ ratioBoost: buff.ratioBoost, flatBoost: buff.flatBoost });
+        });
 
         return boosts;
     }
@@ -922,8 +972,8 @@ class CombatUnit {
                         cooldownDuration = cooldownDuration * 100 / (100 + haste);
                     }
                     if (ability.isSpecialAbility) {
-                        // Special abilities start 10%-40% into their cooldown
-                        ability.lastUsed = currentTime - Math.floor(cooldownDuration * 0.4) + Math.floor(Math.random() * cooldownDuration * 0.3);
+                        // Special abilities have 10%-40% of their cooldown remaining before the first cast
+                        ability.lastUsed = currentTime - cooldownDuration + Math.floor((0.1 + 0.3 * Math.random()) * cooldownDuration);
                     } else {
                         // Regular abilities start 30%-70% into their cooldown (was 50%-100%)
                         ability.lastUsed = currentTime - Math.floor(cooldownDuration * 0.7) + Math.floor(Math.random() * cooldownDuration * 0.4);
@@ -1640,6 +1690,9 @@ class Trigger {
         this.conditionHrid = conditionHrid;
         this.comparatorHrid = comparatorHrid;
         this.value = value;
+        // Strength of the buff this cast would apply, filled in by the caster right
+        // before the trigger is evaluated. Null keeps the legacy "no buff" behaviour.
+        this.expectedStrength = null;
     }
 
     static createFromDTO(dto) {
@@ -1752,7 +1805,7 @@ class Trigger {
             case "/combat_trigger_conditions/weaken":
                 let buffHrid = "/buff_uniques";
                 buffHrid += this.conditionHrid.slice(this.conditionHrid.lastIndexOf("/"));
-                return source.combatBuffs[buffHrid];
+                return this.getStrongestBuff(source, (buff) => buff.uniqueHrid == buffHrid);
             case "/combat_trigger_conditions/critical_aura":
             case "/combat_trigger_conditions/critical_coffee":
             case "/combat_trigger_conditions/intelligence_coffee":
@@ -1772,8 +1825,7 @@ class Trigger {
             case "/combat_trigger_conditions/enrage":
                 let buffPrefix = "/buff_uniques";
                 buffPrefix += this.conditionHrid.slice(this.conditionHrid.lastIndexOf("/"));
-                let buffs = Object.keys(source.combatBuffs).filter(buff => buff.startsWith(buffPrefix));
-                return source.combatBuffs[buffs?.[0]];
+                return this.getStrongestBuff(source, (buff) => buff.uniqueHrid.startsWith(buffPrefix));
             case "/combat_trigger_conditions/current_hp":
                 return source.combatDetails.currentHitpoints;
             case "/combat_trigger_conditions/boss_status":
@@ -1799,6 +1851,25 @@ class Trigger {
         }
     }
 
+    getStrongestBuff(source, matches) {
+        // Buffs sharing a unique hrid are stored per caster, so pick the strongest
+        // instance; this is the one whose value actually applies.
+        let strongest = null;
+        let strongestStrength = -1;
+        for (const buff of Object.values(source.combatBuffs)) {
+            if (!matches(buff)) {
+                continue;
+            }
+            let strength = Math.abs(buff.ratioBoost ?? 0) + Math.abs(buff.flatBoost ?? 0);
+            if (strength > strongestStrength) {
+                strongest = buff;
+                strongestStrength = strength;
+            }
+        }
+
+        return strongest;
+    }
+
     compareValue(dependencyValue) {
         switch (this.comparatorHrid) {
             case "/combat_trigger_comparators/greater_than_equal":
@@ -1808,6 +1879,17 @@ class Trigger {
             case "/combat_trigger_comparators/is_active":
                 return !!dependencyValue;
             case "/combat_trigger_comparators/is_inactive":
+                // expectedStrength is set by the caster for buff conditions: a buff that
+                // is weaker than what this cast would apply counts as inactive so the
+                // caster may upgrade it.
+                if (this.expectedStrength != null) {
+                    if (!dependencyValue || typeof dependencyValue !== "object") {
+                        return true;
+                    }
+                    let currentStrength =
+                        Math.abs(dependencyValue.ratioBoost ?? 0) + Math.abs(dependencyValue.flatBoost ?? 0);
+                    return currentStrength < this.expectedStrength;
+                }
                 return !dependencyValue;
             default:
                 throw new Error("Unknown comparatorHrid in trigger: " + this.comparatorHrid);
@@ -1826,7 +1908,7 @@ class Trigger {
   \************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"2026年12月6日":["巨龙星球补丁更新"],"2026年12月5日":["巨龙星球补丁"],"2026年11月21日":["新增战斗特殊词缀稳定，用于自动攻击伤害计算","新增多个生活特殊词缀 （Abundance、Prosperity、Invigoration、Conservation、Epiphany）","调整部分符石词缀的数值"],"2026年11月19日":["支持腰带和符石系统","支持5个特殊符石词缀","支持boss状态触发器"],"2026年9月30日":["支持迷宫升级","支持神龛增益"],"2026年5月5日":["更新装备数据和本地化名称"],"2026年4月7日":["增加字段显示迷宫尝试次数和迷宫成功率"],"2026年3月5日":["优化狂怒相关的模拟性能"],"2026年3月3日":["支持迷宫封印对应的个人增益"],"2026年2月24日":["更新迷宫补丁的数据","新增支持迷宫单体/批量模拟"],"2026年2月1日":["修正战斗等级计算的精度","修正地下城完成或失败后重新进入战斗的时间间隔 by wangchyan","修正诅咒和削弱的持续时间 by wangchyan","修正诅咒和狂怒的触发逻辑 by wangchyan","修正地下城团灭重置机制的部分逻辑 by wangchyan","修复守护光环和速度光环部分增益未正确受对应等级加强的异常 by wangchyan","修复无敌技能未正确影响韧性数值的缺陷 by wangchyan","修复初次进入战斗时未能优先吃喝的异常 by wangchyan","战斗时长相关的统计现在仅计算已完成的战斗，不再包含当前未结束的战斗 by wangchyan"],"2026年1月11日":["修复trigger错误计算已阵亡单位的问题 by wangchyan"],"2025年12月31日":["实验性功能新增HP/MP可视化图表 by wangchyan","修复防御伤害未正确受damge加成的异常 by wangchyan","修复守护光环的治疗加成效果未生效的异常 by wangchyan","修复快速治疗等技能未正确选择最低%生命为目标的错误 by wangchyan"],"2025年12月30日":["地下城增加最短完成时间记录"],"2025年12月24日":["修复技能释放选择的缺陷，之前可能存在异常缺蓝等情况"],"2025年12月18日":["支持成就系统及对应buff效果","地下城怪物的掉落不再生效"],"2025年12月6日":["修复游戏更新后技能在无trigger情况下由[]变为null时造成的异常"],"2025年11月7日":["兼容支持从CN镜像站调用API获取价格"],"2025年10月14日":["修复怪物攻击间隔数值未能适配攻击等级的问题"],"2025年9月17日":["修复暴击光环的trigger缺陷"],"2025年9月9日":["复活时不再错误的清空所有buff","团灭日志增加反伤、荆棘和DOT伤害记录"],"2025年8月21日":["增加单挑战斗批量模拟和对应怪物选项","增加MooPass和社区buff的选项及对应功能","精炼装备数值加强","秘法主教属性削弱","init_client_info_v1.20250819.0.json游戏数据更新"],"2025年8月20日":["修复经验和掉落计算在极端情况下的可能异常"],"2025年8月19日":["合并Test和Temp分支的rework内容","init_client_info_v1.20250818.0.json游戏数据更新"],"2025年8月18日":["修复贯穿技能可能对相同目标造成重复伤害的问题","修复团灭日志在黑夜模式下的显示异常","战斗等级公式更新","钟乳石魔像的荆棘数值调整","init_client_info_v1.20250626.0_0817.json游戏数据更新"],"2025年8月16日":["增加停止模拟按钮 by BKN46","增加技能顺序调整按钮 by BKN46","增加团灭日志 by TruthLight","怪物属性更新","奥术反射更名为报应","init_client_info_v1.20250626.0_0815.json游戏数据更新"],"2025年8月14日":["怪物属性更新","远程和法师装备属性调整","反伤计算上限调整","修复战斗间隔释放技能的异常","修复技能释放判断逻辑的异常","法力值耗尽比例更加准确","调整远程经验的15%和魔法经验的12%映射到攻击经验","init_client_info_v1.20250626.0_0813.json游戏数据更新"],"2025年8月11日":["怪物属性更新","近战和物理技能施法时间更新","盾击和重锤数值调整","双手盾防御经验加成调整","init_client_info_v1.20250626.0_0811.json游戏数据更新"],"2025年8月8日":["实现组队等级差过大时对掉落和经验的惩罚","实现怪物经验随狂暴进度百分比增加","暴击光环数值调整","增加战斗等级数值显示","增加等级差距惩罚数值显示","init_client_info_v1.20250626.0_0807.json游戏数据更新"],"2025年8月7日":["修复组队战斗时一些重复物品掉落数量异常的缺陷 by contr4l","init_client_info_v1.20250626.0_0806.json游戏数据更新"],"2025年8月3日":["怪物狂暴机制及对应trigger生效","精炼装备更新，护符数值调整，守护光环增加闪避率","init_client_info_v1.20250626.0_0802.json游戏数据更新","狂怒层数修正为5层","招架结算机制调整"],"2025年7月31日":["物品数据和怪物属性更新","尖刺外壳和奥术反射重做","强化数值更新","删除异常trigger","狮鹫盾的虚弱重做","君王剑招架对队友生效","狂怒特效最大层数修正为6层","涟漪特效增加10MP恢复","反伤正确显示其命中率","反伤机制调整","同步双手盾属性和反伤荆棘技能数值的调整"],"2025年7月22日":["暴击光环受远程等级加成","光环基础数值和等级加成调整"],"2025年7月17日":["批量模拟支持勾选星球","经验分配比例调整至30%+70%","光环及对应trigger，并按对应技能等级百分比加成","水火自然默认调整为元素光环","init_client_info_v1.20250626.0_0717.json游戏数据更新"],"2025年7月11日":["怪物经验和技能等级公式更新","闪避和抗性计算公式更新","力量更替为近战以及对应的兼容","init_client_info_v1.20250626.0_0711.json游戏数据更新"],"2025年7月10日":["修复贯穿技能由敌人释放时可能多次击中相同目标的缺陷"],"2025年7月9日":["掉落和掉率调整","经验调整","疫病射击和破甲之刺调整","怪物自动恢复移除","疫病射击trigger调整","获取价格使用官方API"],"2025年7月7日":["怪物属性缩放和地图多难度","法师技能调整和装备上\'技能伤害\'词缀生效","攻击等级和房屋等级对施法速度的影响生效","物品调整","精准重做以攻击等级计算","TEST 远程魔法经验的10%映射到攻击经验！","经验重做和护符装备"]}');
+module.exports = /*#__PURE__*/JSON.parse('{"2026年12月7日":["相关战斗逻辑优化"],"2026年12月6日":["巨龙星球补丁更新"],"2026年12月5日":["巨龙星球补丁"],"2026年11月21日":["新增战斗特殊词缀稳定，用于自动攻击伤害计算","新增多个生活特殊词缀 （Abundance、Prosperity、Invigoration、Conservation、Epiphany）","调整部分符石词缀的数值"],"2026年11月19日":["支持腰带和符石系统","支持5个特殊符石词缀","支持boss状态触发器"],"2026年9月30日":["支持迷宫升级","支持神龛增益"],"2026年5月5日":["更新装备数据和本地化名称"],"2026年4月7日":["增加字段显示迷宫尝试次数和迷宫成功率"],"2026年3月5日":["优化狂怒相关的模拟性能"],"2026年3月3日":["支持迷宫封印对应的个人增益"],"2026年2月24日":["更新迷宫补丁的数据","新增支持迷宫单体/批量模拟"],"2026年2月1日":["修正战斗等级计算的精度","修正地下城完成或失败后重新进入战斗的时间间隔 by wangchyan","修正诅咒和削弱的持续时间 by wangchyan","修正诅咒和狂怒的触发逻辑 by wangchyan","修正地下城团灭重置机制的部分逻辑 by wangchyan","修复守护光环和速度光环部分增益未正确受对应等级加强的异常 by wangchyan","修复无敌技能未正确影响韧性数值的缺陷 by wangchyan","修复初次进入战斗时未能优先吃喝的异常 by wangchyan","战斗时长相关的统计现在仅计算已完成的战斗，不再包含当前未结束的战斗 by wangchyan"],"2026年1月11日":["修复trigger错误计算已阵亡单位的问题 by wangchyan"],"2025年12月31日":["实验性功能新增HP/MP可视化图表 by wangchyan","修复防御伤害未正确受damge加成的异常 by wangchyan","修复守护光环的治疗加成效果未生效的异常 by wangchyan","修复快速治疗等技能未正确选择最低%生命为目标的错误 by wangchyan"],"2025年12月30日":["地下城增加最短完成时间记录"],"2025年12月24日":["修复技能释放选择的缺陷，之前可能存在异常缺蓝等情况"],"2025年12月18日":["支持成就系统及对应buff效果","地下城怪物的掉落不再生效"],"2025年12月6日":["修复游戏更新后技能在无trigger情况下由[]变为null时造成的异常"],"2025年11月7日":["兼容支持从CN镜像站调用API获取价格"],"2025年10月14日":["修复怪物攻击间隔数值未能适配攻击等级的问题"],"2025年9月17日":["修复暴击光环的trigger缺陷"],"2025年9月9日":["复活时不再错误的清空所有buff","团灭日志增加反伤、荆棘和DOT伤害记录"],"2025年8月21日":["增加单挑战斗批量模拟和对应怪物选项","增加MooPass和社区buff的选项及对应功能","精炼装备数值加强","秘法主教属性削弱","init_client_info_v1.20250819.0.json游戏数据更新"],"2025年8月20日":["修复经验和掉落计算在极端情况下的可能异常"],"2025年8月19日":["合并Test和Temp分支的rework内容","init_client_info_v1.20250818.0.json游戏数据更新"],"2025年8月18日":["修复贯穿技能可能对相同目标造成重复伤害的问题","修复团灭日志在黑夜模式下的显示异常","战斗等级公式更新","钟乳石魔像的荆棘数值调整","init_client_info_v1.20250626.0_0817.json游戏数据更新"],"2025年8月16日":["增加停止模拟按钮 by BKN46","增加技能顺序调整按钮 by BKN46","增加团灭日志 by TruthLight","怪物属性更新","奥术反射更名为报应","init_client_info_v1.20250626.0_0815.json游戏数据更新"],"2025年8月14日":["怪物属性更新","远程和法师装备属性调整","反伤计算上限调整","修复战斗间隔释放技能的异常","修复技能释放判断逻辑的异常","法力值耗尽比例更加准确","调整远程经验的15%和魔法经验的12%映射到攻击经验","init_client_info_v1.20250626.0_0813.json游戏数据更新"],"2025年8月11日":["怪物属性更新","近战和物理技能施法时间更新","盾击和重锤数值调整","双手盾防御经验加成调整","init_client_info_v1.20250626.0_0811.json游戏数据更新"],"2025年8月8日":["实现组队等级差过大时对掉落和经验的惩罚","实现怪物经验随狂暴进度百分比增加","暴击光环数值调整","增加战斗等级数值显示","增加等级差距惩罚数值显示","init_client_info_v1.20250626.0_0807.json游戏数据更新"],"2025年8月7日":["修复组队战斗时一些重复物品掉落数量异常的缺陷 by contr4l","init_client_info_v1.20250626.0_0806.json游戏数据更新"],"2025年8月3日":["怪物狂暴机制及对应trigger生效","精炼装备更新，护符数值调整，守护光环增加闪避率","init_client_info_v1.20250626.0_0802.json游戏数据更新","狂怒层数修正为5层","招架结算机制调整"],"2025年7月31日":["物品数据和怪物属性更新","尖刺外壳和奥术反射重做","强化数值更新","删除异常trigger","狮鹫盾的虚弱重做","君王剑招架对队友生效","狂怒特效最大层数修正为6层","涟漪特效增加10MP恢复","反伤正确显示其命中率","反伤机制调整","同步双手盾属性和反伤荆棘技能数值的调整"],"2025年7月22日":["暴击光环受远程等级加成","光环基础数值和等级加成调整"],"2025年7月17日":["批量模拟支持勾选星球","经验分配比例调整至30%+70%","光环及对应trigger，并按对应技能等级百分比加成","水火自然默认调整为元素光环","init_client_info_v1.20250626.0_0717.json游戏数据更新"],"2025年7月11日":["怪物经验和技能等级公式更新","闪避和抗性计算公式更新","力量更替为近战以及对应的兼容","init_client_info_v1.20250626.0_0711.json游戏数据更新"],"2025年7月10日":["修复贯穿技能由敌人释放时可能多次击中相同目标的缺陷"],"2025年7月9日":["掉落和掉率调整","经验调整","疫病射击和破甲之刺调整","怪物自动恢复移除","疫病射击trigger调整","获取价格使用官方API"],"2025年7月7日":["怪物属性缩放和地图多难度","法师技能调整和装备上\'技能伤害\'词缀生效","攻击等级和房屋等级对施法速度的影响生效","物品调整","精准重做以攻击等级计算","TEST 远程魔法经验的10%映射到攻击经验！","经验重做和护符装备"]}');
 
 /***/ }),
 
@@ -4520,7 +4602,7 @@ function calcDropMaps(simResult, playerToDisplay) {
                     continue;
                 }
 
-                let multiplier = 1.0 + 0.1 * simResult.difficultyTier;
+                let multiplier = 1.0 + 0.2 * simResult.difficultyTier;
                 let dropRate = Math.min(1.0, multiplier * (drop.dropRate + (drop.dropRatePerDifficultyTier ?? 0) * simResult.difficultyTier));
                 if (dropRate <= 0) continue;
 
