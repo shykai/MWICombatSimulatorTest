@@ -2866,6 +2866,21 @@ function changeEquipmentSetListener() {
 
 // #region Combat Stats
 
+function setCombatStatValue(element, displayValue, rawValue) {
+    if (!element) {
+        return;
+    }
+
+    element.innerHTML = displayValue;
+
+    // Hide the whole row (label + value) when the stat has no effect, so the
+    // panel only lists stats that actually matter for the current build.
+    let row = element.closest(".row");
+    if (row) {
+        row.style.display = rawValue ? "" : "none";
+    }
+}
+
 function updateCombatStatsUI() {
     player.updateCombatDetails();
 
@@ -2919,10 +2934,11 @@ function updateCombatStatsUI() {
         "totalWaterResistance",
         "totalNatureResistance",
         "totalFireResistance",
+        "totalOverallResistance",
         "totalThreat"
     ].forEach((stat) => {
         let element = document.getElementById("combatStat_" + stat);
-        element.innerHTML = Math.floor(player.combatDetails[stat]);
+        setCombatStatValue(element, Math.floor(player.combatDetails[stat]), player.combatDetails[stat]);
     });
 
     [
@@ -2931,7 +2947,11 @@ function updateCombatStatsUI() {
         "talismanSlots"
     ].forEach((stat) => {
         let element = document.getElementById("combatStat_" + stat);
-        element.innerHTML = Math.floor(player.combatDetails.combatStats[stat]);
+        setCombatStatValue(
+            element,
+            Math.floor(player.combatDetails.combatStats[stat]),
+            player.combatDetails.combatStats[stat]
+        );
     });
 
     [
@@ -2986,11 +3006,12 @@ function updateCombatStatsUI() {
 
     ].forEach((stat) => {
         let element = document.getElementById("combatStat_" + stat);
-        let value = (100 * player.combatDetails.combatStats[stat]).toLocaleString([], {
+        let rawValue = player.combatDetails.combatStats[stat];
+        let value = (100 * rawValue).toLocaleString([], {
             minimumFractionDigits: 0,
             maximumFractionDigits: 4,
         });
-        element.innerHTML = value + "%";
+        setCombatStatValue(element, value + "%", rawValue);
     });
 }
 
@@ -3446,7 +3467,7 @@ function getTalismanModifierDescription(modifierHrid, detail, value) {
     let valueText = detail.isPercent
         ? Number((value * 100).toFixed(4)) + "%"
         : Number(value.toFixed(3)).toString();
-    return i18next.t(descriptionKey, { value: valueText });
+    return i18next.t(descriptionKey, { value: valueText, maxHitpoints:10000 });
 }
 
 function updateTalismanUI() {
