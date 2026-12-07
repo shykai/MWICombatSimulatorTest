@@ -2337,7 +2337,7 @@ function calcDropMaps(simResult, playerToDisplay) {
                     continue;
                 }
 
-                let multiplier = 1.0 + 0.1 * simResult.difficultyTier;
+                let multiplier = 1.0 + 0.2 * simResult.difficultyTier;
                 let dropRate = Math.min(1.0, multiplier * (drop.dropRate + (drop.dropRatePerDifficultyTier ?? 0) * simResult.difficultyTier));
                 if (dropRate <= 0) continue;
 

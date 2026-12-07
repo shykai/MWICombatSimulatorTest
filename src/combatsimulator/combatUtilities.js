@@ -46,7 +46,7 @@ class CombatUtilities {
         }
     }
 
-    static processAttack(source, target, abilityEffect = null) {
+    static processAttack(source, target, abilityEffect = null, allowOverkill = true) {
         let combatStyle = abilityEffect
             ? abilityEffect.combatStyleHrid
             : source.combatDetails.combatStats.combatStyleHrid;
@@ -187,8 +187,13 @@ class CombatUtilities {
 
         let overallResistanceDamageRatioFlat = abilityEffect ? abilityEffect.overallResistanceDamageRatio * source.combatDetails.totalOverallResistance : 0;
 
-        let sourceMinDamage = sourceDamageMultiplier * (1 + baseDamageRatio * sourceAutoAttackMaxDamage * source.combatDetails.combatStats.consistency + baseDamageFlat + armorDamageRatioFlat + overallResistanceDamageRatioFlat);
+        // Consistency only applies to auto attacks: min = max(normal min, consistency * max)
+        let sourceMinDamage = sourceDamageMultiplier * (1 + baseDamageFlat + armorDamageRatioFlat + overallResistanceDamageRatioFlat);
         let sourceMaxDamage = sourceDamageMultiplier * (baseDamageRatio * sourceAutoAttackMaxDamage + baseDamageFlat + armorDamageRatioFlat + overallResistanceDamageRatioFlat);
+
+        if (!abilityEffect && source.combatDetails.combatStats.consistency > 0) {
+            sourceMinDamage = Math.max(sourceMinDamage, sourceMaxDamage * source.combatDetails.combatStats.consistency);
+        }
 
         if (combatStyle == "/combat_styles/dragonbreath") {
             sourceMinDamage = sourceMaxDamage * 0.5;
@@ -201,11 +206,14 @@ class CombatUtilities {
         }
 
         let damageRoll = CombatUtilities.randomInt(sourceMinDamage, sourceMaxDamage);
-        damageRoll *= (1 + source.combatDetails.combatStats.taskDamage);
+        // Task damage only applies against the current task monster
+        if (target.isTaskMonster) {
+            damageRoll *= (1 + source.combatDetails.combatStats.taskDamage);
+        }
         damageRoll *= (1 + target.combatDetails.totalDamageTaken);
         if (!abilityEffect) {
             damageRoll += damageRoll * source.combatDetails.combatStats.autoAttackDamage;
-        } else {
+        } else if (!abilityEffect.ignoreAbilityDamage) {
             damageRoll *= (1 + source.combatDetails.combatStats.abilityDamage);
         }
 
@@ -222,7 +230,9 @@ class CombatUtilities {
         if (Math.random() < hitChance) {
             didHit = true;
 
-            if (source.overkillPool > 0) {
+            // Stored overkill damage from previous hits is added to this hit
+            // (counts toward life steal and DoT). Abilities may only spend it on the first target of the cast.
+            if (allowOverkill && source.overkillPool > 0) {
                 overkillDamageDone = Math.min(Math.ceil(source.overkillPool), target.combatDetails.currentHitpoints);
                 if (overkillDamageDone > 0) {
                     target.combatDetails.currentHitpoints -= overkillDamageDone;
@@ -268,9 +278,10 @@ class CombatUtilities {
                 sourceDamageTakenRatio = (100 - penetratedSourceResistance) / 100;
             }
 
-            let targetTaskDamageMultiplier = 1.0 + target.combatDetails.combatStats.taskDamage;
+            let targetTaskDamageMultiplier = source.isTaskMonster ? 1.0 + target.combatDetails.combatStats.taskDamage : 1.0;
             let sourceDamageTakenMultiplier = 1.0 + source.combatDetails.totalDamageTaken;
-            let targetDamageDoneMultiplier = targetTaskDamageMultiplier * sourceDamageTakenMultiplier * targetDamageMultiplier;
+            let targetSmiteMultiplier = 1.0 + target.combatDetails.combatStats.smite * Math.min(1, source.combatDetails.maxHitpoints / 10000);
+            let targetDamageDoneMultiplier = targetTaskDamageMultiplier * sourceDamageTakenMultiplier * targetDamageMultiplier * targetSmiteMultiplier;
 
             let thornsMinDamage = 1;
             let thornsMaxDamage = targetDamageDoneMultiplier
@@ -310,10 +321,11 @@ class CombatUtilities {
                     sourceDamageTakenRatio = (100.0 - sourceEffectiveArmor) / 100.0;
                 }
 
-                let targetTaskDamageMultiplier = 1.0 + target.combatDetails.combatStats.taskDamage;
+                let targetTaskDamageMultiplier = source.isTaskMonster ? 1.0 + target.combatDetails.combatStats.taskDamage : 1.0;
                 let sourceDamageTakenMultiplier = 1.0 + source.combatDetails.totalDamageTaken;
                 let targetPhysicalAmplify = 1.0 + target.combatDetails.combatStats.physicalAmplify;
-                let retaliationDamageMultiplier = targetTaskDamageMultiplier * sourceDamageTakenMultiplier * targetPhysicalAmplify;
+                let targetSmiteMultiplier = 1.0 + target.combatDetails.combatStats.smite * Math.min(1, source.combatDetails.maxHitpoints / 10000);
+                let retaliationDamageMultiplier = targetTaskDamageMultiplier * sourceDamageTakenMultiplier * targetPhysicalAmplify * targetSmiteMultiplier;
 
                 let premitigatedDamage = damageRoll;
                 premitigatedDamage = Math.min(premitigatedDamage, target.combatDetails.defensiveMaxDamage * 5);
@@ -335,7 +347,7 @@ class CombatUtilities {
 
         let lifeStealHeal = 0;
         if (!abilityEffect && didHit && source.combatDetails.combatStats.lifeSteal > 0) {
-            lifeStealHeal = source.addHitpoints(Math.floor(source.combatDetails.combatStats.lifeSteal * damageDone));
+            lifeStealHeal = source.addHitpoints(Math.floor(source.combatDetails.combatStats.lifeSteal * (damageDone + overkillDamageDone)));
         }
 
         let hpDrain = 0;
@@ -386,7 +398,7 @@ class CombatUtilities {
         let minHeal = healingAmplify * (1 + baseHealFlat);
         let maxHeal = healingAmplify * (baseHealRatio * magicMaxDamage + baseHealFlat);
 
-        let heal = this.randomInt(minHeal, maxHeal);
+        let heal = maxHeal;
         let amountHealed = target.addHitpoints(heal);
         target.combatDetails.currentManapoints = target.combatDetails.maxManapoints;
         target.clearCCs();

@@ -6,6 +6,9 @@ class Trigger {
         this.conditionHrid = conditionHrid;
         this.comparatorHrid = comparatorHrid;
         this.value = value;
+        // Strength of the buff this cast would apply, filled in by the caster right
+        // before the trigger is evaluated. Null keeps the legacy "no buff" behaviour.
+        this.expectedStrength = null;
     }
 
     static createFromDTO(dto) {
@@ -118,7 +121,7 @@ class Trigger {
             case "/combat_trigger_conditions/weaken":
                 let buffHrid = "/buff_uniques";
                 buffHrid += this.conditionHrid.slice(this.conditionHrid.lastIndexOf("/"));
-                return source.combatBuffs[buffHrid];
+                return this.getStrongestBuff(source, (buff) => buff.uniqueHrid == buffHrid);
             case "/combat_trigger_conditions/critical_aura":
             case "/combat_trigger_conditions/critical_coffee":
             case "/combat_trigger_conditions/intelligence_coffee":
@@ -138,8 +141,7 @@ class Trigger {
             case "/combat_trigger_conditions/enrage":
                 let buffPrefix = "/buff_uniques";
                 buffPrefix += this.conditionHrid.slice(this.conditionHrid.lastIndexOf("/"));
-                let buffs = Object.keys(source.combatBuffs).filter(buff => buff.startsWith(buffPrefix));
-                return source.combatBuffs[buffs?.[0]];
+                return this.getStrongestBuff(source, (buff) => buff.uniqueHrid.startsWith(buffPrefix));
             case "/combat_trigger_conditions/current_hp":
                 return source.combatDetails.currentHitpoints;
             case "/combat_trigger_conditions/boss_status":
@@ -165,6 +167,25 @@ class Trigger {
         }
     }
 
+    getStrongestBuff(source, matches) {
+        // Buffs sharing a unique hrid are stored per caster, so pick the strongest
+        // instance; this is the one whose value actually applies.
+        let strongest = null;
+        let strongestStrength = -1;
+        for (const buff of Object.values(source.combatBuffs)) {
+            if (!matches(buff)) {
+                continue;
+            }
+            let strength = Math.abs(buff.ratioBoost ?? 0) + Math.abs(buff.flatBoost ?? 0);
+            if (strength > strongestStrength) {
+                strongest = buff;
+                strongestStrength = strength;
+            }
+        }
+
+        return strongest;
+    }
+
     compareValue(dependencyValue) {
         switch (this.comparatorHrid) {
             case "/combat_trigger_comparators/greater_than_equal":
@@ -174,6 +195,17 @@ class Trigger {
             case "/combat_trigger_comparators/is_active":
                 return !!dependencyValue;
             case "/combat_trigger_comparators/is_inactive":
+                // expectedStrength is set by the caster for buff conditions: a buff that
+                // is weaker than what this cast would apply counts as inactive so the
+                // caster may upgrade it.
+                if (this.expectedStrength != null) {
+                    if (!dependencyValue || typeof dependencyValue !== "object") {
+                        return true;
+                    }
+                    let currentStrength =
+                        Math.abs(dependencyValue.ratioBoost ?? 0) + Math.abs(dependencyValue.flatBoost ?? 0);
+                    return currentStrength < this.expectedStrength;
+                }
                 return !dependencyValue;
             default:
                 throw new Error("Unknown comparatorHrid in trigger: " + this.comparatorHrid);

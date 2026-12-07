@@ -1,6 +1,7 @@
 class CombatUnit {
     isPlayer;
     isBoss = false;
+    isTaskMonster = false;
     isStunned = false;
     stunExpireTime = null;
     isBlinded = false;
@@ -209,12 +210,6 @@ class CombatUnit {
             * (1 + this.combatDetails.combatStats.maxManapointsRatio + maxManapointsRatio)
         );
 
-        let accuracyRatioBoostFromFury = this.getBuffBoost("/buff_types/fury_accuracy").ratioBoost;
-        let damageRatioBoostFromFury = this.getBuffBoost("/buff_types/fury_damage").ratioBoost;
-        // if (accuracyRatioBoostFromFury > 0) {
-        //     console.log("Fury Boost: " + accuracyRatioBoostFromFury);
-        // }
-
         let accuracyRatioBoost = this.getBuffBoost("/buff_types/accuracy").ratioBoost;
         let damageRatioBoost = this.getBuffBoost("/buff_types/damage").ratioBoost;
 
@@ -222,13 +217,11 @@ class CombatUnit {
             this.combatDetails[style + "AccuracyRating"] =
                 (10 + this.combatDetails.attackLevel) *
                 (1 + this.combatDetails.combatStats[style + "Accuracy"]) *
-                (1 + accuracyRatioBoost) *
-                (1 + accuracyRatioBoostFromFury);
+                (1 + accuracyRatioBoost);
             this.combatDetails[style + "MaxDamage"] =
                 (10 + this.combatDetails.meleeLevel) *
                 (1 + this.combatDetails.combatStats[style + "Damage"]) *
-                (1 + damageRatioBoost) *
-                (1 + damageRatioBoostFromFury);
+                (1 + damageRatioBoost);
             let baseEvasion = (10 + this.combatDetails.defenseLevel) * (1 + this.combatDetails.combatStats[style + "Evasion"]);
             this.combatDetails[style + "EvasionRating"] = baseEvasion;
             let evasionBoosts = this.getBuffBoosts("/buff_types/evasion");
@@ -241,8 +234,7 @@ class CombatUnit {
         this.combatDetails.defensiveMaxDamage = 
             (10 + this.combatDetails.defenseLevel) * 
             (1 + this.combatDetails.combatStats.defensiveDamage) *
-            (1 + damageRatioBoost) *
-            (1 + damageRatioBoostFromFury);
+            (1 + damageRatioBoost);
 
         // when equiped bulwark
         if (this.equipment?.['/equipment_types/two_hand']?.hrid.includes("bulwark")) {
@@ -252,13 +244,11 @@ class CombatUnit {
         this.combatDetails.rangedAccuracyRating =
             (10 + this.combatDetails.attackLevel) *
             (1 + this.combatDetails.combatStats.rangedAccuracy) *
-            (1 + accuracyRatioBoost) *
-            (1 + accuracyRatioBoostFromFury);
+            (1 + accuracyRatioBoost);
         this.combatDetails.rangedMaxDamage =
             (10 + this.combatDetails.rangedLevel) *
             (1 + this.combatDetails.combatStats.rangedDamage) *
-            (1 + damageRatioBoost) *
-            (1 + damageRatioBoostFromFury);
+            (1 + damageRatioBoost);
 
         let baseRangedEvasion = (10 + this.combatDetails.defenseLevel) * (1 + this.combatDetails.combatStats.rangedEvasion);
         this.combatDetails.rangedEvasionRating = baseRangedEvasion;
@@ -279,13 +269,11 @@ class CombatUnit {
         this.combatDetails.magicAccuracyRating =
             (10 + this.combatDetails.attackLevel) *
             (1 + this.combatDetails.combatStats.magicAccuracy) *
-            (1 + accuracyRatioBoost) *
-            (1 + accuracyRatioBoostFromFury);
+            (1 + accuracyRatioBoost);
         this.combatDetails.magicMaxDamage =
             (10 + this.combatDetails.magicLevel) *
             (1 + this.combatDetails.combatStats.magicDamage) *
-            (1 + damageRatioBoost) *
-            (1 + damageRatioBoostFromFury);
+            (1 + damageRatioBoost);
 
         let baseMagicEvasion = (10 + this.combatDetails.defenseLevel) * (1 + this.combatDetails.combatStats.magicEvasion);
         this.combatDetails.magicEvasionRating = baseMagicEvasion;
@@ -309,6 +297,9 @@ class CombatUnit {
             .map((boost) => boost.ratioBoost)
             .reduce((prev, cur) => prev + cur, 0);
         this.combatDetails.combatStats.attackInterval /= (1 + attackIntervalRatioBoost);
+
+        // Attack interval has a hard floor of 0.5s
+        this.combatDetails.combatStats.attackInterval = Math.max(5e8, this.combatDetails.combatStats.attackInterval);
 
         let baseArmor = 0.2 * this.combatDetails.defenseLevel + this.combatDetails.combatStats.armor;
         this.combatDetails.totalArmor = baseArmor;
@@ -385,14 +376,9 @@ class CombatUnit {
         this.combatDetails.combatStats.combatDropQuantity += combatDropQuantityBoosts.flatBoost;
 
         let baseThreat = 100 + this.combatDetails.combatStats.threat;
-        this.combatDetails.totalThreat = baseThreat;
         let threatBoosts = this.getBuffBoost("/buff_types/threat");
-        if (threatBoosts.ratioBoost !== 0) {
-            this.combatDetails.combatStats.threat += baseThreat * threatBoosts.ratioBoost;
-        } else {
-            this.combatDetails.combatStats.threat = baseThreat;
-        }
-        this.combatDetails.combatStats.threat += threatBoosts.flatBoost;
+        this.combatDetails.combatStats.threat = baseThreat * (1 + threatBoosts.ratioBoost) + threatBoosts.flatBoost;
+        this.combatDetails.totalThreat = this.combatDetails.combatStats.threat;
 
         this.combatDetails.combatStats.retaliation += this.getBuffBoost("/buff_types/retaliation").flatBoost;
         this.combatDetails.combatStats.tenacity += this.getBuffBoost("/buff_types/tenacity").flatBoost;
@@ -403,10 +389,11 @@ class CombatUnit {
 
         let needUpdate = false;
         for (const buff of buffs) {
-            if (!this.combatBuffs[buff.uniqueHrid] || this.combatBuffs[buff.uniqueHrid].ratioBoost != buff.ratioBoost || this.combatBuffs[buff.uniqueHrid].flatBoost != buff.flatBoost) {
+            const buffKey = buff.casterHrid ? buff.uniqueHrid + "|" + buff.casterHrid : buff.uniqueHrid;
+            if (!this.combatBuffs[buffKey] || this.combatBuffs[buffKey].ratioBoost != buff.ratioBoost || this.combatBuffs[buffKey].flatBoost != buff.flatBoost) {
                 needUpdate = true;
             }
-            this.combatBuffs[buff.uniqueHrid] = buff;
+            this.combatBuffs[buffKey] = buff;
         }
 
         if (needUpdate) {
@@ -417,12 +404,14 @@ class CombatUnit {
     addBuff(buff, currentTime) {
         buff.startTime = currentTime;
 
+        const buffKey = buff.casterHrid ? buff.uniqueHrid + "|" + buff.casterHrid : buff.uniqueHrid;
+
         let needUpdate = true;
-        if (this.combatBuffs[buff.uniqueHrid] && this.combatBuffs[buff.uniqueHrid].ratioBoost === buff.ratioBoost && this.combatBuffs[buff.uniqueHrid].flatBoost === buff.flatBoost) {
+        if (this.combatBuffs[buffKey] && this.combatBuffs[buffKey].ratioBoost === buff.ratioBoost && this.combatBuffs[buffKey].flatBoost === buff.flatBoost) {
             needUpdate = false;
         }
 
-        this.combatBuffs[buff.uniqueHrid] = buff;
+        this.combatBuffs[buffKey] = buff;
 
         if (needUpdate) {
             this.updateCombatDetails();
@@ -432,10 +421,11 @@ class CombatUnit {
     removeBuffs(buffs) {
         let needUpdate = false;
         buffs.forEach(buff => {
-            if (!this.combatBuffs[buff.uniqueHrid]) {
+            const buffKey = buff.casterHrid ? buff.uniqueHrid + "|" + buff.casterHrid : buff.uniqueHrid;
+            if (!this.combatBuffs[buffKey]) {
                 return;
             }
-            delete this.combatBuffs[buff.uniqueHrid];
+            delete this.combatBuffs[buffKey];
             needUpdate = true;
         })
 
@@ -446,10 +436,11 @@ class CombatUnit {
     }
 
     removeBuff(buff) {
-        if (!this.combatBuffs[buff.uniqueHrid]) {
+        const buffKey = buff.casterHrid ? buff.uniqueHrid + "|" + buff.casterHrid : buff.uniqueHrid;
+        if (!this.combatBuffs[buffKey]) {
             return;
         }
-        delete this.combatBuffs[buff.uniqueHrid];
+        delete this.combatBuffs[buffKey];
 
         this.updateCombatDetails();
     }
@@ -510,7 +501,7 @@ class CombatUnit {
             (buff) => buff.startTime + buff.duration <= currentTime
         );
         expiredBuffs.forEach((buff) => {
-            delete this.combatBuffs[buff.uniqueHrid];
+            delete this.combatBuffs[buff.casterHrid ? buff.uniqueHrid + "|" + buff.casterHrid : buff.uniqueHrid];
         });
 
         this.updateCombatDetails();
@@ -533,12 +524,24 @@ class CombatUnit {
     }
 
     getBuffBoosts(type) {
-        let boosts = [];
+        // Buffs sharing the same unique hrid are stored per caster; only the strongest
+        // one applies, and the weaker one takes over once the stronger expires.
+        let strongestByUnique = new Map();
         Object.values(this.combatBuffs)
             .filter((buff) => buff.typeHrid == type)
             .forEach((buff) => {
-                boosts.push({ ratioBoost: buff.ratioBoost, flatBoost: buff.flatBoost });
+                let strength = Math.abs(buff.ratioBoost ?? 0) + Math.abs(buff.flatBoost ?? 0);
+                let existing = strongestByUnique.get(buff.uniqueHrid);
+                let existingStrength = existing ? Math.abs(existing.ratioBoost ?? 0) + Math.abs(existing.flatBoost ?? 0) : -1;
+                if (strength > existingStrength) {
+                    strongestByUnique.set(buff.uniqueHrid, buff);
+                }
             });
+
+        let boosts = [];
+        strongestByUnique.forEach((buff) => {
+            boosts.push({ ratioBoost: buff.ratioBoost, flatBoost: buff.flatBoost });
+        });
 
         return boosts;
     }
@@ -596,8 +599,8 @@ class CombatUnit {
                         cooldownDuration = cooldownDuration * 100 / (100 + haste);
                     }
                     if (ability.isSpecialAbility) {
-                        // Special abilities start 10%-40% into their cooldown
-                        ability.lastUsed = currentTime - Math.floor(cooldownDuration * 0.4) + Math.floor(Math.random() * cooldownDuration * 0.3);
+                        // Special abilities have 10%-40% of their cooldown remaining before the first cast
+                        ability.lastUsed = currentTime - cooldownDuration + Math.floor((0.1 + 0.3 * Math.random()) * cooldownDuration);
                     } else {
                         // Regular abilities start 30%-70% into their cooldown (was 50%-100%)
                         ability.lastUsed = currentTime - Math.floor(cooldownDuration * 0.7) + Math.floor(Math.random() * cooldownDuration * 0.4);

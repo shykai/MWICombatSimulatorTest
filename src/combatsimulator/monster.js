@@ -27,6 +27,7 @@ class Monster extends CombatUnit {
         }
 
         this.isBoss = gameMonster.isBoss ?? false;
+        this.isTaskMonster = gameMonster.isTaskMonster ?? false;
 
         this.enrageTime = gameMonster.enrageTime;
 

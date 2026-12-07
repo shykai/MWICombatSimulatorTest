@@ -176,6 +176,13 @@ class Ability {
             }
         }
 
+        this.allBuffs = [];
+        for (const abilityEffect of this.abilityEffects) {
+            if (abilityEffect.buffs) {
+                this.allBuffs.push(...abilityEffect.buffs);
+            }
+        }
+
         this.lastUsed = Number.MIN_SAFE_INTEGER;
     }
 
@@ -209,6 +216,8 @@ class Ability {
             return true;
         }
 
+        this.updateExpectedBuffStrength(source);
+
         let shouldTrigger = true;
         for (const trigger of this.triggers) {
             if (!trigger.isActive(source, target, friendlies, enemies, currentTime)) {
@@ -217,6 +226,42 @@ class Ability {
         }
 
         return shouldTrigger;
+    }
+
+    updateExpectedBuffStrength(source) {
+        for (const trigger of this.triggers) {
+            if (trigger.comparatorHrid != "/combat_trigger_comparators/is_inactive") {
+                continue;
+            }
+
+            let buffPrefix = "/buff_uniques";
+            buffPrefix += trigger.conditionHrid.slice(trigger.conditionHrid.lastIndexOf("/"));
+
+            let strongest = null;
+            for (const buff of this.allBuffs) {
+                if (!buff.uniqueHrid.startsWith(buffPrefix)) {
+                    continue;
+                }
+
+                let ratioBoost = buff.ratioBoost;
+                let flatBoost = buff.flatBoost;
+                if (this.isSpecialAbility && buff.multiplierForSkillHrid && buff.multiplierPerSkillLevel > 0) {
+                    let multiplier =
+                        1.0 +
+                        source.combatDetails[buff.multiplierForSkillHrid.split("/")[2] + "Level"] *
+                            buff.multiplierPerSkillLevel;
+                    ratioBoost *= multiplier;
+                    flatBoost *= multiplier;
+                }
+
+                let strength = Math.abs(ratioBoost) + Math.abs(flatBoost);
+                if (strongest == null || strength > strongest) {
+                    strongest = strength;
+                }
+            }
+
+            trigger.expectedStrength = strongest;
+        }
     }
 }
 
