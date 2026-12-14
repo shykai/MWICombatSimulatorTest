@@ -6555,6 +6555,7 @@ function getEquipmentSetFromUI() {
         labyrinth: {},
         guildBuffs: {},
         achievements: {},
+        slottedTalismans: [],
     };
 
     ["stamina", "intelligence", "attack", "melee", "defense", "ranged", "magic"].forEach((skill) => {
@@ -6597,6 +6598,7 @@ function getEquipmentSetFromUI() {
     equipmentSet.labyrinth = convertLabyrinthUpgradesToExport(player.labyrinthUpgrades);
     equipmentSet.guildBuffs = player.guildBuffs;
     equipmentSet.achievements = player.achievements;
+    equipmentSet.slottedTalismans = getSlottedTalismansForExport();
 
     return equipmentSet;
 }
@@ -6685,6 +6687,8 @@ function loadEquipmentSetIntoUI(equipmentSet) {
 
     triggerMap = equipmentSet.triggerMap;
     fixTriggerMap(triggerMap);
+
+    applySlottedTalismansToState(equipmentSet.slottedTalismans);
 
     if (equipmentSet.houseRooms) {
         for (const room in equipmentSet.houseRooms) {
@@ -6816,8 +6820,7 @@ function doSoloExport() {
         "defenseLevel": player.defenseLevel,
         "staminaLevel": player.staminaLevel,
         "intelligenceLevel": player.intelligenceLevel,
-        "equipment": equipmentArray,
-        "slottedTalismans": getSlottedTalismansForExport()
+        "equipment": equipmentArray
     };
     let abilitiesArray = [];
     for (let i = 0; i < 5; i++) {
@@ -6844,7 +6847,8 @@ function doSoloExport() {
         houseRooms: player.houseRooms,
         labyrinth: convertLabyrinthUpgradesToExport(player.labyrinthUpgrades),
         guildBuffs: player.guildBuffs,
-        achievements: player.achievements
+        achievements: player.achievements,
+        slottedTalismans: getSlottedTalismansForExport()
     };
     try {
         navigator.clipboard.writeText(JSON.stringify(state)).then(() => alert("Current set has been copied to clipboard."));
@@ -6976,7 +6980,7 @@ function doSoloImport() {
         fixTriggerMap(triggerMap);
     }
 
-    applySlottedTalismansToState(importSet.player?.slottedTalismans);
+    applySlottedTalismansToState(importSet?.slottedTalismans);
 
     if (importSet.houseRooms) {
         for (const room in importSet.houseRooms) {
@@ -7053,8 +7057,7 @@ function savePreviousPlayer(playerId) {
         "defenseLevel": player.defenseLevel,
         "staminaLevel": player.staminaLevel,
         "intelligenceLevel": player.intelligenceLevel,
-        "equipment": equipmentArray,
-        "slottedTalismans": getSlottedTalismansForExport()
+        "equipment": equipmentArray
     };
     let abilitiesArray = [];
     for (let i = 0; i < 5; i++) {
@@ -7081,7 +7084,8 @@ function savePreviousPlayer(playerId) {
         houseRooms: player.houseRooms,
         labyrinth: convertLabyrinthUpgradesToExport(player.labyrinthUpgrades),
         guildBuffs: player.guildBuffs,
-        achievements: player.achievements
+        achievements: player.achievements,
+        slottedTalismans: getSlottedTalismansForExport()
     };
     try {
         playerDataMap[playerId] = JSON.stringify(state);
@@ -7183,7 +7187,7 @@ function updateNextPlayer(currentPlayerNumber) {
         fixTriggerMap(triggerMap);
     }
 
-    applySlottedTalismansToState(importSet.player?.slottedTalismans);
+    applySlottedTalismansToState(importSet?.slottedTalismans);
 
     { // reset all houseRooms
         let houseRooms = Object.values(_combatsimulator_data_houseRoomDetailMap_json__WEBPACK_IMPORTED_MODULE_4__);
