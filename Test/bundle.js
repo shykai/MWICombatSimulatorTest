@@ -515,6 +515,7 @@ class CombatUnit {
             blaze: 0,
             weaken: 0,
             fury: 0,
+            finisher: 0,
             smite: 0,
             shatter: 0,
             overkill: 0,
