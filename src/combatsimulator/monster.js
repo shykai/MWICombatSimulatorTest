@@ -144,6 +144,7 @@ class Monster extends CombatUnit {
             "ripple",
             "bloom",
             "blaze",
+            "finisher",
             "smite",
             "shatter",
             "overkill",
