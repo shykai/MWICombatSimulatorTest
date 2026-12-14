@@ -1688,6 +1688,61 @@
         ],
         "sortIndex": 25
     },
+    "/abilities/meteor_shower": {
+        "hrid": "/abilities/meteor_shower",
+        "name": "Meteor Shower",
+        "description": "Charges up, then rains meteors on all enemies. Stunning or silencing the caster interrupts the charge.",
+        "isSpecialAbility": false,
+        "isCharged": true,
+        "manaCost": 100,
+        "cooldownDuration": 30000000000,
+        "castDuration": 5000000000,
+        "abilityEffects": [
+            {
+                "targetType": "allEnemies",
+                "effectType": "/ability_effect_types/damage",
+                "combatStyleHrid": "/combat_styles/ranged",
+                "damageType": "/damage_types/physical",
+                "baseDamageFlat": 0,
+                "baseDamageFlatLevelBonus": 0,
+                "baseDamageRatio": 2,
+                "baseDamageRatioLevelBonus": 0.02,
+                "bonusAccuracyRatio": 0,
+                "bonusAccuracyRatioLevelBonus": 0,
+                "damageOverTimeRatio": 0,
+                "damageOverTimeDuration": 0,
+                "armorDamageRatio": 0,
+                "armorDamageRatioLevelBonus": 0,
+                "overallResistanceDamageRatio": 0,
+                "overallResistanceDamageRatioLevelBonus": 0,
+                "hpDrainRatio": 0,
+                "pierceChance": 0,
+                "blindChance": 0,
+                "blindDuration": 0,
+                "silenceChance": 0,
+                "silenceDuration": 0,
+                "stunChance": 0,
+                "stunDuration": 0,
+                "spendHpRatio": 0,
+                "buffs": null
+            }
+        ],
+        "defaultCombatTriggers": [
+            {
+                "dependencyHrid": "/combat_trigger_dependencies/all_enemies",
+                "conditionHrid": "/combat_trigger_conditions/number_of_active_units",
+                "comparatorHrid": "/combat_trigger_comparators/greater_than_equal",
+                "value": 1
+            },
+            {
+                "dependencyHrid": "/combat_trigger_dependencies/all_enemies",
+                "conditionHrid": "/combat_trigger_conditions/current_hp",
+                "comparatorHrid": "/combat_trigger_comparators/greater_than_equal",
+                "value": 1
+            }
+        ],
+        "sortIndex": 59
+    },
     "/abilities/minor_heal": {
         "hrid": "/abilities/minor_heal",
         "name": "Minor Heal",

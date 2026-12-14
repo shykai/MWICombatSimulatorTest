@@ -222,6 +222,12 @@ class CombatUtilities {
             damageRoll *= (1 + source.combatDetails.combatStats.smite * smiteRatio);
         }
 
+        if (source.combatDetails.combatStats.finisher > 0 && 
+            (target.combatDetails.currentHitpoints <= target.combatDetails.maxHitpoints * 0.5)
+        ) {
+            damageRoll *= (1 + source.combatDetails.combatStats.finisher);
+        }
+
         let damageDone = 0;
         let overkillDamageDone = 0;
         let thornDamageDone = 0;

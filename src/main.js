@@ -719,6 +719,7 @@ function updateCombatStatsUI() {
         "ripple",
         "bloom",
         "blaze",
+        "finisher",
         "smite",
         "shatter",
         "overkill",

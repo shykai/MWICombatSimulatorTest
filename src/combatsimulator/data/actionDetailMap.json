@@ -4537,7 +4537,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 192
+        "sortIndex": 193
     },
     "/actions/cheesesmithing/anchorbound_plate_body_refined": {
         "hrid": "/actions/cheesesmithing/anchorbound_plate_body_refined",
@@ -4589,7 +4589,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 205
+        "sortIndex": 207
     },
     "/actions/cheesesmithing/anchorbound_plate_legs": {
         "hrid": "/actions/cheesesmithing/anchorbound_plate_legs",
@@ -4701,7 +4701,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 199
+        "sortIndex": 200
     },
     "/actions/cheesesmithing/azure_alembic": {
         "hrid": "/actions/cheesesmithing/azure_alembic",
@@ -7833,7 +7833,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 190
+        "sortIndex": 191
     },
     "/actions/cheesesmithing/chaotic_flail_refined": {
         "hrid": "/actions/cheesesmithing/chaotic_flail_refined",
@@ -7885,7 +7885,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 203
+        "sortIndex": 205
     },
     "/actions/cheesesmithing/cheese": {
         "hrid": "/actions/cheesesmithing/cheese",
@@ -9221,7 +9221,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 197
+        "sortIndex": 198
     },
     "/actions/cheesesmithing/crimson_alembic": {
         "hrid": "/actions/cheesesmithing/crimson_alembic",
@@ -10561,7 +10561,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 196
+        "sortIndex": 197
     },
     "/actions/cheesesmithing/eternal_cheese": {
         "hrid": "/actions/cheesesmithing/eternal_cheese",
@@ -10619,7 +10619,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 194
+        "sortIndex": 195
     },
     "/actions/cheesesmithing/expert_beacon": {
         "hrid": "/actions/cheesesmithing/expert_beacon",
@@ -10743,7 +10743,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 189
+        "sortIndex": 190
     },
     "/actions/cheesesmithing/furious_spear_refined": {
         "hrid": "/actions/cheesesmithing/furious_spear_refined",
@@ -10795,7 +10795,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 202
+        "sortIndex": 204
     },
     "/actions/cheesesmithing/granite_bludgeon": {
         "hrid": "/actions/cheesesmithing/granite_bludgeon",
@@ -10963,7 +10963,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 201
+        "sortIndex": 202
     },
     "/actions/cheesesmithing/grizzly_bear_shoes": {
         "hrid": "/actions/cheesesmithing/grizzly_bear_shoes",
@@ -12257,7 +12257,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 198
+        "sortIndex": 199
     },
     "/actions/cheesesmithing/maelstrom_plate_body": {
         "hrid": "/actions/cheesesmithing/maelstrom_plate_body",
@@ -12313,7 +12313,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 193
+        "sortIndex": 194
     },
     "/actions/cheesesmithing/maelstrom_plate_body_refined": {
         "hrid": "/actions/cheesesmithing/maelstrom_plate_body_refined",
@@ -12365,7 +12365,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 206
+        "sortIndex": 208
     },
     "/actions/cheesesmithing/maelstrom_plate_legs": {
         "hrid": "/actions/cheesesmithing/maelstrom_plate_legs",
@@ -12473,7 +12473,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 200
+        "sortIndex": 201
     },
     "/actions/cheesesmithing/magnetic_gloves": {
         "hrid": "/actions/cheesesmithing/magnetic_gloves",
@@ -12697,7 +12697,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 195
+        "sortIndex": 196
     },
     "/actions/cheesesmithing/pincer_gloves": {
         "hrid": "/actions/cheesesmithing/pincer_gloves",
@@ -13987,7 +13987,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 191
+        "sortIndex": 192
     },
     "/actions/cheesesmithing/regal_sword_refined": {
         "hrid": "/actions/cheesesmithing/regal_sword_refined",
@@ -14039,7 +14039,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 204
+        "sortIndex": 206
     },
     "/actions/cheesesmithing/snail_shell_helmet": {
         "hrid": "/actions/cheesesmithing/snail_shell_helmet",
@@ -14256,6 +14256,118 @@
         "maxPartySize": 0,
         "buffs": null,
         "sortIndex": 156
+    },
+    "/actions/cheesesmithing/taurus_slasher": {
+        "hrid": "/actions/cheesesmithing/taurus_slasher",
+        "function": "/action_functions/production",
+        "type": "/action_types/cheesesmithing",
+        "category": "/action_categories/cheesesmithing/two_hand",
+        "name": "Taurus Slasher",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/cheesesmithing",
+            "level": 96
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/cheesesmithing",
+            "value": 200000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/cheesesmithing_essence",
+                "dropRate": 0.32666666666666666,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.000875,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/werewolf_slasher",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/taurus_horn",
+                "count": 20
+            },
+            {
+                "itemHrid": "/items/holy_sword",
+                "count": 60
+            },
+            {
+                "itemHrid": "/items/garnet",
+                "count": 100
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/taurus_slasher",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 189
+    },
+    "/actions/cheesesmithing/taurus_slasher_refined": {
+        "hrid": "/actions/cheesesmithing/taurus_slasher_refined",
+        "function": "/action_functions/production",
+        "type": "/action_types/cheesesmithing",
+        "category": "/action_categories/cheesesmithing/two_hand",
+        "name": "Taurus Slasher ★",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/cheesesmithing",
+            "level": 106
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/cheesesmithing",
+            "value": 300000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/cheesesmithing_essence",
+                "dropRate": 0.3433333333333333,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009444444444444446,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/taurus_slasher",
+        "retainAllEnhancement": true,
+        "inputItems": [
+            {
+                "itemHrid": "/items/constellation_refinement_shard",
+                "count": 300
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/taurus_slasher_refined",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 203
     },
     "/actions/cheesesmithing/turtle_shell_body": {
         "hrid": "/actions/cheesesmithing/turtle_shell_body",
@@ -16595,6 +16707,406 @@
         "maxPartySize": 5,
         "buffs": null,
         "sortIndex": 60
+    },
+    "/actions/combat/constellation_temple": {
+        "hrid": "/actions/combat/constellation_temple",
+        "function": "/action_functions/combat",
+        "type": "/action_types/combat",
+        "category": "/action_categories/combat/dungeons",
+        "name": "Constellation Temple",
+        "maxDifficulty": 2,
+        "levelRequirement": {
+            "skillHrid": "",
+            "level": 0
+        },
+        "baseTimeCost": 3000000000,
+        "experienceGain": {
+            "skillHrid": "",
+            "value": 0
+        },
+        "dropTable": null,
+        "essenceDropTable": null,
+        "rareDropTable": null,
+        "upgradeItemHrid": "",
+        "retainAllEnhancement": false,
+        "inputItems": null,
+        "outputItems": null,
+        "combatZoneInfo": {
+            "isDungeon": true,
+            "fightInfo": {
+                "randomSpawnInfo": {
+                    "maxSpawnCount": 0,
+                    "maxTotalStrength": 0,
+                    "spawns": null
+                },
+                "bossSpawns": null,
+                "battlesPerBoss": 0
+            },
+            "dungeonInfo": {
+                "keyItemHrid": "/items/constellation_entry_key",
+                "rewardDropTable": [
+                    {
+                        "itemHrid": "/items/constellation_chest",
+                        "dropRate": 1,
+                        "minCount": 1,
+                        "maxCount": 1
+                    },
+                    {
+                        "itemHrid": "/items/constellation_refinement_chest",
+                        "dropRate": -0.3,
+                        "dropRatePerDifficultyTier": 0.6,
+                        "minCount": 1,
+                        "maxCount": 1
+                    }
+                ],
+                "maxWaves": 50,
+                "randomSpawnInfoMap": {
+                    "0": {
+                        "maxSpawnCount": 4,
+                        "maxTotalStrength": 270,
+                        "spawns": [
+                            {
+                                "combatMonsterHrid": "/monsters/giant_shoebill",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 20
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/marine_huntress",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 30
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/luna_empress",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 40
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/gobo_chieftain",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 45
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/the_watcher",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 50
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/chronofrost_sorcerer",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 55
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/red_panda",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 55
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/crystal_colossus",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 60
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/dusk_revenant",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 70
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/demonic_overlord",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 75
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/frostfire_dragon",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 120
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/evergreen_dragon",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 125
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/sky_dragon",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 130
+                            }
+                        ]
+                    },
+                    "15": {
+                        "maxSpawnCount": 4,
+                        "maxTotalStrength": 350,
+                        "spawns": [
+                            {
+                                "combatMonsterHrid": "/monsters/giant_shoebill",
+                                "difficultyTier": 2,
+                                "rate": 0.5,
+                                "strength": 20
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/marine_huntress",
+                                "difficultyTier": 2,
+                                "rate": 0.5,
+                                "strength": 30
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/luna_empress",
+                                "difficultyTier": 2,
+                                "rate": 0.5,
+                                "strength": 40
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/gobo_chieftain",
+                                "difficultyTier": 2,
+                                "rate": 0.5,
+                                "strength": 45
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/the_watcher",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 50
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/chronofrost_sorcerer",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 55
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/red_panda",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 55
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/crystal_colossus",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 60
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/dusk_revenant",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 70
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/demonic_overlord",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 75
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/frostfire_dragon",
+                                "difficultyTier": 2,
+                                "rate": 2,
+                                "strength": 120
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/evergreen_dragon",
+                                "difficultyTier": 2,
+                                "rate": 2,
+                                "strength": 125
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/sky_dragon",
+                                "difficultyTier": 2,
+                                "rate": 2,
+                                "strength": 130
+                            }
+                        ]
+                    },
+                    "30": {
+                        "maxSpawnCount": 5,
+                        "maxTotalStrength": 450,
+                        "spawns": [
+                            {
+                                "combatMonsterHrid": "/monsters/the_watcher",
+                                "difficultyTier": 2,
+                                "rate": 0.5,
+                                "strength": 50
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/chronofrost_sorcerer",
+                                "difficultyTier": 2,
+                                "rate": 0.5,
+                                "strength": 55
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/red_panda",
+                                "difficultyTier": 2,
+                                "rate": 0.5,
+                                "strength": 55
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/crystal_colossus",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 60
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/dusk_revenant",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 70
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/demonic_overlord",
+                                "difficultyTier": 2,
+                                "rate": 1,
+                                "strength": 75
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/frostfire_dragon",
+                                "difficultyTier": 2,
+                                "rate": 3,
+                                "strength": 120
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/evergreen_dragon",
+                                "difficultyTier": 2,
+                                "rate": 3,
+                                "strength": 125
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/sky_dragon",
+                                "difficultyTier": 2,
+                                "rate": 3,
+                                "strength": 130
+                            },
+                            {
+                                "combatMonsterHrid": "/monsters/elder_dragon",
+                                "difficultyTier": 0,
+                                "rate": 2,
+                                "strength": 200
+                            }
+                        ]
+                    }
+                },
+                "fixedSpawnsMap": {
+                    "5": [
+                        {
+                            "combatMonsterHrid": "/monsters/pegasus",
+                            "difficultyTier": 0,
+                            "rate": 0,
+                            "strength": 0
+                        }
+                    ],
+                    "10": [
+                        {
+                            "combatMonsterHrid": "/monsters/gemini",
+                            "difficultyTier": 0,
+                            "rate": 0,
+                            "strength": 0
+                        }
+                    ],
+                    "15": [
+                        {
+                            "combatMonsterHrid": "/monsters/leo",
+                            "difficultyTier": 0,
+                            "rate": 0,
+                            "strength": 0
+                        }
+                    ],
+                    "20": [
+                        {
+                            "combatMonsterHrid": "/monsters/taurus",
+                            "difficultyTier": 0,
+                            "rate": 0,
+                            "strength": 0
+                        }
+                    ],
+                    "25": [
+                        {
+                            "combatMonsterHrid": "/monsters/pegasus",
+                            "difficultyTier": 0,
+                            "rate": 0,
+                            "strength": 0
+                        },
+                        {
+                            "combatMonsterHrid": "/monsters/gemini",
+                            "difficultyTier": 0,
+                            "rate": 0,
+                            "strength": 0
+                        }
+                    ],
+                    "30": [
+                        {
+                            "combatMonsterHrid": "/monsters/gemini",
+                            "difficultyTier": 0,
+                            "rate": 0,
+                            "strength": 0
+                        },
+                        {
+                            "combatMonsterHrid": "/monsters/leo",
+                            "difficultyTier": 0,
+                            "rate": 0,
+                            "strength": 0
+                        }
+                    ],
+                    "35": [
+                        {
+                            "combatMonsterHrid": "/monsters/taurus",
+                            "difficultyTier": 0,
+                            "rate": 0,
+                            "strength": 0
+                        },
+                        {
+                            "combatMonsterHrid": "/monsters/pegasus",
+                            "difficultyTier": 0,
+                            "rate": 0,
+                            "strength": 0
+                        }
+                    ],
+                    "40": [
+                        {
+                            "combatMonsterHrid": "/monsters/leo",
+                            "difficultyTier": 0,
+                            "rate": 0,
+                            "strength": 0
+                        },
+                        {
+                            "combatMonsterHrid": "/monsters/taurus",
+                            "difficultyTier": 0,
+                            "rate": 0,
+                            "strength": 0
+                        }
+                    ],
+                    "45": [
+                        {
+                            "combatMonsterHrid": "/monsters/draco",
+                            "difficultyTier": 0,
+                            "rate": 0,
+                            "strength": 0
+                        }
+                    ],
+                    "50": [
+                        {
+                            "combatMonsterHrid": "/monsters/orion",
+                            "difficultyTier": 0,
+                            "rate": 0,
+                            "strength": 0
+                        }
+                    ]
+                }
+            }
+        },
+        "maxPartySize": 5,
+        "buffs": null,
+        "sortIndex": 64
     },
     "/actions/combat/crab": {
         "hrid": "/actions/combat/crab",
@@ -23783,7 +24295,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 195
+        "sortIndex": 196
     },
     "/actions/crafting/advanced_task_badge": {
         "hrid": "/actions/crafting/advanced_task_badge",
@@ -24005,7 +24517,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 175
+        "sortIndex": 176
     },
     "/actions/crafting/arcane_bow": {
         "hrid": "/actions/crafting/arcane_bow",
@@ -24899,7 +25411,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 194
+        "sortIndex": 195
     },
     "/actions/crafting/basic_task_badge": {
         "hrid": "/actions/crafting/basic_task_badge",
@@ -25495,7 +26007,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 169
+        "sortIndex": 170
     },
     "/actions/crafting/bishops_codex_refined": {
         "hrid": "/actions/crafting/bishops_codex_refined",
@@ -25547,7 +26059,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 197
+        "sortIndex": 202
     },
     "/actions/crafting/blazing_trident": {
         "hrid": "/actions/crafting/blazing_trident",
@@ -25607,7 +26119,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 174
+        "sortIndex": 175
     },
     "/actions/crafting/blazing_trident_refined": {
         "hrid": "/actions/crafting/blazing_trident_refined",
@@ -25659,7 +26171,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 202
+        "sortIndex": 207
     },
     "/actions/crafting/blooming_trident": {
         "hrid": "/actions/crafting/blooming_trident",
@@ -25719,7 +26231,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 173
+        "sortIndex": 174
     },
     "/actions/crafting/blooming_trident_refined": {
         "hrid": "/actions/crafting/blooming_trident_refined",
@@ -25771,7 +26283,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 201
+        "sortIndex": 206
     },
     "/actions/crafting/catalyst_of_coinification": {
         "hrid": "/actions/crafting/catalyst_of_coinification",
@@ -26445,6 +26957,134 @@
         "buffs": null,
         "sortIndex": 119
     },
+    "/actions/crafting/constellation_chest_key": {
+        "hrid": "/actions/crafting/constellation_chest_key",
+        "function": "/action_functions/production",
+        "type": "/action_types/crafting",
+        "category": "/action_categories/crafting/dungeon_keys",
+        "name": "Constellation Chest Key",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/crafting",
+            "level": 100
+        },
+        "baseTimeCost": 10000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/crafting",
+            "value": 4000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/crafting_essence",
+                "dropRate": 0.05555555555555555,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.00015046296296296297,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/stone_key_fragment",
+                "count": 1
+            },
+            {
+                "itemHrid": "/items/dark_key_fragment",
+                "count": 1
+            },
+            {
+                "itemHrid": "/items/burning_key_fragment",
+                "count": 1
+            },
+            {
+                "itemHrid": "/items/dragon_key_fragment",
+                "count": 1
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/constellation_chest_key",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 200
+    },
+    "/actions/crafting/constellation_entry_key": {
+        "hrid": "/actions/crafting/constellation_entry_key",
+        "function": "/action_functions/production",
+        "type": "/action_types/crafting",
+        "category": "/action_categories/crafting/dungeon_keys",
+        "name": "Constellation Entry Key",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/crafting",
+            "level": 100
+        },
+        "baseTimeCost": 10000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/crafting",
+            "value": 800
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/crafting_essence",
+                "dropRate": 0.05555555555555555,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.00015046296296296297,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/coin",
+                "count": 400000
+            },
+            {
+                "itemHrid": "/items/eternal_cheese",
+                "count": 10
+            },
+            {
+                "itemHrid": "/items/ancient_lumber",
+                "count": 10
+            },
+            {
+                "itemHrid": "/items/dragon_leather",
+                "count": 10
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/constellation_entry_key",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 199
+    },
     "/actions/crafting/crushed_amber": {
         "hrid": "/actions/crafting/crushed_amber",
         "function": "/action_functions/production",
@@ -26919,7 +27559,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 170
+        "sortIndex": 171
     },
     "/actions/crafting/cursed_bow_refined": {
         "hrid": "/actions/crafting/cursed_bow_refined",
@@ -26971,7 +27611,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 198
+        "sortIndex": 203
     },
     "/actions/crafting/earrings_of_armor": {
         "hrid": "/actions/crafting/earrings_of_armor",
@@ -28333,6 +28973,62 @@
         "buffs": null,
         "sortIndex": 97
     },
+    "/actions/crafting/expert_talisman_core": {
+        "hrid": "/actions/crafting/expert_talisman_core",
+        "function": "/action_functions/production",
+        "type": "/action_types/crafting",
+        "category": "/action_categories/crafting/talisman",
+        "name": "Expert Talisman Core",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/crafting",
+            "level": 100
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/crafting",
+            "value": 12000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/crafting_essence",
+                "dropRate": 0.3333333333333333,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009027777777777778,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/advanced_talisman_core",
+                "count": 1
+            },
+            {
+                "itemHrid": "/items/dracos_eye",
+                "count": 10
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/expert_talisman_core",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 197
+    },
     "/actions/crafting/expert_task_badge": {
         "hrid": "/actions/crafting/expert_task_badge",
         "function": "/action_functions/production",
@@ -29087,7 +29783,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 184
+        "sortIndex": 185
     },
     "/actions/crafting/grandmaster_attack_charm": {
         "hrid": "/actions/crafting/grandmaster_attack_charm",
@@ -29139,7 +29835,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 188
+        "sortIndex": 189
     },
     "/actions/crafting/grandmaster_brewing_charm": {
         "hrid": "/actions/crafting/grandmaster_brewing_charm",
@@ -29191,7 +29887,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 183
+        "sortIndex": 184
     },
     "/actions/crafting/grandmaster_cheesesmithing_charm": {
         "hrid": "/actions/crafting/grandmaster_cheesesmithing_charm",
@@ -29243,7 +29939,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 179
+        "sortIndex": 180
     },
     "/actions/crafting/grandmaster_cooking_charm": {
         "hrid": "/actions/crafting/grandmaster_cooking_charm",
@@ -29295,7 +29991,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 182
+        "sortIndex": 183
     },
     "/actions/crafting/grandmaster_crafting_charm": {
         "hrid": "/actions/crafting/grandmaster_crafting_charm",
@@ -29347,7 +30043,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 180
+        "sortIndex": 181
     },
     "/actions/crafting/grandmaster_defense_charm": {
         "hrid": "/actions/crafting/grandmaster_defense_charm",
@@ -29399,7 +30095,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 189
+        "sortIndex": 190
     },
     "/actions/crafting/grandmaster_enhancing_charm": {
         "hrid": "/actions/crafting/grandmaster_enhancing_charm",
@@ -29451,7 +30147,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 185
+        "sortIndex": 186
     },
     "/actions/crafting/grandmaster_foraging_charm": {
         "hrid": "/actions/crafting/grandmaster_foraging_charm",
@@ -29503,7 +30199,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 177
+        "sortIndex": 178
     },
     "/actions/crafting/grandmaster_intelligence_charm": {
         "hrid": "/actions/crafting/grandmaster_intelligence_charm",
@@ -29555,7 +30251,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 187
+        "sortIndex": 188
     },
     "/actions/crafting/grandmaster_magic_charm": {
         "hrid": "/actions/crafting/grandmaster_magic_charm",
@@ -29607,7 +30303,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 192
+        "sortIndex": 193
     },
     "/actions/crafting/grandmaster_melee_charm": {
         "hrid": "/actions/crafting/grandmaster_melee_charm",
@@ -29659,7 +30355,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 190
+        "sortIndex": 191
     },
     "/actions/crafting/grandmaster_milking_charm": {
         "hrid": "/actions/crafting/grandmaster_milking_charm",
@@ -29711,7 +30407,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 176
+        "sortIndex": 177
     },
     "/actions/crafting/grandmaster_ranged_charm": {
         "hrid": "/actions/crafting/grandmaster_ranged_charm",
@@ -29763,7 +30459,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 191
+        "sortIndex": 192
     },
     "/actions/crafting/grandmaster_stamina_charm": {
         "hrid": "/actions/crafting/grandmaster_stamina_charm",
@@ -29815,7 +30511,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 186
+        "sortIndex": 187
     },
     "/actions/crafting/grandmaster_tailoring_charm": {
         "hrid": "/actions/crafting/grandmaster_tailoring_charm",
@@ -29867,7 +30563,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 181
+        "sortIndex": 182
     },
     "/actions/crafting/grandmaster_woodcutting_charm": {
         "hrid": "/actions/crafting/grandmaster_woodcutting_charm",
@@ -29919,7 +30615,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 178
+        "sortIndex": 179
     },
     "/actions/crafting/infernal_battlestaff": {
         "hrid": "/actions/crafting/infernal_battlestaff",
@@ -31241,6 +31937,118 @@
         "buffs": null,
         "sortIndex": 111
     },
+    "/actions/crafting/orions_shield": {
+        "hrid": "/actions/crafting/orions_shield",
+        "function": "/action_functions/production",
+        "type": "/action_types/crafting",
+        "category": "/action_categories/crafting/off_hand",
+        "name": "Orion's Shield",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/crafting",
+            "level": 94
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/crafting",
+            "value": 150000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/crafting_essence",
+                "dropRate": 0.3233333333333333,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0008611111111111111,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/manticore_shield",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/orions_light",
+                "count": 10
+            },
+            {
+                "itemHrid": "/items/arcane_shield",
+                "count": 30
+            },
+            {
+                "itemHrid": "/items/gobo_defender",
+                "count": 2
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/orions_shield",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 169
+    },
+    "/actions/crafting/orions_shield_refined": {
+        "hrid": "/actions/crafting/orions_shield_refined",
+        "function": "/action_functions/production",
+        "type": "/action_types/crafting",
+        "category": "/action_categories/crafting/off_hand",
+        "name": "Orion's Shield ★",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/crafting",
+            "level": 104
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/crafting",
+            "value": 225000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/crafting_essence",
+                "dropRate": 0.33999999999999997,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009305555555555557,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/orions_shield",
+        "retainAllEnhancement": true,
+        "inputItems": [
+            {
+                "itemHrid": "/items/constellation_refinement_shard",
+                "count": 100
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/orions_shield_refined",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 201
+    },
     "/actions/crafting/philosophers_earrings": {
         "hrid": "/actions/crafting/philosophers_earrings",
         "function": "/action_functions/production",
@@ -31367,7 +32175,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 193
+        "sortIndex": 194
     },
     "/actions/crafting/philosophers_necklace": {
         "hrid": "/actions/crafting/philosophers_necklace",
@@ -32485,7 +33293,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 196
+        "sortIndex": 198
     },
     "/actions/crafting/ring_of_armor": {
         "hrid": "/actions/crafting/ring_of_armor",
@@ -32949,7 +33757,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 172
+        "sortIndex": 173
     },
     "/actions/crafting/rippling_trident_refined": {
         "hrid": "/actions/crafting/rippling_trident_refined",
@@ -33001,7 +33809,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 200
+        "sortIndex": 205
     },
     "/actions/crafting/sinister_chest_key": {
         "hrid": "/actions/crafting/sinister_chest_key",
@@ -33237,7 +34045,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 171
+        "sortIndex": 172
     },
     "/actions/crafting/sundering_crossbow_refined": {
         "hrid": "/actions/crafting/sundering_crossbow_refined",
@@ -33289,7 +34097,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 199
+        "sortIndex": 204
     },
     "/actions/crafting/treant_shield": {
         "hrid": "/actions/crafting/treant_shield",
@@ -36180,7 +36988,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 114
+        "sortIndex": 115
     },
     "/actions/tailoring/acrobatic_hood_refined": {
         "hrid": "/actions/tailoring/acrobatic_hood_refined",
@@ -36232,7 +37040,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 137
+        "sortIndex": 140
     },
     "/actions/tailoring/advanced_shroud": {
         "hrid": "/actions/tailoring/advanced_shroud",
@@ -36492,7 +37300,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 128
+        "sortIndex": 130
     },
     "/actions/tailoring/bamboo_boots": {
         "hrid": "/actions/tailoring/bamboo_boots",
@@ -37428,7 +38236,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 130
+        "sortIndex": 132
     },
     "/actions/tailoring/cheesemakers_bottoms": {
         "hrid": "/actions/tailoring/cheesemakers_bottoms",
@@ -37752,7 +38560,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 131
+        "sortIndex": 133
     },
     "/actions/tailoring/chrono_gloves": {
         "hrid": "/actions/tailoring/chrono_gloves",
@@ -38372,7 +39180,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 129
+        "sortIndex": 131
     },
     "/actions/tailoring/dairyhands_bottoms": {
         "hrid": "/actions/tailoring/dairyhands_bottoms",
@@ -38510,6 +39318,58 @@
         "buffs": null,
         "sortIndex": 87
     },
+    "/actions/tailoring/dragon_belt": {
+        "hrid": "/actions/tailoring/dragon_belt",
+        "function": "/action_functions/production",
+        "type": "/action_types/tailoring",
+        "category": "/action_categories/tailoring/belt",
+        "name": "Dragon Belt",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/tailoring",
+            "level": 100
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/tailoring",
+            "value": 50000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/tailoring_essence",
+                "dropRate": 0.3333333333333333,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009027777777777778,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/talisman_belt",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/dragon_claw",
+                "count": 20
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/dragon_belt",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 127
+    },
     "/actions/tailoring/dragon_leather": {
         "hrid": "/actions/tailoring/dragon_leather",
         "function": "/action_functions/production",
@@ -38566,7 +39426,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 124
+        "sortIndex": 125
     },
     "/actions/tailoring/enchanted_cloak_refined": {
         "hrid": "/actions/tailoring/enchanted_cloak_refined",
@@ -38618,7 +39478,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 133
+        "sortIndex": 135
     },
     "/actions/tailoring/enchanted_gloves": {
         "hrid": "/actions/tailoring/enchanted_gloves",
@@ -39254,7 +40114,115 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 127
+        "sortIndex": 129
+    },
+    "/actions/tailoring/gemini_gloves": {
+        "hrid": "/actions/tailoring/gemini_gloves",
+        "function": "/action_functions/production",
+        "type": "/action_types/tailoring",
+        "category": "/action_categories/tailoring/hands",
+        "name": "Gemini Gloves",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/tailoring",
+            "level": 92
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/tailoring",
+            "value": 100000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/tailoring_essence",
+                "dropRate": 0.31999999999999995,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0008472222222222222,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/chrono_gloves",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/gemini_sigil",
+                "count": 10
+            },
+            {
+                "itemHrid": "/items/radiant_gloves",
+                "count": 30
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/gemini_gloves",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 114
+    },
+    "/actions/tailoring/gemini_gloves_refined": {
+        "hrid": "/actions/tailoring/gemini_gloves_refined",
+        "function": "/action_functions/production",
+        "type": "/action_types/tailoring",
+        "category": "/action_categories/tailoring/hands",
+        "name": "Gemini Gloves ★",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/tailoring",
+            "level": 102
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/tailoring",
+            "value": 150000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/tailoring_essence",
+                "dropRate": 0.33666666666666667,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009166666666666668,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/gemini_gloves",
+        "retainAllEnhancement": true,
+        "inputItems": [
+            {
+                "itemHrid": "/items/constellation_refinement_shard",
+                "count": 100
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/gemini_gloves_refined",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 139
     },
     "/actions/tailoring/giant_pouch": {
         "hrid": "/actions/tailoring/giant_pouch",
@@ -40026,7 +40994,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 116
+        "sortIndex": 117
     },
     "/actions/tailoring/kraken_chaps_refined": {
         "hrid": "/actions/tailoring/kraken_chaps_refined",
@@ -40078,7 +41046,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 139
+        "sortIndex": 142
     },
     "/actions/tailoring/kraken_tunic": {
         "hrid": "/actions/tailoring/kraken_tunic",
@@ -40134,7 +41102,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 120
+        "sortIndex": 121
     },
     "/actions/tailoring/kraken_tunic_refined": {
         "hrid": "/actions/tailoring/kraken_tunic_refined",
@@ -40186,7 +41154,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 143
+        "sortIndex": 146
     },
     "/actions/tailoring/large_pouch": {
         "hrid": "/actions/tailoring/large_pouch",
@@ -40854,7 +41822,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 115
+        "sortIndex": 116
     },
     "/actions/tailoring/magicians_hat_refined": {
         "hrid": "/actions/tailoring/magicians_hat_refined",
@@ -40906,7 +41874,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 138
+        "sortIndex": 141
     },
     "/actions/tailoring/marine_chaps": {
         "hrid": "/actions/tailoring/marine_chaps",
@@ -41122,7 +42090,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 136
+        "sortIndex": 138
     },
     "/actions/tailoring/medium_pouch": {
         "hrid": "/actions/tailoring/medium_pouch",
@@ -41184,12 +42152,12 @@
         "buffs": null,
         "sortIndex": 25
     },
-    "/actions/tailoring/medium_talisman_belt": {
-        "hrid": "/actions/tailoring/medium_talisman_belt",
+    "/actions/tailoring/orions_belt": {
+        "hrid": "/actions/tailoring/orions_belt",
         "function": "/action_functions/production",
         "type": "/action_types/tailoring",
         "category": "/action_categories/tailoring/belt",
-        "name": "Medium Talisman Belt",
+        "name": "Orion's Belt",
         "maxDifficulty": 0,
         "levelRequirement": {
             "skillHrid": "/skills/tailoring",
@@ -41198,7 +42166,7 @@
         "baseTimeCost": 60000000000,
         "experienceGain": {
             "skillHrid": "/skills/tailoring",
-            "value": 50000
+            "value": 100000
         },
         "dropTable": null,
         "essenceDropTable": [
@@ -41217,24 +42185,76 @@
                 "maxCount": 1
             }
         ],
-        "upgradeItemHrid": "/items/small_talisman_belt",
+        "upgradeItemHrid": "/items/dragon_belt",
         "retainAllEnhancement": false,
         "inputItems": [
             {
-                "itemHrid": "/items/dragon_claw",
+                "itemHrid": "/items/orions_star",
                 "count": 20
             }
         ],
         "outputItems": [
             {
-                "itemHrid": "/items/medium_talisman_belt",
+                "itemHrid": "/items/orions_belt",
                 "count": 1
             }
         ],
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 126
+        "sortIndex": 128
+    },
+    "/actions/tailoring/orions_belt_refined": {
+        "hrid": "/actions/tailoring/orions_belt_refined",
+        "function": "/action_functions/production",
+        "type": "/action_types/tailoring",
+        "category": "/action_categories/tailoring/belt",
+        "name": "Orion's Belt ★",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/tailoring",
+            "level": 110
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/tailoring",
+            "value": 150000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/tailoring_essence",
+                "dropRate": 0.35,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009722222222222222,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/orions_belt",
+        "retainAllEnhancement": true,
+        "inputItems": [
+            {
+                "itemHrid": "/items/constellation_refinement_shard",
+                "count": 300
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/orions_belt_refined",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 150
     },
     "/actions/tailoring/pathfinder_boots": {
         "hrid": "/actions/tailoring/pathfinder_boots",
@@ -41346,7 +42366,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 134
+        "sortIndex": 136
     },
     "/actions/tailoring/pathseeker_boots": {
         "hrid": "/actions/tailoring/pathseeker_boots",
@@ -41458,7 +42478,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 135
+        "sortIndex": 137
     },
     "/actions/tailoring/radiant_boots": {
         "hrid": "/actions/tailoring/radiant_boots",
@@ -42632,7 +43652,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 119
+        "sortIndex": 120
     },
     "/actions/tailoring/royal_fire_robe_bottoms_refined": {
         "hrid": "/actions/tailoring/royal_fire_robe_bottoms_refined",
@@ -42684,7 +43704,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 142
+        "sortIndex": 145
     },
     "/actions/tailoring/royal_fire_robe_top": {
         "hrid": "/actions/tailoring/royal_fire_robe_top",
@@ -42744,7 +43764,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 123
+        "sortIndex": 124
     },
     "/actions/tailoring/royal_fire_robe_top_refined": {
         "hrid": "/actions/tailoring/royal_fire_robe_top_refined",
@@ -42796,7 +43816,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 146
+        "sortIndex": 149
     },
     "/actions/tailoring/royal_nature_robe_bottoms": {
         "hrid": "/actions/tailoring/royal_nature_robe_bottoms",
@@ -42852,7 +43872,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 118
+        "sortIndex": 119
     },
     "/actions/tailoring/royal_nature_robe_bottoms_refined": {
         "hrid": "/actions/tailoring/royal_nature_robe_bottoms_refined",
@@ -42904,7 +43924,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 141
+        "sortIndex": 144
     },
     "/actions/tailoring/royal_nature_robe_top": {
         "hrid": "/actions/tailoring/royal_nature_robe_top",
@@ -42960,7 +43980,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 122
+        "sortIndex": 123
     },
     "/actions/tailoring/royal_nature_robe_top_refined": {
         "hrid": "/actions/tailoring/royal_nature_robe_top_refined",
@@ -43012,7 +44032,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 145
+        "sortIndex": 148
     },
     "/actions/tailoring/royal_water_robe_bottoms": {
         "hrid": "/actions/tailoring/royal_water_robe_bottoms",
@@ -43072,7 +44092,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 117
+        "sortIndex": 118
     },
     "/actions/tailoring/royal_water_robe_bottoms_refined": {
         "hrid": "/actions/tailoring/royal_water_robe_bottoms_refined",
@@ -43124,7 +44144,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 140
+        "sortIndex": 143
     },
     "/actions/tailoring/royal_water_robe_top": {
         "hrid": "/actions/tailoring/royal_water_robe_top",
@@ -43184,7 +44204,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 121
+        "sortIndex": 122
     },
     "/actions/tailoring/royal_water_robe_top_refined": {
         "hrid": "/actions/tailoring/royal_water_robe_top_refined",
@@ -43236,7 +44256,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 144
+        "sortIndex": 147
     },
     "/actions/tailoring/shoebill_shoes": {
         "hrid": "/actions/tailoring/shoebill_shoes",
@@ -43720,7 +44740,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 132
+        "sortIndex": 134
     },
     "/actions/tailoring/small_pouch": {
         "hrid": "/actions/tailoring/small_pouch",
@@ -43781,62 +44801,6 @@
         "maxPartySize": 0,
         "buffs": null,
         "sortIndex": 7
-    },
-    "/actions/tailoring/small_talisman_belt": {
-        "hrid": "/actions/tailoring/small_talisman_belt",
-        "function": "/action_functions/production",
-        "type": "/action_types/tailoring",
-        "category": "/action_categories/tailoring/belt",
-        "name": "Small Talisman Belt",
-        "maxDifficulty": 0,
-        "levelRequirement": {
-            "skillHrid": "/skills/tailoring",
-            "level": 100
-        },
-        "baseTimeCost": 30000000000,
-        "experienceGain": {
-            "skillHrid": "/skills/tailoring",
-            "value": 21600
-        },
-        "dropTable": null,
-        "essenceDropTable": [
-            {
-                "itemHrid": "/items/tailoring_essence",
-                "dropRate": 0.16666666666666666,
-                "minCount": 1,
-                "maxCount": 1
-            }
-        ],
-        "rareDropTable": [
-            {
-                "itemHrid": "/items/large_artisans_crate",
-                "dropRate": 0.0004513888888888889,
-                "minCount": 1,
-                "maxCount": 1
-            }
-        ],
-        "upgradeItemHrid": "",
-        "retainAllEnhancement": false,
-        "inputItems": [
-            {
-                "itemHrid": "/items/eternal_cheese",
-                "count": 500
-            },
-            {
-                "itemHrid": "/items/dragon_leather",
-                "count": 500
-            }
-        ],
-        "outputItems": [
-            {
-                "itemHrid": "/items/small_talisman_belt",
-                "count": 1
-            }
-        ],
-        "combatZoneInfo": null,
-        "maxPartySize": 0,
-        "buffs": null,
-        "sortIndex": 125
     },
     "/actions/tailoring/sorcerer_boots": {
         "hrid": "/actions/tailoring/sorcerer_boots",
@@ -44025,6 +44989,62 @@
         "maxPartySize": 0,
         "buffs": null,
         "sortIndex": 97
+    },
+    "/actions/tailoring/talisman_belt": {
+        "hrid": "/actions/tailoring/talisman_belt",
+        "function": "/action_functions/production",
+        "type": "/action_types/tailoring",
+        "category": "/action_categories/tailoring/belt",
+        "name": "Talisman Belt",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/tailoring",
+            "level": 100
+        },
+        "baseTimeCost": 30000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/tailoring",
+            "value": 21600
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/tailoring_essence",
+                "dropRate": 0.16666666666666666,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0004513888888888889,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/eternal_cheese",
+                "count": 500
+            },
+            {
+                "itemHrid": "/items/dragon_leather",
+                "count": 500
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/talisman_belt",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 126
     },
     "/actions/tailoring/umbral_boots": {
         "hrid": "/actions/tailoring/umbral_boots",

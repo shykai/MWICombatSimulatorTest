@@ -197,6 +197,7 @@ class Player extends CombatUnit {
             "ripple",
             "bloom",
             "blaze",
+            "finisher",
             "smite",
             "shatter",
             "overkill",
