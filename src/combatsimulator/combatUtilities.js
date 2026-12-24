@@ -46,7 +46,7 @@ class CombatUtilities {
         }
     }
 
-    static processAttack(source, target, abilityEffect = null, allowOverkill = true) {
+    static processAttack(source, target, abilityEffect = null, allowOverkill = true, isLastTarget = false) {
         let combatStyle = abilityEffect
             ? abilityEffect.combatStyleHrid
             : source.combatDetails.combatStats.combatStyleHrid;
@@ -228,6 +228,10 @@ class CombatUtilities {
             damageRoll *= (1 + source.combatDetails.combatStats.finisher);
         }
 
+        if (source.combatDetails.combatStats.mayhem > 0 && !abilityEffect && isLastTarget) {
+            damageRoll *= (1 + 0.05);
+        }
+
         let damageDone = 0;
         let overkillDamageDone = 0;
         let thornDamageDone = 0;
@@ -249,6 +253,10 @@ class CombatUtilities {
             let penetratedTargetResistance = targetResistance;
 
             let totalPenetration = sourcePenetration + (isCrit ? source.combatDetails.combatStats.shatter : 0);
+
+            if (source.combatDetails.combatStats.pierce > 0 && !abilityEffect && isLastTarget) {
+                totalPenetration += 0.1;
+            }
 
             if (totalPenetration > 0 && targetResistance > 0) {
                 penetratedTargetResistance = targetResistance / (1 + totalPenetration);

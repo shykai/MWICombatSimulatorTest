@@ -1160,18 +1160,18 @@
         "maxDifficulty": 0,
         "levelRequirement": {
             "skillHrid": "/skills/brewing",
-            "level": 85
+            "level": 100
         },
         "baseTimeCost": 18000000000,
         "experienceGain": {
             "skillHrid": "/skills/brewing",
-            "value": 63
+            "value": 88
         },
         "dropTable": null,
         "essenceDropTable": [
             {
                 "itemHrid": "/items/brewing_essence",
-                "dropRate": 0.09250000000000001,
+                "dropRate": 0.1,
                 "minCount": 1,
                 "maxCount": 1
             }
@@ -1179,7 +1179,7 @@
         "rareDropTable": [
             {
                 "itemHrid": "/items/large_artisans_crate",
-                "dropRate": 0.00023958333333333332,
+                "dropRate": 0.0002708333333333334,
                 "minCount": 1,
                 "maxCount": 1
             }
@@ -1196,7 +1196,7 @@
                 "count": 1
             },
             {
-                "itemHrid": "/items/holy_milk",
+                "itemHrid": "/items/eternal_milk",
                 "count": 1
             }
         ],
@@ -1209,7 +1209,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 67
+        "sortIndex": 71
     },
     "/actions/brewing/efficiency_tea": {
         "hrid": "/actions/brewing/efficiency_tea",
@@ -3645,7 +3645,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 68
+        "sortIndex": 67
     },
     "/actions/brewing/ultra_defense_coffee": {
         "hrid": "/actions/brewing/ultra_defense_coffee",
@@ -3913,7 +3913,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 71
+        "sortIndex": 70
     },
     "/actions/brewing/ultra_melee_coffee": {
         "hrid": "/actions/brewing/ultra_melee_coffee",
@@ -4073,7 +4073,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 69
+        "sortIndex": 68
     },
     "/actions/brewing/ultra_stamina_coffee": {
         "hrid": "/actions/brewing/ultra_stamina_coffee",
@@ -4181,7 +4181,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 70
+        "sortIndex": 69
     },
     "/actions/brewing/ultra_woodcutting_tea": {
         "hrid": "/actions/brewing/ultra_woodcutting_tea",
@@ -14299,7 +14299,7 @@
             },
             {
                 "itemHrid": "/items/holy_sword",
-                "count": 60
+                "count": 80
             },
             {
                 "itemHrid": "/items/garnet",
@@ -16291,6 +16291,13 @@
                         "dropRatePerDifficultyTier": 0.6,
                         "minCount": 1,
                         "maxCount": 1
+                    },
+                    {
+                        "itemHrid": "/items/purity_rune",
+                        "dropRate": -0.005,
+                        "dropRatePerDifficultyTier": 0.02,
+                        "minCount": 1,
+                        "maxCount": 1
                     }
                 ],
                 "maxWaves": 50,
@@ -16757,6 +16764,13 @@
                         "dropRatePerDifficultyTier": 0.6,
                         "minCount": 1,
                         "maxCount": 1
+                    },
+                    {
+                        "itemHrid": "/items/purity_rune",
+                        "dropRate": -0.01,
+                        "dropRatePerDifficultyTier": 0.04,
+                        "minCount": 1,
+                        "maxCount": 1
                     }
                 ],
                 "maxWaves": 50,
@@ -16846,7 +16860,7 @@
                         ]
                     },
                     "15": {
-                        "maxSpawnCount": 4,
+                        "maxSpawnCount": 5,
                         "maxTotalStrength": 350,
                         "spawns": [
                             {
@@ -17333,6 +17347,13 @@
                         "itemHrid": "/items/enchanted_refinement_chest",
                         "dropRate": -0.3,
                         "dropRatePerDifficultyTier": 0.6,
+                        "minCount": 1,
+                        "maxCount": 1
+                    },
+                    {
+                        "itemHrid": "/items/purity_rune",
+                        "dropRate": -0.007,
+                        "dropRatePerDifficultyTier": 0.028,
                         "minCount": 1,
                         "maxCount": 1
                     }
@@ -19308,6 +19329,13 @@
                         "dropRatePerDifficultyTier": 0.6,
                         "minCount": 1,
                         "maxCount": 1
+                    },
+                    {
+                        "itemHrid": "/items/purity_rune",
+                        "dropRate": -0.008,
+                        "dropRatePerDifficultyTier": 0.032,
+                        "minCount": 1,
+                        "maxCount": 1
                     }
                 ],
                 "maxWaves": 65,
@@ -20014,6 +20042,13 @@
                         "itemHrid": "/items/sinister_refinement_chest",
                         "dropRate": -0.3,
                         "dropRatePerDifficultyTier": 0.6,
+                        "minCount": 1,
+                        "maxCount": 1
+                    },
+                    {
+                        "itemHrid": "/items/purity_rune",
+                        "dropRate": -0.006,
+                        "dropRatePerDifficultyTier": 0.024,
                         "minCount": 1,
                         "maxCount": 1
                     }
@@ -24250,18 +24285,18 @@
         "maxDifficulty": 0,
         "levelRequirement": {
             "skillHrid": "/skills/crafting",
-            "level": 100
+            "level": 105
         },
         "baseTimeCost": 60000000000,
         "experienceGain": {
             "skillHrid": "/skills/crafting",
-            "value": 10000
+            "value": 25000
         },
         "dropTable": null,
         "essenceDropTable": [
             {
                 "itemHrid": "/items/crafting_essence",
-                "dropRate": 0.3333333333333333,
+                "dropRate": 0.3416666666666666,
                 "minCount": 1,
                 "maxCount": 1
             }
@@ -24269,21 +24304,25 @@
         "rareDropTable": [
             {
                 "itemHrid": "/items/large_artisans_crate",
-                "dropRate": 0.0009027777777777778,
+                "dropRate": 0.0009375000000000001,
                 "minCount": 1,
                 "maxCount": 1
             }
         ],
-        "upgradeItemHrid": "",
+        "upgradeItemHrid": "/items/basic_talisman_core",
         "retainAllEnhancement": false,
         "inputItems": [
             {
-                "itemHrid": "/items/basic_talisman_core",
-                "count": 1
-            },
-            {
                 "itemHrid": "/items/elder_eye",
                 "count": 10
+            },
+            {
+                "itemHrid": "/items/eternal_cheese",
+                "count": 300
+            },
+            {
+                "itemHrid": "/items/ancient_lumber",
+                "count": 300
             }
         ],
         "outputItems": [
@@ -24295,7 +24334,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 196
+        "sortIndex": 204
     },
     "/actions/crafting/advanced_task_badge": {
         "hrid": "/actions/crafting/advanced_task_badge",
@@ -24888,6 +24927,78 @@
         "maxPartySize": 0,
         "buffs": null,
         "sortIndex": 130
+    },
+    "/actions/crafting/attunement_orb": {
+        "hrid": "/actions/crafting/attunement_orb",
+        "function": "/action_functions/production",
+        "type": "/action_types/crafting",
+        "category": "/action_categories/crafting/talisman",
+        "name": "Attunement Orb",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/crafting",
+            "level": 110
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/crafting",
+            "value": 90000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/crafting_essence",
+                "dropRate": 0.35,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009722222222222222,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/reshaping_orb",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/creation_rune",
+                "count": 20
+            },
+            {
+                "itemHrid": "/items/chaos_rune",
+                "count": 15
+            },
+            {
+                "itemHrid": "/items/purity_rune",
+                "count": 10
+            },
+            {
+                "itemHrid": "/items/balance_rune",
+                "count": 10
+            },
+            {
+                "itemHrid": "/items/infinity_rune",
+                "count": 3
+            },
+            {
+                "itemHrid": "/items/mirror_of_protection",
+                "count": 6
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/attunement_orb",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 213
     },
     "/actions/crafting/basic_alchemy_charm": {
         "hrid": "/actions/crafting/basic_alchemy_charm",
@@ -25577,6 +25688,78 @@
         "buffs": null,
         "sortIndex": 26
     },
+    "/actions/crafting/binding_orb": {
+        "hrid": "/actions/crafting/binding_orb",
+        "function": "/action_functions/production",
+        "type": "/action_types/crafting",
+        "category": "/action_categories/crafting/talisman",
+        "name": "Binding Orb",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/crafting",
+            "level": 112
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/crafting",
+            "value": 200000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/crafting_essence",
+                "dropRate": 0.35333333333333333,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.000986111111111111,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/reshaping_orb",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/power_rune",
+                "count": 50
+            },
+            {
+                "itemHrid": "/items/chaos_rune",
+                "count": 20
+            },
+            {
+                "itemHrid": "/items/purity_rune",
+                "count": 20
+            },
+            {
+                "itemHrid": "/items/balance_rune",
+                "count": 20
+            },
+            {
+                "itemHrid": "/items/infinity_rune",
+                "count": 15
+            },
+            {
+                "itemHrid": "/items/philosophers_stone",
+                "count": 1
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/binding_orb",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 215
+    },
     "/actions/crafting/birch_bow": {
         "hrid": "/actions/crafting/birch_bow",
         "function": "/action_functions/production",
@@ -26059,7 +26242,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 202
+        "sortIndex": 203
     },
     "/actions/crafting/blazing_trident": {
         "hrid": "/actions/crafting/blazing_trident",
@@ -26171,7 +26354,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 207
+        "sortIndex": 210
     },
     "/actions/crafting/blooming_trident": {
         "hrid": "/actions/crafting/blooming_trident",
@@ -26283,7 +26466,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 206
+        "sortIndex": 209
     },
     "/actions/crafting/catalyst_of_coinification": {
         "hrid": "/actions/crafting/catalyst_of_coinification",
@@ -27019,7 +27202,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 200
+        "sortIndex": 198
     },
     "/actions/crafting/constellation_entry_key": {
         "hrid": "/actions/crafting/constellation_entry_key",
@@ -27063,15 +27246,19 @@
             },
             {
                 "itemHrid": "/items/eternal_cheese",
-                "count": 10
+                "count": 8
             },
             {
                 "itemHrid": "/items/ancient_lumber",
-                "count": 10
+                "count": 8
             },
             {
                 "itemHrid": "/items/dragon_leather",
-                "count": 10
+                "count": 8
+            },
+            {
+                "itemHrid": "/items/ethereal_fabric",
+                "count": 8
             }
         ],
         "outputItems": [
@@ -27083,7 +27270,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 199
+        "sortIndex": 197
     },
     "/actions/crafting/crushed_amber": {
         "hrid": "/actions/crafting/crushed_amber",
@@ -27611,7 +27798,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 203
+        "sortIndex": 206
     },
     "/actions/crafting/earrings_of_armor": {
         "hrid": "/actions/crafting/earrings_of_armor",
@@ -28140,6 +28327,74 @@
         "maxPartySize": 0,
         "buffs": null,
         "sortIndex": 155
+    },
+    "/actions/crafting/exchange_orb": {
+        "hrid": "/actions/crafting/exchange_orb",
+        "function": "/action_functions/production",
+        "type": "/action_types/crafting",
+        "category": "/action_categories/crafting/talisman",
+        "name": "Exchange Orb",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/crafting",
+            "level": 108
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/crafting",
+            "value": 60000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/crafting_essence",
+                "dropRate": 0.3466666666666667,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009583333333333333,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/reshaping_orb",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/change_rune",
+                "count": 20
+            },
+            {
+                "itemHrid": "/items/power_rune",
+                "count": 20
+            },
+            {
+                "itemHrid": "/items/chaos_rune",
+                "count": 10
+            },
+            {
+                "itemHrid": "/items/purity_rune",
+                "count": 5
+            },
+            {
+                "itemHrid": "/items/sunstone",
+                "count": 100
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/exchange_orb",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 211
     },
     "/actions/crafting/expert_alchemy_charm": {
         "hrid": "/actions/crafting/expert_alchemy_charm",
@@ -28982,18 +29237,18 @@
         "maxDifficulty": 0,
         "levelRequirement": {
             "skillHrid": "/skills/crafting",
-            "level": 100
+            "level": 110
         },
         "baseTimeCost": 60000000000,
         "experienceGain": {
             "skillHrid": "/skills/crafting",
-            "value": 12000
+            "value": 50000
         },
         "dropTable": null,
         "essenceDropTable": [
             {
                 "itemHrid": "/items/crafting_essence",
-                "dropRate": 0.3333333333333333,
+                "dropRate": 0.35,
                 "minCount": 1,
                 "maxCount": 1
             }
@@ -29001,21 +29256,25 @@
         "rareDropTable": [
             {
                 "itemHrid": "/items/large_artisans_crate",
-                "dropRate": 0.0009027777777777778,
+                "dropRate": 0.0009722222222222222,
                 "minCount": 1,
                 "maxCount": 1
             }
         ],
-        "upgradeItemHrid": "",
+        "upgradeItemHrid": "/items/advanced_talisman_core",
         "retainAllEnhancement": false,
         "inputItems": [
             {
-                "itemHrid": "/items/advanced_talisman_core",
-                "count": 1
-            },
-            {
                 "itemHrid": "/items/dracos_eye",
                 "count": 10
+            },
+            {
+                "itemHrid": "/items/eternal_cheese",
+                "count": 400
+            },
+            {
+                "itemHrid": "/items/ancient_lumber",
+                "count": 400
             }
         ],
         "outputItems": [
@@ -29027,7 +29286,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 197
+        "sortIndex": 212
     },
     "/actions/crafting/expert_task_badge": {
         "hrid": "/actions/crafting/expert_task_badge",
@@ -29193,6 +29452,118 @@
         "buffs": null,
         "sortIndex": 94
     },
+    "/actions/crafting/explorers_watch": {
+        "hrid": "/actions/crafting/explorers_watch",
+        "function": "/action_functions/production",
+        "type": "/action_types/crafting",
+        "category": "/action_categories/crafting/off_hand",
+        "name": "Explorer's Watch",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/crafting",
+            "level": 100
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/crafting",
+            "value": 120000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/crafting_essence",
+                "dropRate": 0.3333333333333333,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009027777777777778,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/eye_watch",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/explorers_compass",
+                "count": 10
+            },
+            {
+                "itemHrid": "/items/eternal_cheese",
+                "count": 1000
+            },
+            {
+                "itemHrid": "/items/ancient_lumber",
+                "count": 1000
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/explorers_watch",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 199
+    },
+    "/actions/crafting/explorers_watch_refined": {
+        "hrid": "/actions/crafting/explorers_watch_refined",
+        "function": "/action_functions/production",
+        "type": "/action_types/crafting",
+        "category": "/action_categories/crafting/off_hand",
+        "name": "Explorer's Watch ★",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/crafting",
+            "level": 110
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/crafting",
+            "value": 180000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/crafting_essence",
+                "dropRate": 0.35,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009722222222222222,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/explorers_watch",
+        "retainAllEnhancement": true,
+        "inputItems": [
+            {
+                "itemHrid": "/items/labyrinth_refinement_shard",
+                "count": 150
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/explorers_watch_refined",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 214
+    },
     "/actions/crafting/eye_watch": {
         "hrid": "/actions/crafting/eye_watch",
         "function": "/action_functions/production",
@@ -29316,6 +29687,90 @@
         "maxPartySize": 0,
         "buffs": null,
         "sortIndex": 74
+    },
+    "/actions/crafting/focus_orb": {
+        "hrid": "/actions/crafting/focus_orb",
+        "function": "/action_functions/production",
+        "type": "/action_types/crafting",
+        "category": "/action_categories/crafting/talisman",
+        "name": "Focus Orb",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/crafting",
+            "level": 104
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/crafting",
+            "value": 20000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/crafting_essence",
+                "dropRate": 0.33999999999999997,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009305555555555557,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/reshaping_orb",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/creation_rune",
+                "count": 5
+            },
+            {
+                "itemHrid": "/items/destruction_rune",
+                "count": 5
+            },
+            {
+                "itemHrid": "/items/power_rune",
+                "count": 10
+            },
+            {
+                "itemHrid": "/items/pearl",
+                "count": 80
+            },
+            {
+                "itemHrid": "/items/amber",
+                "count": 80
+            },
+            {
+                "itemHrid": "/items/garnet",
+                "count": 80
+            },
+            {
+                "itemHrid": "/items/jade",
+                "count": 80
+            },
+            {
+                "itemHrid": "/items/amethyst",
+                "count": 80
+            },
+            {
+                "itemHrid": "/items/moonstone",
+                "count": 80
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/focus_orb",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 201
     },
     "/actions/crafting/frost_staff": {
         "hrid": "/actions/crafting/frost_staff",
@@ -31761,6 +32216,74 @@
         "buffs": null,
         "sortIndex": 125
     },
+    "/actions/crafting/mutation_orb": {
+        "hrid": "/actions/crafting/mutation_orb",
+        "function": "/action_functions/production",
+        "type": "/action_types/crafting",
+        "category": "/action_categories/crafting/talisman",
+        "name": "Mutation Orb",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/crafting",
+            "level": 106
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/crafting",
+            "value": 50000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/crafting_essence",
+                "dropRate": 0.3433333333333333,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009444444444444446,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/reshaping_orb",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/change_rune",
+                "count": 15
+            },
+            {
+                "itemHrid": "/items/destruction_rune",
+                "count": 15
+            },
+            {
+                "itemHrid": "/items/power_rune",
+                "count": 15
+            },
+            {
+                "itemHrid": "/items/chaos_rune",
+                "count": 8
+            },
+            {
+                "itemHrid": "/items/dragon_scale",
+                "count": 500
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/mutation_orb",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 205
+    },
     "/actions/crafting/necklace_of_efficiency": {
         "hrid": "/actions/crafting/necklace_of_efficiency",
         "function": "/action_functions/production",
@@ -32047,7 +32570,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 201
+        "sortIndex": 202
     },
     "/actions/crafting/philosophers_earrings": {
         "hrid": "/actions/crafting/philosophers_earrings",
@@ -33239,6 +33762,70 @@
         "buffs": null,
         "sortIndex": 114
     },
+    "/actions/crafting/reforging_orb": {
+        "hrid": "/actions/crafting/reforging_orb",
+        "function": "/action_functions/production",
+        "type": "/action_types/crafting",
+        "category": "/action_categories/crafting/talisman",
+        "name": "Reforging Orb",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/crafting",
+            "level": 102
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/crafting",
+            "value": 10000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/crafting_essence",
+                "dropRate": 0.33666666666666667,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009166666666666668,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/reshaping_orb",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/creation_rune",
+                "count": 4
+            },
+            {
+                "itemHrid": "/items/change_rune",
+                "count": 4
+            },
+            {
+                "itemHrid": "/items/destruction_rune",
+                "count": 4
+            },
+            {
+                "itemHrid": "/items/star_fragment",
+                "count": 100
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/reforging_orb",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 200
+    },
     "/actions/crafting/reshaping_orb": {
         "hrid": "/actions/crafting/reshaping_orb",
         "function": "/action_functions/production",
@@ -33253,7 +33840,7 @@
         "baseTimeCost": 30000000000,
         "experienceGain": {
             "skillHrid": "/skills/crafting",
-            "value": 864
+            "value": 6480
         },
         "dropTable": null,
         "essenceDropTable": [
@@ -33277,11 +33864,15 @@
         "inputItems": [
             {
                 "itemHrid": "/items/ancient_lumber",
-                "count": 20
+                "count": 100
             },
             {
                 "itemHrid": "/items/dragon_leather",
-                "count": 20
+                "count": 100
+            },
+            {
+                "itemHrid": "/items/ethereal_fabric",
+                "count": 100
             }
         ],
         "outputItems": [
@@ -33293,7 +33884,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 198
+        "sortIndex": 196
     },
     "/actions/crafting/ring_of_armor": {
         "hrid": "/actions/crafting/ring_of_armor",
@@ -33809,7 +34400,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 205
+        "sortIndex": 208
     },
     "/actions/crafting/sinister_chest_key": {
         "hrid": "/actions/crafting/sinister_chest_key",
@@ -34097,7 +34688,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 204
+        "sortIndex": 207
     },
     "/actions/crafting/treant_shield": {
         "hrid": "/actions/crafting/treant_shield",
@@ -35257,6 +35848,73 @@
         "maxPartySize": 0,
         "buffs": null,
         "sortIndex": 1
+    },
+    "/actions/foraging/ethereal_radiant_fiber": {
+        "hrid": "/actions/foraging/ethereal_radiant_fiber",
+        "function": "/action_functions/gathering",
+        "type": "/action_types/foraging",
+        "category": "/action_categories/foraging/mirage_nebula",
+        "name": "Ethereal Radiant Fiber",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/foraging",
+            "level": 100
+        },
+        "baseTimeCost": 45000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/foraging",
+            "value": 108
+        },
+        "dropTable": [
+            {
+                "itemHrid": "/items/radiant_fiber",
+                "dropRate": 1,
+                "minCount": 1,
+                "maxCount": 1
+            },
+            {
+                "itemHrid": "/items/ethereal_fiber",
+                "dropRate": 0.1,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/foraging_essence",
+                "dropRate": 0.25,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/ethereal_fiber",
+                "dropRate": 0.05,
+                "minCount": 1,
+                "maxCount": 1
+            },
+            {
+                "itemHrid": "/items/thread_of_expertise",
+                "dropRate": 4e-05,
+                "minCount": 1,
+                "maxCount": 1
+            },
+            {
+                "itemHrid": "/items/large_meteorite_cache",
+                "dropRate": 0.0006770833333333334,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "",
+        "retainAllEnhancement": false,
+        "inputItems": null,
+        "outputItems": null,
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 34
     },
     "/actions/foraging/excelsa_coffee_bean": {
         "hrid": "/actions/foraging/excelsa_coffee_bean",
@@ -37040,7 +37698,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 140
+        "sortIndex": 142
     },
     "/actions/tailoring/advanced_shroud": {
         "hrid": "/actions/tailoring/advanced_shroud",
@@ -37300,7 +37958,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 130
+        "sortIndex": 132
     },
     "/actions/tailoring/bamboo_boots": {
         "hrid": "/actions/tailoring/bamboo_boots",
@@ -38236,7 +38894,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 132
+        "sortIndex": 134
     },
     "/actions/tailoring/cheesemakers_bottoms": {
         "hrid": "/actions/tailoring/cheesemakers_bottoms",
@@ -38560,7 +39218,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 133
+        "sortIndex": 135
     },
     "/actions/tailoring/chrono_gloves": {
         "hrid": "/actions/tailoring/chrono_gloves",
@@ -39180,7 +39838,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 131
+        "sortIndex": 133
     },
     "/actions/tailoring/dairyhands_bottoms": {
         "hrid": "/actions/tailoring/dairyhands_bottoms",
@@ -39327,18 +39985,18 @@
         "maxDifficulty": 0,
         "levelRequirement": {
             "skillHrid": "/skills/tailoring",
-            "level": 100
+            "level": 105
         },
         "baseTimeCost": 60000000000,
         "experienceGain": {
             "skillHrid": "/skills/tailoring",
-            "value": 50000
+            "value": 100000
         },
         "dropTable": null,
         "essenceDropTable": [
             {
                 "itemHrid": "/items/tailoring_essence",
-                "dropRate": 0.3333333333333333,
+                "dropRate": 0.3416666666666666,
                 "minCount": 1,
                 "maxCount": 1
             }
@@ -39346,7 +40004,7 @@
         "rareDropTable": [
             {
                 "itemHrid": "/items/large_artisans_crate",
-                "dropRate": 0.0009027777777777778,
+                "dropRate": 0.0009375000000000001,
                 "minCount": 1,
                 "maxCount": 1
             }
@@ -39357,6 +40015,18 @@
             {
                 "itemHrid": "/items/dragon_claw",
                 "count": 20
+            },
+            {
+                "itemHrid": "/items/eternal_cheese",
+                "count": 750
+            },
+            {
+                "itemHrid": "/items/dragon_leather",
+                "count": 750
+            },
+            {
+                "itemHrid": "/items/ethereal_fabric",
+                "count": 750
             }
         ],
         "outputItems": [
@@ -39368,7 +40038,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 127
+        "sortIndex": 148
     },
     "/actions/tailoring/dragon_leather": {
         "hrid": "/actions/tailoring/dragon_leather",
@@ -39478,7 +40148,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 135
+        "sortIndex": 137
     },
     "/actions/tailoring/enchanted_gloves": {
         "hrid": "/actions/tailoring/enchanted_gloves",
@@ -39684,6 +40354,64 @@
         "buffs": null,
         "sortIndex": 105
     },
+    "/actions/tailoring/ethereal_fabric": {
+        "hrid": "/actions/tailoring/ethereal_fabric",
+        "function": "/action_functions/production",
+        "type": "/action_types/tailoring",
+        "category": "/action_categories/tailoring/material",
+        "name": "Ethereal Fabric",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/tailoring",
+            "level": 100
+        },
+        "baseTimeCost": 45000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/tailoring",
+            "value": 108
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/tailoring_essence",
+                "dropRate": 0.25,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/thread_of_expertise",
+                "dropRate": 3.5e-05,
+                "minCount": 1,
+                "maxCount": 1
+            },
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0006770833333333334,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/ethereal_fiber",
+                "count": 2
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/ethereal_fabric",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 126
+    },
     "/actions/tailoring/expert_shroud": {
         "hrid": "/actions/tailoring/expert_shroud",
         "function": "/action_functions/production",
@@ -39755,6 +40483,342 @@
         "maxPartySize": 0,
         "buffs": null,
         "sortIndex": 78
+    },
+    "/actions/tailoring/explorers_boots": {
+        "hrid": "/actions/tailoring/explorers_boots",
+        "function": "/action_functions/production",
+        "type": "/action_types/tailoring",
+        "category": "/action_categories/tailoring/feet",
+        "name": "Explorer's Boots",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/tailoring",
+            "level": 100
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/tailoring",
+            "value": 120000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/tailoring_essence",
+                "dropRate": 0.3333333333333333,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009027777777777778,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/collectors_boots",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/explorers_compass",
+                "count": 10
+            },
+            {
+                "itemHrid": "/items/dragon_leather",
+                "count": 1000
+            },
+            {
+                "itemHrid": "/items/ethereal_fabric",
+                "count": 1000
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/explorers_boots",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 127
+    },
+    "/actions/tailoring/explorers_boots_refined": {
+        "hrid": "/actions/tailoring/explorers_boots_refined",
+        "function": "/action_functions/production",
+        "type": "/action_types/tailoring",
+        "category": "/action_categories/tailoring/feet",
+        "name": "Explorer's Boots ★",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/tailoring",
+            "level": 110
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/tailoring",
+            "value": 180000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/tailoring_essence",
+                "dropRate": 0.35,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009722222222222222,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/explorers_boots",
+        "retainAllEnhancement": true,
+        "inputItems": [
+            {
+                "itemHrid": "/items/labyrinth_refinement_shard",
+                "count": 150
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/explorers_boots_refined",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 153
+    },
+    "/actions/tailoring/explorers_gloves": {
+        "hrid": "/actions/tailoring/explorers_gloves",
+        "function": "/action_functions/production",
+        "type": "/action_types/tailoring",
+        "category": "/action_categories/tailoring/hands",
+        "name": "Explorer's Gloves",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/tailoring",
+            "level": 100
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/tailoring",
+            "value": 120000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/tailoring_essence",
+                "dropRate": 0.3333333333333333,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009027777777777778,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/enchanted_gloves",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/explorers_compass",
+                "count": 10
+            },
+            {
+                "itemHrid": "/items/dragon_leather",
+                "count": 1000
+            },
+            {
+                "itemHrid": "/items/ethereal_fabric",
+                "count": 1000
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/explorers_gloves",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 129
+    },
+    "/actions/tailoring/explorers_gloves_refined": {
+        "hrid": "/actions/tailoring/explorers_gloves_refined",
+        "function": "/action_functions/production",
+        "type": "/action_types/tailoring",
+        "category": "/action_categories/tailoring/hands",
+        "name": "Explorer's Gloves ★",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/tailoring",
+            "level": 110
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/tailoring",
+            "value": 180000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/tailoring_essence",
+                "dropRate": 0.35,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009722222222222222,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/explorers_gloves",
+        "retainAllEnhancement": true,
+        "inputItems": [
+            {
+                "itemHrid": "/items/labyrinth_refinement_shard",
+                "count": 150
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/explorers_gloves_refined",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 155
+    },
+    "/actions/tailoring/explorers_hat": {
+        "hrid": "/actions/tailoring/explorers_hat",
+        "function": "/action_functions/production",
+        "type": "/action_types/tailoring",
+        "category": "/action_categories/tailoring/head",
+        "name": "Explorer's Hat",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/tailoring",
+            "level": 100
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/tailoring",
+            "value": 120000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/tailoring_essence",
+                "dropRate": 0.3333333333333333,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009027777777777778,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/red_culinary_hat",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/explorers_compass",
+                "count": 10
+            },
+            {
+                "itemHrid": "/items/dragon_leather",
+                "count": 1000
+            },
+            {
+                "itemHrid": "/items/ethereal_fabric",
+                "count": 1000
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/explorers_hat",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 128
+    },
+    "/actions/tailoring/explorers_hat_refined": {
+        "hrid": "/actions/tailoring/explorers_hat_refined",
+        "function": "/action_functions/production",
+        "type": "/action_types/tailoring",
+        "category": "/action_categories/tailoring/head",
+        "name": "Explorer's Hat ★",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/tailoring",
+            "level": 110
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/tailoring",
+            "value": 180000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/tailoring_essence",
+                "dropRate": 0.35,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0009722222222222222,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/explorers_hat",
+        "retainAllEnhancement": true,
+        "inputItems": [
+            {
+                "itemHrid": "/items/labyrinth_refinement_shard",
+                "count": 150
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/explorers_hat_refined",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 154
     },
     "/actions/tailoring/flaming_robe_bottoms": {
         "hrid": "/actions/tailoring/flaming_robe_bottoms",
@@ -40114,7 +41178,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 129
+        "sortIndex": 131
     },
     "/actions/tailoring/gemini_gloves": {
         "hrid": "/actions/tailoring/gemini_gloves",
@@ -40222,7 +41286,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 139
+        "sortIndex": 141
     },
     "/actions/tailoring/giant_pouch": {
         "hrid": "/actions/tailoring/giant_pouch",
@@ -41046,7 +42110,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 142
+        "sortIndex": 144
     },
     "/actions/tailoring/kraken_tunic": {
         "hrid": "/actions/tailoring/kraken_tunic",
@@ -41154,7 +42218,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 146
+        "sortIndex": 149
     },
     "/actions/tailoring/large_pouch": {
         "hrid": "/actions/tailoring/large_pouch",
@@ -41874,7 +42938,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 141
+        "sortIndex": 143
     },
     "/actions/tailoring/marine_chaps": {
         "hrid": "/actions/tailoring/marine_chaps",
@@ -42090,7 +43154,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 138
+        "sortIndex": 140
     },
     "/actions/tailoring/medium_pouch": {
         "hrid": "/actions/tailoring/medium_pouch",
@@ -42161,64 +43225,12 @@
         "maxDifficulty": 0,
         "levelRequirement": {
             "skillHrid": "/skills/tailoring",
-            "level": 100
-        },
-        "baseTimeCost": 60000000000,
-        "experienceGain": {
-            "skillHrid": "/skills/tailoring",
-            "value": 100000
-        },
-        "dropTable": null,
-        "essenceDropTable": [
-            {
-                "itemHrid": "/items/tailoring_essence",
-                "dropRate": 0.3333333333333333,
-                "minCount": 1,
-                "maxCount": 1
-            }
-        ],
-        "rareDropTable": [
-            {
-                "itemHrid": "/items/large_artisans_crate",
-                "dropRate": 0.0009027777777777778,
-                "minCount": 1,
-                "maxCount": 1
-            }
-        ],
-        "upgradeItemHrid": "/items/dragon_belt",
-        "retainAllEnhancement": false,
-        "inputItems": [
-            {
-                "itemHrid": "/items/orions_star",
-                "count": 20
-            }
-        ],
-        "outputItems": [
-            {
-                "itemHrid": "/items/orions_belt",
-                "count": 1
-            }
-        ],
-        "combatZoneInfo": null,
-        "maxPartySize": 0,
-        "buffs": null,
-        "sortIndex": 128
-    },
-    "/actions/tailoring/orions_belt_refined": {
-        "hrid": "/actions/tailoring/orions_belt_refined",
-        "function": "/action_functions/production",
-        "type": "/action_types/tailoring",
-        "category": "/action_categories/tailoring/belt",
-        "name": "Orion's Belt ★",
-        "maxDifficulty": 0,
-        "levelRequirement": {
-            "skillHrid": "/skills/tailoring",
             "level": 110
         },
         "baseTimeCost": 60000000000,
         "experienceGain": {
             "skillHrid": "/skills/tailoring",
-            "value": 150000
+            "value": 200000
         },
         "dropTable": null,
         "essenceDropTable": [
@@ -42233,6 +43245,70 @@
             {
                 "itemHrid": "/items/large_artisans_crate",
                 "dropRate": 0.0009722222222222222,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "upgradeItemHrid": "/items/dragon_belt",
+        "retainAllEnhancement": false,
+        "inputItems": [
+            {
+                "itemHrid": "/items/orions_star",
+                "count": 20
+            },
+            {
+                "itemHrid": "/items/eternal_cheese",
+                "count": 1000
+            },
+            {
+                "itemHrid": "/items/dragon_leather",
+                "count": 1000
+            },
+            {
+                "itemHrid": "/items/ethereal_fabric",
+                "count": 1000
+            }
+        ],
+        "outputItems": [
+            {
+                "itemHrid": "/items/orions_belt",
+                "count": 1
+            }
+        ],
+        "combatZoneInfo": null,
+        "maxPartySize": 0,
+        "buffs": null,
+        "sortIndex": 156
+    },
+    "/actions/tailoring/orions_belt_refined": {
+        "hrid": "/actions/tailoring/orions_belt_refined",
+        "function": "/action_functions/production",
+        "type": "/action_types/tailoring",
+        "category": "/action_categories/tailoring/belt",
+        "name": "Orion's Belt ★",
+        "maxDifficulty": 0,
+        "levelRequirement": {
+            "skillHrid": "/skills/tailoring",
+            "level": 120
+        },
+        "baseTimeCost": 60000000000,
+        "experienceGain": {
+            "skillHrid": "/skills/tailoring",
+            "value": 300000
+        },
+        "dropTable": null,
+        "essenceDropTable": [
+            {
+                "itemHrid": "/items/tailoring_essence",
+                "dropRate": 0.3666666666666667,
+                "minCount": 1,
+                "maxCount": 1
+            }
+        ],
+        "rareDropTable": [
+            {
+                "itemHrid": "/items/large_artisans_crate",
+                "dropRate": 0.0010416666666666667,
                 "minCount": 1,
                 "maxCount": 1
             }
@@ -42254,7 +43330,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 150
+        "sortIndex": 157
     },
     "/actions/tailoring/pathfinder_boots": {
         "hrid": "/actions/tailoring/pathfinder_boots",
@@ -42366,7 +43442,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 136
+        "sortIndex": 138
     },
     "/actions/tailoring/pathseeker_boots": {
         "hrid": "/actions/tailoring/pathseeker_boots",
@@ -42478,7 +43554,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 137
+        "sortIndex": 139
     },
     "/actions/tailoring/radiant_boots": {
         "hrid": "/actions/tailoring/radiant_boots",
@@ -43704,7 +44780,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 145
+        "sortIndex": 147
     },
     "/actions/tailoring/royal_fire_robe_top": {
         "hrid": "/actions/tailoring/royal_fire_robe_top",
@@ -43816,7 +44892,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 149
+        "sortIndex": 152
     },
     "/actions/tailoring/royal_nature_robe_bottoms": {
         "hrid": "/actions/tailoring/royal_nature_robe_bottoms",
@@ -43924,7 +45000,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 144
+        "sortIndex": 146
     },
     "/actions/tailoring/royal_nature_robe_top": {
         "hrid": "/actions/tailoring/royal_nature_robe_top",
@@ -44032,7 +45108,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 148
+        "sortIndex": 151
     },
     "/actions/tailoring/royal_water_robe_bottoms": {
         "hrid": "/actions/tailoring/royal_water_robe_bottoms",
@@ -44144,7 +45220,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 143
+        "sortIndex": 145
     },
     "/actions/tailoring/royal_water_robe_top": {
         "hrid": "/actions/tailoring/royal_water_robe_top",
@@ -44256,7 +45332,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 147
+        "sortIndex": 150
     },
     "/actions/tailoring/shoebill_shoes": {
         "hrid": "/actions/tailoring/shoebill_shoes",
@@ -44740,7 +45816,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 134
+        "sortIndex": 136
     },
     "/actions/tailoring/small_pouch": {
         "hrid": "/actions/tailoring/small_pouch",
@@ -45004,7 +46080,7 @@
         "baseTimeCost": 30000000000,
         "experienceGain": {
             "skillHrid": "/skills/tailoring",
-            "value": 21600
+            "value": 32400
         },
         "dropTable": null,
         "essenceDropTable": [
@@ -45033,6 +46109,10 @@
             {
                 "itemHrid": "/items/dragon_leather",
                 "count": 500
+            },
+            {
+                "itemHrid": "/items/ethereal_fabric",
+                "count": 500
             }
         ],
         "outputItems": [
@@ -45044,7 +46124,7 @@
         "combatZoneInfo": null,
         "maxPartySize": 0,
         "buffs": null,
-        "sortIndex": 126
+        "sortIndex": 130
     },
     "/actions/tailoring/umbral_boots": {
         "hrid": "/actions/tailoring/umbral_boots",

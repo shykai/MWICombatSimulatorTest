@@ -497,7 +497,13 @@ class CombatSimulator extends EventTarget {
                 isParryCounter = true;
             }
 
-            let attackResult = CombatUtilities.processAttack(source, target);
+            if (isParryCounter) {
+                let lowestHpParryPartyUnit = aliveTargets.reduce((prev, cur) => prev.combatDetails.currentHitpoints < cur.combatDetails.currentHitpoints ? prev : cur);
+                const addedHealth = lowestHpParryPartyUnit.addHitpoints(100);
+                this.simResult.addHitpointsGained(lowestHpParryPartyUnit, "parry", addedHealth);
+            }
+
+            let attackResult = CombatUtilities.processAttack(source, target, null, true, !isParryCounter && i == (aliveTargets.length - 1));
             if (this.zone?.isDungeon && target.isPlayer && attackResult.didHit && attackResult.damageDone > 0) {
                 const log = this.generateCombatLog(source, "autoAttack", target, attackResult);
                 this.addToWipeLogs(log);
@@ -1445,16 +1451,22 @@ class CombatSimulator extends EventTarget {
         let isEchoHit = abilityEffect.isEchoHit ?? false;
         let isFirstTarget = true;
 
-        for (let target of targets.filter((unit) => unit && unit.combatDetails.currentHitpoints > 0)) {
+        const aliveTargets = targets.filter((unit) => unit && unit.combatDetails.currentHitpoints > 0);
+
+        for (let target of aliveTargets) {
             let parryTarget = undefined;
             if (!isSkipParry) {
-                parryTarget = this.checkParry(targets);
+                parryTarget = this.checkParry(aliveTargets);
                 isSkipParry = true; //  parry check only once on first target
             }
             
             if (parryTarget) {
                 let tempTarget = source;
                 let tempSource = parryTarget;
+
+                let lowestHpParryPartyUnit = aliveTargets.reduce((prev, cur) => prev.combatDetails.currentHitpoints < cur.combatDetails.currentHitpoints ? prev : cur);
+                const addedHealth = lowestHpParryPartyUnit.addHitpoints(100);
+                this.simResult.addHitpointsGained(lowestHpParryPartyUnit, "parry", addedHealth);
 
                 let attackResult = CombatUtilities.processAttack(tempSource, tempTarget);
 

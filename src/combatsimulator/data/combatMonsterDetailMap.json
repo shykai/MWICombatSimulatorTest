@@ -1264,6 +1264,13 @@
                 "maxCount": 1
             },
             {
+                "itemHrid": "/items/destruction_rune",
+                "dropRate": -0.015,
+                "dropRatePerDifficultyTier": 0.005,
+                "minCount": 1,
+                "maxCount": 1
+            },
+            {
                 "itemHrid": "/items/basic_magic_charm",
                 "dropRate": -0.012,
                 "dropRatePerDifficultyTier": 0.006,
@@ -1557,6 +1564,13 @@
                 "maxCount": 1
             },
             {
+                "itemHrid": "/items/creation_rune",
+                "dropRate": -0.06,
+                "dropRatePerDifficultyTier": 0.02,
+                "minCount": 1,
+                "maxCount": 1
+            },
+            {
                 "itemHrid": "/items/basic_defense_charm",
                 "dropRate": -0.009,
                 "dropRatePerDifficultyTier": 0.006,
@@ -1833,6 +1847,13 @@
                 "itemHrid": "/items/burning_key_fragment",
                 "dropRate": -0.02,
                 "dropRatePerDifficultyTier": 0.04,
+                "minCount": 1,
+                "maxCount": 1
+            },
+            {
+                "itemHrid": "/items/destruction_rune",
+                "dropRate": -0.06,
+                "dropRatePerDifficultyTier": 0.02,
                 "minCount": 1,
                 "maxCount": 1
             },
@@ -2411,6 +2432,13 @@
                 "maxCount": 1
             },
             {
+                "itemHrid": "/items/change_rune",
+                "dropRate": -0.06,
+                "dropRatePerDifficultyTier": 0.02,
+                "minCount": 1,
+                "maxCount": 1
+            },
+            {
                 "itemHrid": "/items/basic_attack_charm",
                 "dropRate": -0.009,
                 "dropRatePerDifficultyTier": 0.006,
@@ -2604,6 +2632,13 @@
                 "itemHrid": "/items/dragon_key_fragment",
                 "dropRate": 0.05,
                 "dropRatePerDifficultyTier": 0.1,
+                "minCount": 1,
+                "maxCount": 1
+            },
+            {
+                "itemHrid": "/items/chaos_rune",
+                "dropRate": -0.06,
+                "dropRatePerDifficultyTier": 0.06,
                 "minCount": 1,
                 "maxCount": 1
             }
@@ -3468,6 +3503,13 @@
                 "dropRatePerDifficultyTier": 0.0005,
                 "minCount": 1,
                 "maxCount": 1
+            },
+            {
+                "itemHrid": "/items/power_rune",
+                "dropRate": 0,
+                "dropRatePerDifficultyTier": 0.0025,
+                "minCount": 1,
+                "maxCount": 1
             }
         ],
         "rareDropTable": [
@@ -4302,6 +4344,13 @@
                 "dropRatePerDifficultyTier": 0.0005,
                 "minCount": 1,
                 "maxCount": 1
+            },
+            {
+                "itemHrid": "/items/power_rune",
+                "dropRate": 0,
+                "dropRatePerDifficultyTier": 0.0025,
+                "minCount": 1,
+                "maxCount": 1
             }
         ],
         "rareDropTable": [
@@ -5058,6 +5107,13 @@
                 "itemHrid": "/items/purple_key_fragment",
                 "dropRate": -0.015,
                 "dropRatePerDifficultyTier": 0.03,
+                "minCount": 1,
+                "maxCount": 1
+            },
+            {
+                "itemHrid": "/items/destruction_rune",
+                "dropRate": -0.02,
+                "dropRatePerDifficultyTier": 0.005,
                 "minCount": 1,
                 "maxCount": 1
             },
@@ -6974,6 +7030,13 @@
                 "maxCount": 1
             },
             {
+                "itemHrid": "/items/creation_rune",
+                "dropRate": -0.02,
+                "dropRatePerDifficultyTier": 0.005,
+                "minCount": 1,
+                "maxCount": 1
+            },
+            {
                 "itemHrid": "/items/basic_intelligence_charm",
                 "dropRate": -0.01,
                 "dropRatePerDifficultyTier": 0.005,
@@ -7447,6 +7510,13 @@
                 "itemHrid": "/items/blue_key_fragment",
                 "dropRate": -0.0125,
                 "dropRatePerDifficultyTier": 0.025,
+                "minCount": 1,
+                "maxCount": 1
+            },
+            {
+                "itemHrid": "/items/change_rune",
+                "dropRate": -0.02,
+                "dropRatePerDifficultyTier": 0.005,
                 "minCount": 1,
                 "maxCount": 1
             },
@@ -9020,6 +9090,13 @@
                 "maxCount": 1
             },
             {
+                "itemHrid": "/items/creation_rune",
+                "dropRate": -0.015,
+                "dropRatePerDifficultyTier": 0.005,
+                "minCount": 1,
+                "maxCount": 1
+            },
+            {
                 "itemHrid": "/items/basic_stamina_charm",
                 "dropRate": -0.006,
                 "dropRatePerDifficultyTier": 0.003,
@@ -9722,6 +9799,13 @@
                 "itemHrid": "/items/critical_aura",
                 "dropRate": 0,
                 "dropRatePerDifficultyTier": 0.0005,
+                "minCount": 1,
+                "maxCount": 1
+            },
+            {
+                "itemHrid": "/items/power_rune",
+                "dropRate": 0,
+                "dropRatePerDifficultyTier": 0.0025,
                 "minCount": 1,
                 "maxCount": 1
             }
@@ -10793,6 +10877,13 @@
                 "itemHrid": "/items/white_key_fragment",
                 "dropRate": -0.015,
                 "dropRatePerDifficultyTier": 0.03,
+                "minCount": 1,
+                "maxCount": 1
+            },
+            {
+                "itemHrid": "/items/change_rune",
+                "dropRate": -0.015,
+                "dropRatePerDifficultyTier": 0.005,
                 "minCount": 1,
                 "maxCount": 1
             },

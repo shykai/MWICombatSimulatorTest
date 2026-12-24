@@ -63,29 +63,7 @@
             0.04
         ],
         "weight": 0.1,
-        "sortIndex": 114
-    },
-    "/talisman_modifiers/alchemy_challenge_success": {
-        "hrid": "/talisman_modifiers/alchemy_challenge_success",
-        "name": "Alchemy Challenge Success",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "AlchemyChallengeSuccess"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.03,
-            0.045,
-            0.06,
-            0.075,
-            0.09,
-            0.12
-        ],
-        "weight": 1,
-        "sortIndex": 112
+        "sortIndex": 84
     },
     "/talisman_modifiers/alchemy_efficiency": {
         "hrid": "/talisman_modifiers/alchemy_efficiency",
@@ -99,37 +77,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 71
-    },
-    "/talisman_modifiers/alchemy_essence_find": {
-        "hrid": "/talisman_modifiers/alchemy_essence_find",
-        "name": "Alchemy Essence Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "AlchemyEssenceFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.15,
-            0.225,
-            0.3,
-            0.375,
-            0.45,
-            0.6
-        ],
-        "weight": 1,
-        "sortIndex": 101
+        "sortIndex": 69
     },
     "/talisman_modifiers/alchemy_experience": {
         "hrid": "/talisman_modifiers/alchemy_experience",
@@ -143,37 +99,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 80
-    },
-    "/talisman_modifiers/alchemy_rare_find": {
-        "hrid": "/talisman_modifiers/alchemy_rare_find",
-        "name": "Alchemy Rare Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/rare_find",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "AlchemyRareFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.09,
-            0.135,
-            0.18,
-            0.225,
-            0.27,
-            0.36
-        ],
-        "weight": 1,
-        "sortIndex": 90
+        "sortIndex": 79
     },
     "/talisman_modifiers/alchemy_speed": {
         "hrid": "/talisman_modifiers/alchemy_speed",
@@ -187,15 +121,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 61
+        "sortIndex": 58
     },
     "/talisman_modifiers/armor": {
         "hrid": "/talisman_modifiers/armor",
@@ -217,7 +151,7 @@
             12
         ],
         "weight": 1,
-        "sortIndex": 23
+        "sortIndex": 26
     },
     "/talisman_modifiers/armor_penetration": {
         "hrid": "/talisman_modifiers/armor_penetration",
@@ -239,7 +173,7 @@
             0.08
         ],
         "weight": 1,
-        "sortIndex": 9
+        "sortIndex": 18
     },
     "/talisman_modifiers/attack_experience": {
         "hrid": "/talisman_modifiers/attack_experience",
@@ -307,28 +241,6 @@
         "weight": 1,
         "sortIndex": 1
     },
-    "/talisman_modifiers/brewing_challenge_success": {
-        "hrid": "/talisman_modifiers/brewing_challenge_success",
-        "name": "Brewing Challenge Success",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "BrewingChallengeSuccess"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.03,
-            0.045,
-            0.06,
-            0.075,
-            0.09,
-            0.12
-        ],
-        "weight": 1,
-        "sortIndex": 111
-    },
     "/talisman_modifiers/brewing_efficiency": {
         "hrid": "/talisman_modifiers/brewing_efficiency",
         "name": "Brewing Efficiency",
@@ -341,37 +253,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 70
-    },
-    "/talisman_modifiers/brewing_essence_find": {
-        "hrid": "/talisman_modifiers/brewing_essence_find",
-        "name": "Brewing Essence Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "BrewingEssenceFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.15,
-            0.225,
-            0.3,
-            0.375,
-            0.45,
-            0.6
-        ],
-        "weight": 1,
-        "sortIndex": 100
+        "sortIndex": 68
     },
     "/talisman_modifiers/brewing_experience": {
         "hrid": "/talisman_modifiers/brewing_experience",
@@ -385,37 +275,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 79
-    },
-    "/talisman_modifiers/brewing_rare_find": {
-        "hrid": "/talisman_modifiers/brewing_rare_find",
-        "name": "Brewing Rare Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/rare_find",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "BrewingRareFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.09,
-            0.135,
-            0.18,
-            0.225,
-            0.27,
-            0.36
-        ],
-        "weight": 1,
-        "sortIndex": 89
+        "sortIndex": 78
     },
     "/talisman_modifiers/brewing_speed": {
         "hrid": "/talisman_modifiers/brewing_speed",
@@ -429,15 +297,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 60
+        "sortIndex": 57
     },
     "/talisman_modifiers/cast_speed": {
         "hrid": "/talisman_modifiers/cast_speed",
@@ -461,28 +329,6 @@
         "weight": 1,
         "sortIndex": 4
     },
-    "/talisman_modifiers/cheesesmithing_challenge_success": {
-        "hrid": "/talisman_modifiers/cheesesmithing_challenge_success",
-        "name": "Cheesesmithing Challenge Success",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "CheesesmithingChallengeSuccess"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.03,
-            0.045,
-            0.06,
-            0.075,
-            0.09,
-            0.12
-        ],
-        "weight": 1,
-        "sortIndex": 107
-    },
     "/talisman_modifiers/cheesesmithing_efficiency": {
         "hrid": "/talisman_modifiers/cheesesmithing_efficiency",
         "name": "Cheesesmithing Efficiency",
@@ -495,37 +341,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 66
-    },
-    "/talisman_modifiers/cheesesmithing_essence_find": {
-        "hrid": "/talisman_modifiers/cheesesmithing_essence_find",
-        "name": "Cheesesmithing Essence Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "CheesesmithingEssenceFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.15,
-            0.225,
-            0.3,
-            0.375,
-            0.45,
-            0.6
-        ],
-        "weight": 1,
-        "sortIndex": 96
+        "sortIndex": 64
     },
     "/talisman_modifiers/cheesesmithing_experience": {
         "hrid": "/talisman_modifiers/cheesesmithing_experience",
@@ -539,37 +363,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 75
-    },
-    "/talisman_modifiers/cheesesmithing_rare_find": {
-        "hrid": "/talisman_modifiers/cheesesmithing_rare_find",
-        "name": "Cheesesmithing Rare Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/rare_find",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "CheesesmithingRareFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.09,
-            0.135,
-            0.18,
-            0.225,
-            0.27,
-            0.36
-        ],
-        "weight": 1,
-        "sortIndex": 85
+        "sortIndex": 74
     },
     "/talisman_modifiers/cheesesmithing_speed": {
         "hrid": "/talisman_modifiers/cheesesmithing_speed",
@@ -583,15 +385,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 56
+        "sortIndex": 53
     },
     "/talisman_modifiers/combat_drop_rate": {
         "hrid": "/talisman_modifiers/combat_drop_rate",
@@ -679,7 +481,7 @@
             0.08
         ],
         "weight": 0.1,
-        "sortIndex": 117
+        "sortIndex": 87
     },
     "/talisman_modifiers/consistency": {
         "hrid": "/talisman_modifiers/consistency",
@@ -703,28 +505,6 @@
         "weight": 0.1,
         "sortIndex": 48
     },
-    "/talisman_modifiers/cooking_challenge_success": {
-        "hrid": "/talisman_modifiers/cooking_challenge_success",
-        "name": "Cooking Challenge Success",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "CookingChallengeSuccess"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.03,
-            0.045,
-            0.06,
-            0.075,
-            0.09,
-            0.12
-        ],
-        "weight": 1,
-        "sortIndex": 110
-    },
     "/talisman_modifiers/cooking_efficiency": {
         "hrid": "/talisman_modifiers/cooking_efficiency",
         "name": "Cooking Efficiency",
@@ -737,37 +517,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 69
-    },
-    "/talisman_modifiers/cooking_essence_find": {
-        "hrid": "/talisman_modifiers/cooking_essence_find",
-        "name": "Cooking Essence Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "CookingEssenceFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.15,
-            0.225,
-            0.3,
-            0.375,
-            0.45,
-            0.6
-        ],
-        "weight": 1,
-        "sortIndex": 99
+        "sortIndex": 67
     },
     "/talisman_modifiers/cooking_experience": {
         "hrid": "/talisman_modifiers/cooking_experience",
@@ -781,37 +539,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 78
-    },
-    "/talisman_modifiers/cooking_rare_find": {
-        "hrid": "/talisman_modifiers/cooking_rare_find",
-        "name": "Cooking Rare Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/rare_find",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "CookingRareFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.09,
-            0.135,
-            0.18,
-            0.225,
-            0.27,
-            0.36
-        ],
-        "weight": 1,
-        "sortIndex": 88
+        "sortIndex": 77
     },
     "/talisman_modifiers/cooking_speed": {
         "hrid": "/talisman_modifiers/cooking_speed",
@@ -825,37 +561,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 59
-    },
-    "/talisman_modifiers/crafting_challenge_success": {
-        "hrid": "/talisman_modifiers/crafting_challenge_success",
-        "name": "Crafting Challenge Success",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "CraftingChallengeSuccess"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.03,
-            0.045,
-            0.06,
-            0.075,
-            0.09,
-            0.12
-        ],
-        "weight": 1,
-        "sortIndex": 108
+        "sortIndex": 56
     },
     "/talisman_modifiers/crafting_efficiency": {
         "hrid": "/talisman_modifiers/crafting_efficiency",
@@ -869,37 +583,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 67
-    },
-    "/talisman_modifiers/crafting_essence_find": {
-        "hrid": "/talisman_modifiers/crafting_essence_find",
-        "name": "Crafting Essence Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "CraftingEssenceFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.15,
-            0.225,
-            0.3,
-            0.375,
-            0.45,
-            0.6
-        ],
-        "weight": 1,
-        "sortIndex": 97
+        "sortIndex": 65
     },
     "/talisman_modifiers/crafting_experience": {
         "hrid": "/talisman_modifiers/crafting_experience",
@@ -913,37 +605,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 76
-    },
-    "/talisman_modifiers/crafting_rare_find": {
-        "hrid": "/talisman_modifiers/crafting_rare_find",
-        "name": "Crafting Rare Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/rare_find",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "CraftingRareFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.09,
-            0.135,
-            0.18,
-            0.225,
-            0.27,
-            0.36
-        ],
-        "weight": 1,
-        "sortIndex": 86
+        "sortIndex": 75
     },
     "/talisman_modifiers/crafting_speed": {
         "hrid": "/talisman_modifiers/crafting_speed",
@@ -957,15 +627,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 57
+        "sortIndex": 54
     },
     "/talisman_modifiers/critical_damage": {
         "hrid": "/talisman_modifiers/critical_damage",
@@ -1031,7 +701,7 @@
             -0.02
         ],
         "weight": 1,
-        "sortIndex": 24
+        "sortIndex": 28
     },
     "/talisman_modifiers/defense_experience": {
         "hrid": "/talisman_modifiers/defense_experience",
@@ -1075,7 +745,7 @@
             0.12
         ],
         "weight": 1,
-        "sortIndex": 16
+        "sortIndex": 14
     },
     "/talisman_modifiers/echo": {
         "hrid": "/talisman_modifiers/echo",
@@ -1121,7 +791,7 @@
             0.08
         ],
         "weight": 1,
-        "sortIndex": 18
+        "sortIndex": 16
     },
     "/talisman_modifiers/elemental_penetration": {
         "hrid": "/talisman_modifiers/elemental_penetration",
@@ -1169,51 +839,7 @@
             12
         ],
         "weight": 1,
-        "sortIndex": 31
-    },
-    "/talisman_modifiers/enhancing_challenge_success": {
-        "hrid": "/talisman_modifiers/enhancing_challenge_success",
-        "name": "Enhancing Challenge Success",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "EnhancingChallengeSuccess"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.03,
-            0.045,
-            0.06,
-            0.075,
-            0.09,
-            0.12
-        ],
-        "weight": 1,
-        "sortIndex": 113
-    },
-    "/talisman_modifiers/enhancing_essence_find": {
-        "hrid": "/talisman_modifiers/enhancing_essence_find",
-        "name": "Enhancing Essence Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "EnhancingEssenceFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.15,
-            0.225,
-            0.3,
-            0.375,
-            0.45,
-            0.6
-        ],
-        "weight": 1,
-        "sortIndex": 102
+        "sortIndex": 27
     },
     "/talisman_modifiers/enhancing_experience": {
         "hrid": "/talisman_modifiers/enhancing_experience",
@@ -1227,37 +853,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 81
-    },
-    "/talisman_modifiers/enhancing_rare_find": {
-        "hrid": "/talisman_modifiers/enhancing_rare_find",
-        "name": "Enhancing Rare Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/rare_find",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "EnhancingRareFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.09,
-            0.135,
-            0.18,
-            0.225,
-            0.27,
-            0.36
-        ],
-        "weight": 1,
-        "sortIndex": 91
+        "sortIndex": 80
     },
     "/talisman_modifiers/enhancing_speed": {
         "hrid": "/talisman_modifiers/enhancing_speed",
@@ -1271,15 +875,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 62
+        "sortIndex": 59
     },
     "/talisman_modifiers/epiphany": {
         "hrid": "/talisman_modifiers/epiphany",
@@ -1301,7 +905,7 @@
             0.04
         ],
         "weight": 0.1,
-        "sortIndex": 118
+        "sortIndex": 88
     },
     "/talisman_modifiers/essence_find": {
         "hrid": "/talisman_modifiers/essence_find",
@@ -1323,29 +927,7 @@
             0.2
         ],
         "weight": 1,
-        "sortIndex": 92
-    },
-    "/talisman_modifiers/foraging_challenge_success": {
-        "hrid": "/talisman_modifiers/foraging_challenge_success",
-        "name": "Foraging Challenge Success",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "ForagingChallengeSuccess"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.03,
-            0.045,
-            0.06,
-            0.075,
-            0.09,
-            0.12
-        ],
-        "weight": 1,
-        "sortIndex": 105
+        "sortIndex": 82
     },
     "/talisman_modifiers/foraging_efficiency": {
         "hrid": "/talisman_modifiers/foraging_efficiency",
@@ -1359,37 +941,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 64
-    },
-    "/talisman_modifiers/foraging_essence_find": {
-        "hrid": "/talisman_modifiers/foraging_essence_find",
-        "name": "Foraging Essence Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "ForagingEssenceFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.15,
-            0.225,
-            0.3,
-            0.375,
-            0.45,
-            0.6
-        ],
-        "weight": 1,
-        "sortIndex": 94
+        "sortIndex": 62
     },
     "/talisman_modifiers/foraging_experience": {
         "hrid": "/talisman_modifiers/foraging_experience",
@@ -1403,37 +963,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 73
-    },
-    "/talisman_modifiers/foraging_rare_find": {
-        "hrid": "/talisman_modifiers/foraging_rare_find",
-        "name": "Foraging Rare Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/rare_find",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "ForagingRareFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.09,
-            0.135,
-            0.18,
-            0.225,
-            0.27,
-            0.36
-        ],
-        "weight": 1,
-        "sortIndex": 83
+        "sortIndex": 72
     },
     "/talisman_modifiers/foraging_speed": {
         "hrid": "/talisman_modifiers/foraging_speed",
@@ -1447,15 +985,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 54
+        "sortIndex": 51
     },
     "/talisman_modifiers/fortify": {
         "hrid": "/talisman_modifiers/fortify",
@@ -1499,7 +1037,7 @@
             0.04
         ],
         "weight": 1,
-        "sortIndex": 8
+        "sortIndex": 17
     },
     "/talisman_modifiers/hp_regen": {
         "hrid": "/talisman_modifiers/hp_regen",
@@ -1521,7 +1059,7 @@
             0.0012
         ],
         "weight": 1,
-        "sortIndex": 26
+        "sortIndex": 31
     },
     "/talisman_modifiers/intelligence_experience": {
         "hrid": "/talisman_modifiers/intelligence_experience",
@@ -1565,7 +1103,7 @@
             0.12
         ],
         "weight": 0.1,
-        "sortIndex": 116
+        "sortIndex": 86
     },
     "/talisman_modifiers/magic_accuracy": {
         "hrid": "/talisman_modifiers/magic_accuracy",
@@ -1587,7 +1125,7 @@
             0.32
         ],
         "weight": 1,
-        "sortIndex": 12
+        "sortIndex": 10
     },
     "/talisman_modifiers/magic_damage": {
         "hrid": "/talisman_modifiers/magic_damage",
@@ -1609,7 +1147,7 @@
             0.12
         ],
         "weight": 1,
-        "sortIndex": 15
+        "sortIndex": 13
     },
     "/talisman_modifiers/magic_evasion": {
         "hrid": "/talisman_modifiers/magic_evasion",
@@ -1631,7 +1169,7 @@
             0.32
         ],
         "weight": 1,
-        "sortIndex": 30
+        "sortIndex": 25
     },
     "/talisman_modifiers/magic_experience": {
         "hrid": "/talisman_modifiers/magic_experience",
@@ -1721,7 +1259,7 @@
             0.32
         ],
         "weight": 1,
-        "sortIndex": 10
+        "sortIndex": 8
     },
     "/talisman_modifiers/melee_damage": {
         "hrid": "/talisman_modifiers/melee_damage",
@@ -1745,7 +1283,7 @@
             0.12
         ],
         "weight": 1,
-        "sortIndex": 13
+        "sortIndex": 11
     },
     "/talisman_modifiers/melee_evasion": {
         "hrid": "/talisman_modifiers/melee_evasion",
@@ -1769,7 +1307,7 @@
             0.32
         ],
         "weight": 1,
-        "sortIndex": 28
+        "sortIndex": 23
     },
     "/talisman_modifiers/melee_experience": {
         "hrid": "/talisman_modifiers/melee_experience",
@@ -1793,28 +1331,6 @@
         "weight": 1,
         "sortIndex": 40
     },
-    "/talisman_modifiers/milking_challenge_success": {
-        "hrid": "/talisman_modifiers/milking_challenge_success",
-        "name": "Milking Challenge Success",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "MilkingChallengeSuccess"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.03,
-            0.045,
-            0.06,
-            0.075,
-            0.09,
-            0.12
-        ],
-        "weight": 1,
-        "sortIndex": 104
-    },
     "/talisman_modifiers/milking_efficiency": {
         "hrid": "/talisman_modifiers/milking_efficiency",
         "name": "Milking Efficiency",
@@ -1827,37 +1343,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 63
-    },
-    "/talisman_modifiers/milking_essence_find": {
-        "hrid": "/talisman_modifiers/milking_essence_find",
-        "name": "Milking Essence Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "MilkingEssenceFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.15,
-            0.225,
-            0.3,
-            0.375,
-            0.45,
-            0.6
-        ],
-        "weight": 1,
-        "sortIndex": 93
+        "sortIndex": 61
     },
     "/talisman_modifiers/milking_experience": {
         "hrid": "/talisman_modifiers/milking_experience",
@@ -1871,37 +1365,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 72
-    },
-    "/talisman_modifiers/milking_rare_find": {
-        "hrid": "/talisman_modifiers/milking_rare_find",
-        "name": "Milking Rare Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/rare_find",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "MilkingRareFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.09,
-            0.135,
-            0.18,
-            0.225,
-            0.27,
-            0.36
-        ],
-        "weight": 1,
-        "sortIndex": 82
+        "sortIndex": 71
     },
     "/talisman_modifiers/milking_speed": {
         "hrid": "/talisman_modifiers/milking_speed",
@@ -1915,15 +1387,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 53
+        "sortIndex": 50
     },
     "/talisman_modifiers/mp_regen": {
         "hrid": "/talisman_modifiers/mp_regen",
@@ -1945,7 +1417,7 @@
             0.0012
         ],
         "weight": 1,
-        "sortIndex": 27
+        "sortIndex": 32
     },
     "/talisman_modifiers/overkill": {
         "hrid": "/talisman_modifiers/overkill",
@@ -1989,7 +1461,7 @@
             0.04
         ],
         "weight": 1,
-        "sortIndex": 17
+        "sortIndex": 15
     },
     "/talisman_modifiers/prosperity": {
         "hrid": "/talisman_modifiers/prosperity",
@@ -2011,7 +1483,7 @@
             0.12
         ],
         "weight": 0.1,
-        "sortIndex": 115
+        "sortIndex": 85
     },
     "/talisman_modifiers/ranged_accuracy": {
         "hrid": "/talisman_modifiers/ranged_accuracy",
@@ -2033,7 +1505,7 @@
             0.32
         ],
         "weight": 1,
-        "sortIndex": 11
+        "sortIndex": 9
     },
     "/talisman_modifiers/ranged_damage": {
         "hrid": "/talisman_modifiers/ranged_damage",
@@ -2055,7 +1527,7 @@
             0.12
         ],
         "weight": 1,
-        "sortIndex": 14
+        "sortIndex": 12
     },
     "/talisman_modifiers/ranged_evasion": {
         "hrid": "/talisman_modifiers/ranged_evasion",
@@ -2077,7 +1549,7 @@
             0.32
         ],
         "weight": 1,
-        "sortIndex": 29
+        "sortIndex": 24
     },
     "/talisman_modifiers/ranged_experience": {
         "hrid": "/talisman_modifiers/ranged_experience",
@@ -2143,7 +1615,7 @@
             0.04
         ],
         "weight": 1,
-        "sortIndex": 103
+        "sortIndex": 83
     },
     "/talisman_modifiers/skilling_efficiency": {
         "hrid": "/talisman_modifiers/skilling_efficiency",
@@ -2165,7 +1637,7 @@
             0.04
         ],
         "weight": 1,
-        "sortIndex": 50
+        "sortIndex": 60
     },
     "/talisman_modifiers/skilling_experience": {
         "hrid": "/talisman_modifiers/skilling_experience",
@@ -2187,7 +1659,7 @@
             0.04
         ],
         "weight": 1,
-        "sortIndex": 51
+        "sortIndex": 70
     },
     "/talisman_modifiers/skilling_rare_find": {
         "hrid": "/talisman_modifiers/skilling_rare_find",
@@ -2209,7 +1681,7 @@
             0.12
         ],
         "weight": 1,
-        "sortIndex": 52
+        "sortIndex": 81
     },
     "/talisman_modifiers/skilling_speed": {
         "hrid": "/talisman_modifiers/skilling_speed",
@@ -2277,28 +1749,6 @@
         "weight": 1,
         "sortIndex": 36
     },
-    "/talisman_modifiers/tailoring_challenge_success": {
-        "hrid": "/talisman_modifiers/tailoring_challenge_success",
-        "name": "Tailoring Challenge Success",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "TailoringChallengeSuccess"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.03,
-            0.045,
-            0.06,
-            0.075,
-            0.09,
-            0.12
-        ],
-        "weight": 1,
-        "sortIndex": 109
-    },
     "/talisman_modifiers/tailoring_efficiency": {
         "hrid": "/talisman_modifiers/tailoring_efficiency",
         "name": "Tailoring Efficiency",
@@ -2311,37 +1761,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 68
-    },
-    "/talisman_modifiers/tailoring_essence_find": {
-        "hrid": "/talisman_modifiers/tailoring_essence_find",
-        "name": "Tailoring Essence Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "TailoringEssenceFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.15,
-            0.225,
-            0.3,
-            0.375,
-            0.45,
-            0.6
-        ],
-        "weight": 1,
-        "sortIndex": 98
+        "sortIndex": 66
     },
     "/talisman_modifiers/tailoring_experience": {
         "hrid": "/talisman_modifiers/tailoring_experience",
@@ -2355,37 +1783,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 77
-    },
-    "/talisman_modifiers/tailoring_rare_find": {
-        "hrid": "/talisman_modifiers/tailoring_rare_find",
-        "name": "Tailoring Rare Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/rare_find",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "TailoringRareFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.09,
-            0.135,
-            0.18,
-            0.225,
-            0.27,
-            0.36
-        ],
-        "weight": 1,
-        "sortIndex": 87
+        "sortIndex": 76
     },
     "/talisman_modifiers/tailoring_speed": {
         "hrid": "/talisman_modifiers/tailoring_speed",
@@ -2399,15 +1805,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 58
+        "sortIndex": 55
     },
     "/talisman_modifiers/tenacity": {
         "hrid": "/talisman_modifiers/tenacity",
@@ -2429,7 +1835,7 @@
             24
         ],
         "weight": 1,
-        "sortIndex": 25
+        "sortIndex": 29
     },
     "/talisman_modifiers/thorns": {
         "hrid": "/talisman_modifiers/thorns",
@@ -2474,29 +1880,7 @@
             16
         ],
         "weight": 1,
-        "sortIndex": 32
-    },
-    "/talisman_modifiers/woodcutting_challenge_success": {
-        "hrid": "/talisman_modifiers/woodcutting_challenge_success",
-        "name": "Woodcutting Challenge Success",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "WoodcuttingChallengeSuccess"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.03,
-            0.045,
-            0.06,
-            0.075,
-            0.09,
-            0.12
-        ],
-        "weight": 1,
-        "sortIndex": 106
+        "sortIndex": 30
     },
     "/talisman_modifiers/woodcutting_efficiency": {
         "hrid": "/talisman_modifiers/woodcutting_efficiency",
@@ -2510,37 +1894,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 65
-    },
-    "/talisman_modifiers/woodcutting_essence_find": {
-        "hrid": "/talisman_modifiers/woodcutting_essence_find",
-        "name": "Woodcutting Essence Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/other",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "WoodcuttingEssenceFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.15,
-            0.225,
-            0.3,
-            0.375,
-            0.45,
-            0.6
-        ],
-        "weight": 1,
-        "sortIndex": 95
+        "sortIndex": 63
     },
     "/talisman_modifiers/woodcutting_experience": {
         "hrid": "/talisman_modifiers/woodcutting_experience",
@@ -2554,37 +1916,15 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 74
-    },
-    "/talisman_modifiers/woodcutting_rare_find": {
-        "hrid": "/talisman_modifiers/woodcutting_rare_find",
-        "name": "Woodcutting Rare Find",
-        "talismanTypeHrid": "/talisman_types/skilling",
-        "groupHrid": "/talisman_modifier_groups/rare_find",
-        "scopeHrid": "/talisman_modifier_scopes/specific",
-        "targetHrid": "/talisman_modifier_targets/noncombat_stat",
-        "keys": [
-            "WoodcuttingRareFind"
-        ],
-        "isPercent": true,
-        "gradeValues": [
-            0.09,
-            0.135,
-            0.18,
-            0.225,
-            0.27,
-            0.36
-        ],
-        "weight": 1,
-        "sortIndex": 84
+        "sortIndex": 73
     },
     "/talisman_modifiers/woodcutting_speed": {
         "hrid": "/talisman_modifiers/woodcutting_speed",
@@ -2598,14 +1938,14 @@
         ],
         "isPercent": true,
         "gradeValues": [
+            0.02,
             0.03,
-            0.045,
+            0.04,
+            0.05,
             0.06,
-            0.075,
-            0.09,
-            0.12
+            0.08
         ],
         "weight": 1,
-        "sortIndex": 55
+        "sortIndex": 52
     }
 }

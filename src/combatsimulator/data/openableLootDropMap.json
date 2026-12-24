@@ -229,13 +229,19 @@
             "maxCount": 2
         },
         {
-            "itemHrid": "/items/taurus_horn",
+            "itemHrid": "/items/chaos_rune",
             "dropRate": 0.03,
             "minCount": 1,
             "maxCount": 1
         },
         {
-            "itemHrid": "/items/orions_light",
+            "itemHrid": "/items/balance_rune",
+            "dropRate": 0.03,
+            "minCount": 1,
+            "maxCount": 1
+        },
+        {
+            "itemHrid": "/items/infinity_rune",
             "dropRate": 0.03,
             "minCount": 1,
             "maxCount": 1
@@ -247,13 +253,25 @@
             "maxCount": 1
         },
         {
-            "itemHrid": "/items/dracos_eye",
+            "itemHrid": "/items/orions_light",
             "dropRate": 0.03,
             "minCount": 1,
             "maxCount": 1
         },
         {
             "itemHrid": "/items/orions_star",
+            "dropRate": 0.03,
+            "minCount": 1,
+            "maxCount": 1
+        },
+        {
+            "itemHrid": "/items/dracos_eye",
+            "dropRate": 0.03,
+            "minCount": 1,
+            "maxCount": 1
+        },
+        {
+            "itemHrid": "/items/taurus_horn",
             "dropRate": 0.03,
             "minCount": 1,
             "maxCount": 1
@@ -1173,6 +1191,12 @@
             "dropRate": 0.05,
             "minCount": 1,
             "maxCount": 2
+        },
+        {
+            "itemHrid": "/items/explorers_compass",
+            "dropRate": 0.02,
+            "minCount": 1,
+            "maxCount": 1
         },
         {
             "itemHrid": "/items/gatherer_cape",
