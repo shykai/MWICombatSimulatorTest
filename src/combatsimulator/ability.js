@@ -28,6 +28,8 @@ const abilityFromCombatStat = {
                 "damageOverTimeDuration": 0,
                 "armorDamageRatio": 0,
                 "armorDamageRatioLevelBonus": 0,
+                "overallResistanceDamageRatio": 0,
+                "overallResistanceDamageRatioLevelBonus": 0,
                 "hpDrainRatio": 0,
                 "pierceChance": 0,
                 "blindChance": 0,
@@ -80,6 +82,8 @@ const abilityFromCombatStat = {
                 "damageOverTimeDuration": 0,
                 "armorDamageRatio": 0,
                 "armorDamageRatioLevelBonus": 0,
+                "overallResistanceDamageRatio": 0,
+                "overallResistanceDamageRatioLevelBonus": 0,
                 "hpDrainRatio": 0,
                 "pierceChance": 0,
                 "blindChance": 0,
@@ -120,6 +124,7 @@ class Ability {
         this.cooldownDuration = gameAbility.cooldownDuration;
         this.castDuration = gameAbility.castDuration;
         this.isSpecialAbility = gameAbility.isSpecialAbility;
+        this.isCharged = gameAbility.isCharged;
 
         this.abilityEffects = [];
 
@@ -135,6 +140,7 @@ class Ability {
                 damageOverTimeRatio: effect.damageOverTimeRatio,
                 damageOverTimeDuration: effect.damageOverTimeDuration,
                 armorDamageRatio: effect.armorDamageRatio + (this.level - 1) * effect.armorDamageRatioLevelBonus,
+                overallResistanceDamageRatio: effect.overallResistanceDamageRatio + (this.level - 1) * effect.overallResistanceDamageRatioLevelBonus,
                 hpDrainRatio: effect.hpDrainRatio,
                 pierceChance: effect.pierceChance,
                 blindChance: effect.blindChance,
@@ -167,6 +173,13 @@ class Ability {
                     defaultTrigger.value
                 );
                 this.triggers.push(trigger);
+            }
+        }
+
+        this.allBuffs = [];
+        for (const abilityEffect of this.abilityEffects) {
+            if (abilityEffect.buffs) {
+                this.allBuffs.push(...abilityEffect.buffs);
             }
         }
 
@@ -203,6 +216,8 @@ class Ability {
             return true;
         }
 
+        this.updateExpectedBuffStrength(source);
+
         let shouldTrigger = true;
         for (const trigger of this.triggers) {
             if (!trigger.isActive(source, target, friendlies, enemies, currentTime)) {
@@ -211,6 +226,42 @@ class Ability {
         }
 
         return shouldTrigger;
+    }
+
+    updateExpectedBuffStrength(source) {
+        for (const trigger of this.triggers) {
+            if (trigger.comparatorHrid != "/combat_trigger_comparators/is_inactive") {
+                continue;
+            }
+
+            let buffPrefix = "/buff_uniques";
+            buffPrefix += trigger.conditionHrid.slice(trigger.conditionHrid.lastIndexOf("/"));
+
+            let strongest = null;
+            for (const buff of this.allBuffs) {
+                if (!buff.uniqueHrid.startsWith(buffPrefix)) {
+                    continue;
+                }
+
+                let ratioBoost = buff.ratioBoost;
+                let flatBoost = buff.flatBoost;
+                if (this.isSpecialAbility && buff.multiplierForSkillHrid && buff.multiplierPerSkillLevel > 0) {
+                    let multiplier =
+                        1.0 +
+                        source.combatDetails[buff.multiplierForSkillHrid.split("/")[2] + "Level"] *
+                            buff.multiplierPerSkillLevel;
+                    ratioBoost *= multiplier;
+                    flatBoost *= multiplier;
+                }
+
+                let strength = Math.abs(ratioBoost) + Math.abs(flatBoost);
+                if (strongest == null || strength > strongest) {
+                    strongest = strength;
+                }
+            }
+
+            trigger.expectedStrength = strongest;
+        }
     }
 }
 

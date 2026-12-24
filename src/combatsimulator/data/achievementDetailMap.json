@@ -22,7 +22,7 @@
         "name": "Hunter IV",
         "description": "Obtain 200 Bestiary points",
         "tierHrid": "/achievement_tiers/elite",
-        "sortIndex": 57,
+        "sortIndex": 58,
         "steamAchievementId": "ach_bestiary_points_200",
         "target": 200
     },
@@ -40,7 +40,7 @@
         "name": "Hunter V",
         "description": "Obtain 400 Bestiary points",
         "tierHrid": "/achievement_tiers/champion",
-        "sortIndex": 74,
+        "sortIndex": 79,
         "steamAchievementId": "ach_bestiary_points_400",
         "target": 400
     },
@@ -58,7 +58,7 @@
         "name": "Ultra Brewer",
         "description": "Brew an Ultra Magic Coffee",
         "tierHrid": "/achievement_tiers/elite",
-        "sortIndex": 49,
+        "sortIndex": 50,
         "steamAchievementId": "ach_brew_ultra_magic_coffee",
         "target": 1
     },
@@ -85,7 +85,7 @@
         "name": "Homeowner III",
         "description": "Build a level 6 room in your house",
         "tierHrid": "/achievement_tiers/elite",
-        "sortIndex": 59,
+        "sortIndex": 62,
         "steamAchievementId": "ach_build_room_level_6",
         "target": 1
     },
@@ -94,7 +94,7 @@
         "name": "Homeowner IV",
         "description": "Build a level 8 room in your house",
         "tierHrid": "/achievement_tiers/champion",
-        "sortIndex": 75,
+        "sortIndex": 82,
         "steamAchievementId": "ach_build_room_level_8",
         "target": 1
     },
@@ -121,8 +121,17 @@
         "name": "Chimerical Hunter",
         "description": "Clear the Chimerical Den dungeon",
         "tierHrid": "/achievement_tiers/elite",
-        "sortIndex": 54,
+        "sortIndex": 55,
         "steamAchievementId": "ach_clear_chimerical_den",
+        "target": 1
+    },
+    "/achievements/clear_constellation_temple": {
+        "hrid": "/achievements/clear_constellation_temple",
+        "name": "Stargazer",
+        "description": "Clear the Constellation Temple dungeon",
+        "tierHrid": "/achievement_tiers/champion",
+        "sortIndex": 76,
+        "steamAchievementId": "ach_clear_constellation_temple",
         "target": 1
     },
     "/achievements/clear_enchanted_fortress": {
@@ -130,7 +139,7 @@
         "name": "Fortress Conqueror",
         "description": "Clear the Enchanted Fortress dungeon",
         "tierHrid": "/achievement_tiers/champion",
-        "sortIndex": 70,
+        "sortIndex": 74,
         "steamAchievementId": "ach_clear_enchanted_fortress",
         "target": 1
     },
@@ -139,7 +148,7 @@
         "name": "Pirate's Bane",
         "description": "Clear the Pirate Cove dungeon",
         "tierHrid": "/achievement_tiers/champion",
-        "sortIndex": 71,
+        "sortIndex": 75,
         "steamAchievementId": "ach_clear_pirate_cove",
         "target": 1
     },
@@ -148,7 +157,7 @@
         "name": "Ringmaster",
         "description": "Clear the Sinister Circus dungeon",
         "tierHrid": "/achievement_tiers/elite",
-        "sortIndex": 55,
+        "sortIndex": 56,
         "steamAchievementId": "ach_clear_sinister_circus",
         "target": 1
     },
@@ -157,7 +166,7 @@
         "name": "Dungeon Elitist",
         "description": "Clear any T1 or higher dungeon 10 times",
         "tierHrid": "/achievement_tiers/champion",
-        "sortIndex": 72,
+        "sortIndex": 77,
         "steamAchievementId": "ach_clear_t1_dungeon_10_times",
         "target": 10
     },
@@ -211,7 +220,7 @@
         "name": "Collector IV",
         "description": "Obtain 1000 Collection points",
         "tierHrid": "/achievement_tiers/elite",
-        "sortIndex": 56,
+        "sortIndex": 57,
         "steamAchievementId": "ach_collection_points_1000",
         "target": 1000
     },
@@ -229,7 +238,7 @@
         "name": "Collector V",
         "description": "Obtain 2000 Collection points",
         "tierHrid": "/achievement_tiers/champion",
-        "sortIndex": 73,
+        "sortIndex": 78,
         "steamAchievementId": "ach_collection_points_2000",
         "target": 2000
     },
@@ -283,7 +292,7 @@
         "name": "Celestial Artisan",
         "description": "Make any Celestial Tool or Level 90 Skilling Outfit Top or Bottoms",
         "tierHrid": "/achievement_tiers/champion",
-        "sortIndex": 62,
+        "sortIndex": 65,
         "steamAchievementId": "ach_craft_celestial_tool_or_outfit",
         "target": 1
     },
@@ -292,7 +301,7 @@
         "name": "Dungeon Forger",
         "description": "Make any dungeon equipment from its components",
         "tierHrid": "/achievement_tiers/elite",
-        "sortIndex": 51,
+        "sortIndex": 52,
         "steamAchievementId": "ach_craft_dungeon_equipment",
         "target": 1
     },
@@ -310,7 +319,7 @@
         "name": "Master Charmer",
         "description": "Craft any Master charm",
         "tierHrid": "/achievement_tiers/champion",
-        "sortIndex": 64,
+        "sortIndex": 67,
         "steamAchievementId": "ach_craft_master_charm",
         "target": 1
     },
@@ -321,6 +330,15 @@
         "tierHrid": "/achievement_tiers/beginner",
         "sortIndex": 2,
         "steamAchievementId": "ach_craft_wooden_bow",
+        "target": 1
+    },
+    "/achievements/create_talisman": {
+        "hrid": "/achievements/create_talisman",
+        "name": "Talisman Novice",
+        "description": "Create a talisman",
+        "tierHrid": "/achievement_tiers/elite",
+        "sortIndex": 61,
+        "steamAchievementId": "ach_create_talisman",
         "target": 1
     },
     "/achievements/decompose_bamboo_gloves": {
@@ -346,7 +364,7 @@
         "name": "Crystal Breaker",
         "description": "Defeat Crystal Colossus by yourself",
         "tierHrid": "/achievement_tiers/elite",
-        "sortIndex": 52,
+        "sortIndex": 53,
         "steamAchievementId": "ach_defeat_crystal_colossus",
         "target": 1
     },
@@ -355,7 +373,7 @@
         "name": "Overlord's Doom",
         "description": "Defeat Demonic Overlord (T1) by yourself",
         "tierHrid": "/achievement_tiers/champion",
-        "sortIndex": 68,
+        "sortIndex": 71,
         "steamAchievementId": "ach_defeat_demonic_overlord_t1",
         "target": 1
     },
@@ -364,8 +382,17 @@
         "name": "Revenant Hunter",
         "description": "Defeat Dusk Revenant by yourself",
         "tierHrid": "/achievement_tiers/elite",
-        "sortIndex": 53,
+        "sortIndex": 54,
         "steamAchievementId": "ach_defeat_dusk_revenant",
+        "target": 1
+    },
+    "/achievements/defeat_elder_dragon": {
+        "hrid": "/achievements/defeat_elder_dragon",
+        "name": "Dragon Slayer",
+        "description": "Defeat Elder Dragon",
+        "tierHrid": "/achievement_tiers/champion",
+        "sortIndex": 73,
+        "steamAchievementId": "ach_defeat_elder_dragon",
         "target": 1
     },
     "/achievements/defeat_gobo_chieftain": {
@@ -436,7 +463,7 @@
         "name": "Golem Breaker",
         "description": "Defeat Stalactite Golem (T5) by yourself",
         "tierHrid": "/achievement_tiers/champion",
-        "sortIndex": 69,
+        "sortIndex": 72,
         "steamAchievementId": "ach_defeat_stalactite_golem_t5",
         "target": 1
     },
@@ -454,7 +481,7 @@
         "name": "Enhancer IV",
         "description": "Successfully enhance equipment with 80+ recommended level to +10",
         "tierHrid": "/achievement_tiers/elite",
-        "sortIndex": 50,
+        "sortIndex": 51,
         "steamAchievementId": "ach_enhance_level_80_to_10",
         "target": 1
     },
@@ -463,7 +490,7 @@
         "name": "Enhancer V",
         "description": "Successfully enhance equipment with 90+ recommended level to +10",
         "tierHrid": "/achievement_tiers/champion",
-        "sortIndex": 67,
+        "sortIndex": 70,
         "steamAchievementId": "ach_enhance_level_90_to_10",
         "target": 1
     },
@@ -494,13 +521,31 @@
         "steamAchievementId": "ach_enhance_to_6",
         "target": 1
     },
+    "/achievements/equip_belt": {
+        "hrid": "/achievements/equip_belt",
+        "name": "Buckle Up",
+        "description": "Equip any belt",
+        "tierHrid": "/achievement_tiers/elite",
+        "sortIndex": 60,
+        "steamAchievementId": "ach_equip_belt",
+        "target": 1
+    },
     "/achievements/equip_expert_task_badge": {
         "hrid": "/achievements/equip_expert_task_badge",
         "name": "Task Master",
         "description": "Equip an expert task badge",
         "tierHrid": "/achievement_tiers/elite",
-        "sortIndex": 58,
+        "sortIndex": 59,
         "steamAchievementId": "ach_equip_expert_task_badge",
+        "target": 1
+    },
+    "/achievements/equip_explorers_equipment": {
+        "hrid": "/achievements/equip_explorers_equipment",
+        "name": "Dressed To Explore",
+        "description": "Equip any Explorer's equipment (watch, hat, gloves, or boots)",
+        "tierHrid": "/achievement_tiers/champion",
+        "sortIndex": 80,
+        "steamAchievementId": "ach_equip_explorers_equipment",
         "target": 1
     },
     "/achievements/equip_ginkgo_weapon": {
@@ -510,6 +555,15 @@
         "tierHrid": "/achievement_tiers/adept",
         "sortIndex": 22,
         "steamAchievementId": "ach_equip_ginkgo_weapon",
+        "target": 1
+    },
+    "/achievements/gather_level_100_resource": {
+        "hrid": "/achievements/gather_level_100_resource",
+        "name": "Timeless Harvest",
+        "description": "Gather an Eternal Milk, Ancient Log, or Ethereal Fiber",
+        "tierHrid": "/achievement_tiers/elite",
+        "sortIndex": 49,
+        "steamAchievementId": "ach_gather_level_100_resource",
         "target": 1
     },
     "/achievements/gather_milk": {
@@ -544,7 +598,7 @@
         "name": "Labyrinth Explorer III",
         "description": "Reach floor 6 of the Labyrinth",
         "tierHrid": "/achievement_tiers/elite",
-        "sortIndex": 61,
+        "sortIndex": 64,
         "steamAchievementId": "ach_labyrinth_floor_6",
         "target": 1
     },
@@ -553,7 +607,7 @@
         "name": "Labyrinth Explorer IV",
         "description": "Reach floor 8 of the Labyrinth",
         "tierHrid": "/achievement_tiers/champion",
-        "sortIndex": 77,
+        "sortIndex": 84,
         "steamAchievementId": "ach_labyrinth_floor_8",
         "target": 1
     },
@@ -580,7 +634,7 @@
         "name": "Refiner",
         "description": "Refine any dungeon or labyrinth equipment",
         "tierHrid": "/achievement_tiers/champion",
-        "sortIndex": 66,
+        "sortIndex": 69,
         "steamAchievementId": "ach_refine_dungeon_equipment",
         "target": 1
     },
@@ -589,7 +643,7 @@
         "name": "Snack Pack Pro",
         "description": "Tailor a Gluttonous or Guzzling Pouch",
         "tierHrid": "/achievement_tiers/champion",
-        "sortIndex": 63,
+        "sortIndex": 66,
         "steamAchievementId": "ach_tailor_gluttonous_or_guzzling_pouch",
         "target": 1
     },
@@ -643,7 +697,7 @@
         "name": "Elite Adventurer",
         "description": "Get a total level of 1500",
         "tierHrid": "/achievement_tiers/elite",
-        "sortIndex": 60,
+        "sortIndex": 63,
         "steamAchievementId": "ach_total_level_1500",
         "target": 1500
     },
@@ -652,7 +706,7 @@
         "name": "Champion Adventurer",
         "description": "Get a Total level of 1800",
         "tierHrid": "/achievement_tiers/champion",
-        "sortIndex": 76,
+        "sortIndex": 83,
         "steamAchievementId": "ach_total_level_1800",
         "target": 1800
     },
@@ -679,8 +733,17 @@
         "name": "Philosopher",
         "description": "Gain a Philosopher's Stone from transmuting",
         "tierHrid": "/achievement_tiers/champion",
-        "sortIndex": 65,
+        "sortIndex": 68,
         "steamAchievementId": "ach_transmute_philosophers_stone",
+        "target": 1
+    },
+    "/achievements/upgrade_talisman_to_4_modifiers": {
+        "hrid": "/achievements/upgrade_talisman_to_4_modifiers",
+        "name": "Talisman Expert",
+        "description": "Upgrade a talisman to 4 modifiers",
+        "tierHrid": "/achievement_tiers/champion",
+        "sortIndex": 81,
+        "steamAchievementId": "ach_upgrade_talisman_to_4_modifiers",
         "target": 1
     },
     "/achievements/woodcut_arcane_tree": {

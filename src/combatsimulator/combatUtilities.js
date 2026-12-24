@@ -46,7 +46,7 @@ class CombatUtilities {
         }
     }
 
-    static processAttack(source, target, abilityEffect = null) {
+    static processAttack(source, target, abilityEffect = null, allowOverkill = true, isLastTarget = false) {
         let combatStyle = abilityEffect
             ? abilityEffect.combatStyleHrid
             : source.combatDetails.combatStats.combatStyleHrid;
@@ -82,11 +82,17 @@ class CombatUtilities {
                 sourceAutoAttackMaxDamage = source.combatDetails.magicMaxDamage;
                 targetEvasionRating = target.combatDetails.magicEvasionRating;
                 break;
+            case "/combat_styles/dragonbreath":
+                sourceAccuracyRating = 10 + source.combatDetails.attackLevel;
+                sourceAutoAttackMaxDamage = 10 + source.combatDetails.attackLevel;
+                targetEvasionRating = 10 + target.combatDetails.defenseLevel;
+                break;
             default:
                 throw new Error("Unknown combat style: " + combatStyle);
         }
 
         let sourceDamageMultiplier = 1;
+        let targetDamageMultiplier = 1;
         let sourceResistance = 0;
         let sourcePenetration = 0;
         let targetResistance = 0;
@@ -97,6 +103,7 @@ class CombatUtilities {
         switch (damageType) {
             case "/damage_types/physical":
                 sourceDamageMultiplier = 1 + source.combatDetails.combatStats.physicalAmplify;
+                targetDamageMultiplier = 1 + target.combatDetails.combatStats.physicalAmplify;
                 sourceResistance = source.combatDetails.totalArmor;
                 sourcePenetration = source.combatDetails.combatStats.armorPenetration;
                 targetResistance = target.combatDetails.totalArmor;
@@ -106,6 +113,7 @@ class CombatUtilities {
                 break;
             case "/damage_types/water":
                 sourceDamageMultiplier = 1 + source.combatDetails.combatStats.waterAmplify;
+                targetDamageMultiplier = 1 + target.combatDetails.combatStats.waterAmplify;
                 sourceResistance = source.combatDetails.totalWaterResistance;
                 sourcePenetration = source.combatDetails.combatStats.waterPenetration;
                 targetResistance = target.combatDetails.totalWaterResistance;
@@ -115,6 +123,7 @@ class CombatUtilities {
                 break;
             case "/damage_types/nature":
                 sourceDamageMultiplier = 1 + source.combatDetails.combatStats.natureAmplify;
+                targetDamageMultiplier = 1 + target.combatDetails.combatStats.natureAmplify;
                 sourceResistance = source.combatDetails.totalNatureResistance;
                 sourcePenetration = source.combatDetails.combatStats.naturePenetration;
                 targetResistance = target.combatDetails.totalNatureResistance;
@@ -124,12 +133,24 @@ class CombatUtilities {
                 break;
             case "/damage_types/fire":
                 sourceDamageMultiplier = 1 + source.combatDetails.combatStats.fireAmplify;
+                targetDamageMultiplier = 1 + target.combatDetails.combatStats.fireAmplify;
                 sourceResistance = source.combatDetails.totalFireResistance;
                 sourcePenetration = source.combatDetails.combatStats.firePenetration;
                 targetResistance = target.combatDetails.totalFireResistance;
                 targetThornPower = target.combatDetails.combatStats.elementalThorns;
                 targetPenetration = target.combatDetails.combatStats.firePenetration;
                 thornType = "elementalThorns";
+                break;
+            case "/damage_types/dragonbreath":
+                sourceDamageMultiplier = 1;
+                sourceResistance = source.combatDetails.totalOverallResistance;
+                sourcePenetration = 0;
+                targetResistance = target.combatDetails.totalOverallResistance;
+                let overallResistanceBuffBoost = target.getBuffBoost("/buff_types/dragonbreath_resistance");
+                targetResistance += overallResistanceBuffBoost.flatBoost;
+                targetThornPower = 0; 
+                targetPenetration = 0;
+                thornType = "";
                 break;
             default:
                 throw new Error("Unknown damage type: " + damageType);
@@ -145,7 +166,7 @@ class CombatUtilities {
             sourceAccuracyRating *= (1 + abilityEffect.bonusAccuracyRatio);
         }
 
-        if (source.isWeakened) {
+        if (combatStyle != "/combat_styles/dragonbreath" && source.isWeakened) {
             sourceAccuracyRating = sourceAccuracyRating - (source.weakenPercentage * sourceAccuracyRating);
         }
 
@@ -164,8 +185,19 @@ class CombatUtilities {
 
         let armorDamageRatioFlat = abilityEffect ? abilityEffect.armorDamageRatio * source.combatDetails.totalArmor : 0;
 
-        let sourceMinDamage = sourceDamageMultiplier * (1 + baseDamageFlat + armorDamageRatioFlat);
-        let sourceMaxDamage = sourceDamageMultiplier * (baseDamageRatio * sourceAutoAttackMaxDamage + baseDamageFlat + armorDamageRatioFlat);
+        let overallResistanceDamageRatioFlat = abilityEffect ? abilityEffect.overallResistanceDamageRatio * source.combatDetails.totalOverallResistance : 0;
+
+        // Consistency only applies to auto attacks: min = max(normal min, consistency * max)
+        let sourceMinDamage = sourceDamageMultiplier * (1 + baseDamageFlat + armorDamageRatioFlat + overallResistanceDamageRatioFlat);
+        let sourceMaxDamage = sourceDamageMultiplier * (baseDamageRatio * sourceAutoAttackMaxDamage + baseDamageFlat + armorDamageRatioFlat + overallResistanceDamageRatioFlat);
+
+        if (!abilityEffect && source.combatDetails.combatStats.consistency > 0) {
+            sourceMinDamage = Math.max(sourceMinDamage, sourceMaxDamage * source.combatDetails.combatStats.consistency);
+        }
+
+        if (combatStyle == "/combat_styles/dragonbreath") {
+            sourceMinDamage = sourceMaxDamage * 0.5;
+        }
 
         if (Math.random() < critChance) {
             sourceMaxDamage = sourceMaxDamage * (1 + bonusCritDamage);
@@ -174,24 +206,60 @@ class CombatUtilities {
         }
 
         let damageRoll = CombatUtilities.randomInt(sourceMinDamage, sourceMaxDamage);
-        damageRoll *= (1 + source.combatDetails.combatStats.taskDamage);
-        damageRoll *= (1 + target.combatDetails.combatStats.damageTaken);
+        // Task damage only applies against the current task monster
+        if (target.isTaskMonster) {
+            damageRoll *= (1 + source.combatDetails.combatStats.taskDamage);
+        }
+        damageRoll *= (1 + target.combatDetails.totalDamageTaken);
         if (!abilityEffect) {
             damageRoll += damageRoll * source.combatDetails.combatStats.autoAttackDamage;
-        } else {
+        } else if (!abilityEffect.ignoreAbilityDamage) {
             damageRoll *= (1 + source.combatDetails.combatStats.abilityDamage);
         }
 
+        if (source.combatDetails.combatStats.smite > 0) {
+            let smiteRatio = Math.min(1, target.combatDetails.maxHitpoints / 10000);
+            damageRoll *= (1 + source.combatDetails.combatStats.smite * smiteRatio);
+        }
+
+        if (source.combatDetails.combatStats.finisher > 0 && 
+            (target.combatDetails.currentHitpoints <= target.combatDetails.maxHitpoints * 0.5)
+        ) {
+            damageRoll *= (1 + source.combatDetails.combatStats.finisher);
+        }
+
+        if (source.combatDetails.combatStats.mayhem > 0 && !abilityEffect && isLastTarget) {
+            damageRoll *= (1 + 0.05);
+        }
+
         let damageDone = 0;
+        let overkillDamageDone = 0;
         let thornDamageDone = 0;
 
         let didHit = false;
         if (Math.random() < hitChance) {
             didHit = true;
+
+            // Stored overkill damage from previous hits is added to this hit
+            // (counts toward life steal and DoT). Abilities may only spend it on the first target of the cast.
+            if (allowOverkill && source.overkillPool > 0) {
+                overkillDamageDone = Math.min(Math.ceil(source.overkillPool), target.combatDetails.currentHitpoints);
+                if (overkillDamageDone > 0) {
+                    target.combatDetails.currentHitpoints -= overkillDamageDone;
+                }
+                source.overkillPool = 0;
+            }
+
             let penetratedTargetResistance = targetResistance;
 
-            if (sourcePenetration > 0 && targetResistance > 0) {
-                penetratedTargetResistance = targetResistance / (1 + sourcePenetration);
+            let totalPenetration = sourcePenetration + (isCrit ? source.combatDetails.combatStats.shatter : 0);
+
+            if (source.combatDetails.combatStats.pierce > 0 && !abilityEffect && isLastTarget) {
+                totalPenetration += 0.1;
+            }
+
+            if (totalPenetration > 0 && targetResistance > 0) {
+                penetratedTargetResistance = targetResistance / (1 + totalPenetration);
             }
 
             let targetDamageTakenRatio = 100 / (100 + penetratedTargetResistance);
@@ -202,13 +270,21 @@ class CombatUtilities {
             let mitigatedDamage = Math.ceil(targetDamageTakenRatio * damageRoll);
             damageDone = Math.min(mitigatedDamage, target.combatDetails.currentHitpoints);
             target.combatDetails.currentHitpoints -= damageDone;
+
+            if (source.combatDetails.combatStats.overkill > 0 && mitigatedDamage > damageDone) {
+                source.overkillPool += (mitigatedDamage - damageDone) * source.combatDetails.combatStats.overkill;
+            }
         }
 
-        if (targetThornPower > 0.0 && targetResistance > -99.0) {
-            let penetratedSourceResistance = sourceResistance
+        let targetCritChance = target.combatDetails.combatStats.criticalRate; // TODO ranged or not?
+        let targetCritDamage = target.combatDetails.combatStats.criticalDamage;
 
+        if (targetThornPower > 0.0 && targetResistance > -99.0) {
+            let thornsIsCrit = targetCritChance > Math.random();
+
+            let penetratedSourceResistance = sourceResistance;
             if (sourceResistance > 0) {
-                penetratedSourceResistance = sourceResistance / (1 + targetPenetration);
+                penetratedSourceResistance = sourceResistance / (1 + targetPenetration + (thornsIsCrit ? target.combatDetails.combatStats.shatter : 0));
             }
 
             let sourceDamageTakenRatio = 100.0 / (100 + penetratedSourceResistance);
@@ -216,15 +292,23 @@ class CombatUtilities {
                 sourceDamageTakenRatio = (100 - penetratedSourceResistance) / 100;
             }
 
-            let targetTaskDamageMultiplier = 1.0 + target.combatDetails.combatStats.taskDamage;
-            let sourceDamageTakenMultiplier = 1.0 + source.combatDetails.combatStats.damageTaken;
-            let targetDamageMultiplier = targetTaskDamageMultiplier * sourceDamageTakenMultiplier;
+            let targetTaskDamageMultiplier = source.isTaskMonster ? 1.0 + target.combatDetails.combatStats.taskDamage : 1.0;
+            let sourceDamageTakenMultiplier = 1.0 + source.combatDetails.totalDamageTaken;
+            let targetSmiteMultiplier = 1.0 + target.combatDetails.combatStats.smite * Math.min(1, source.combatDetails.maxHitpoints / 10000);
+            let targetDamageDoneMultiplier = targetTaskDamageMultiplier * sourceDamageTakenMultiplier * targetDamageMultiplier * targetSmiteMultiplier;
 
-            let thornsDamageRoll = CombatUtilities.randomInt(1,
-                targetDamageMultiplier
+            let thornsMinDamage = 1;
+            let thornsMaxDamage = targetDamageDoneMultiplier
                 * target.combatDetails.defensiveMaxDamage
                 * (1.0 + targetResistance / 100.0)
-                * targetThornPower);
+                * targetThornPower;
+
+            if (thornsIsCrit) {
+                thornsMaxDamage *= (1 + targetCritDamage);
+                thornsMinDamage = thornsMaxDamage;
+            }
+
+            let thornsDamageRoll = CombatUtilities.randomInt(thornsMinDamage, thornsMaxDamage);
 
             let mitigatedThornsDamage = Math.ceil(sourceDamageTakenRatio * thornsDamageRoll);
 
@@ -239,9 +323,11 @@ class CombatUtilities {
                 (Math.pow(target.combatDetails.smashAccuracyRating, 1.4) + Math.pow(source.combatDetails.smashEvasionRating, 1.4));
 
             if (retaliationHitChance > Math.random()) {
+                let retaliationIsCrit = targetCritChance > Math.random();
+
                 let sourceEffectiveArmor = source.combatDetails.totalArmor;
                 if (sourceEffectiveArmor > 0) {
-                    sourceEffectiveArmor = sourceEffectiveArmor / (1.0 + target.combatDetails.combatStats.armorPenetration);
+                    sourceEffectiveArmor = sourceEffectiveArmor / (1.0 + target.combatDetails.combatStats.armorPenetration + (retaliationIsCrit ? target.combatDetails.combatStats.shatter : 0));
                 }
 
                 let sourceDamageTakenRatio = 100.0 / (100.0 + sourceEffectiveArmor);
@@ -249,15 +335,22 @@ class CombatUtilities {
                     sourceDamageTakenRatio = (100.0 - sourceEffectiveArmor) / 100.0;
                 }
 
-                let targetTaskDamageMultiplier = 1.0 + target.combatDetails.combatStats.taskDamage;
-                let sourceDamageTakenMultiplier = 1.0 + source.combatDetails.combatStats.damageTaken;
-                let retaliationDamageMultiplier = targetTaskDamageMultiplier * sourceDamageTakenMultiplier;
+                let targetTaskDamageMultiplier = source.isTaskMonster ? 1.0 + target.combatDetails.combatStats.taskDamage : 1.0;
+                let sourceDamageTakenMultiplier = 1.0 + source.combatDetails.totalDamageTaken;
+                let targetPhysicalAmplify = 1.0 + target.combatDetails.combatStats.physicalAmplify;
+                let targetSmiteMultiplier = 1.0 + target.combatDetails.combatStats.smite * Math.min(1, source.combatDetails.maxHitpoints / 10000);
+                let retaliationDamageMultiplier = targetTaskDamageMultiplier * sourceDamageTakenMultiplier * targetPhysicalAmplify * targetSmiteMultiplier;
 
                 let premitigatedDamage = damageRoll;
                 premitigatedDamage = Math.min(premitigatedDamage, target.combatDetails.defensiveMaxDamage * 5);
 
                 let retaliationMinDamage = retaliationDamageMultiplier * target.combatDetails.combatStats.retaliation * premitigatedDamage;
                 let retaliationMaxDamage = retaliationDamageMultiplier * target.combatDetails.combatStats.retaliation * (target.combatDetails.defensiveMaxDamage + premitigatedDamage);
+
+                if (retaliationIsCrit) {
+                    retaliationMaxDamage *= (1 + targetCritDamage);
+                    retaliationMinDamage = retaliationMaxDamage;
+                }
 
                 let retaliationDamageRoll = CombatUtilities.randomInt(retaliationMinDamage, retaliationMaxDamage);
                 let mitigatedRetaliationDamage = Math.ceil(sourceDamageTakenRatio * retaliationDamageRoll);
@@ -268,7 +361,7 @@ class CombatUtilities {
 
         let lifeStealHeal = 0;
         if (!abilityEffect && didHit && source.combatDetails.combatStats.lifeSteal > 0) {
-            lifeStealHeal = source.addHitpoints(Math.floor(source.combatDetails.combatStats.lifeSteal * damageDone));
+            lifeStealHeal = source.addHitpoints(Math.floor(source.combatDetails.combatStats.lifeSteal * (damageDone + overkillDamageDone)));
         }
 
         let hpDrain = 0;
@@ -282,7 +375,7 @@ class CombatUtilities {
             manaLeechMana = source.addManapoints(Math.floor(source.combatDetails.combatStats.manaLeech * damageDone));
         }
 
-        return { damageDone, didHit, thornDamageDone, thornType, retaliationDamageDone, lifeStealHeal, hpDrain, manaLeechMana, isCrit};
+        return { damageDone, overkillDamageDone, didHit, thornDamageDone, thornType, retaliationDamageDone, lifeStealHeal, hpDrain, manaLeechMana, isCrit};
     }
 
     static processHeal(source, abilityEffect, target) {
@@ -319,7 +412,7 @@ class CombatUtilities {
         let minHeal = healingAmplify * (1 + baseHealFlat);
         let maxHeal = healingAmplify * (baseHealRatio * magicMaxDamage + baseHealFlat);
 
-        let heal = this.randomInt(minHeal, maxHeal);
+        let heal = maxHeal;
         let amountHealed = target.addHitpoints(heal);
         target.combatDetails.currentManapoints = target.combatDetails.maxManapoints;
         target.clearCCs();

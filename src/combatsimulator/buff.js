@@ -9,6 +9,8 @@ class Buff {
         this.duration = buff.duration;
         this.multiplierForSkillHrid = buff.multiplierForSkillHrid ?? "";
         this.multiplierPerSkillLevel = buff.multiplierPerSkillLevel ?? 0;
+        this.isPerDamageDealt = buff.isPerDamageDealt ?? false;
+        this.casterHrid = buff.casterHrid ?? "";
     }
 }
 

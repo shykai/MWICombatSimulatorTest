@@ -8,6 +8,10 @@ class AbilityCastEndEvent extends CombatEvent {
 
         this.source = source;
         this.ability = ability;
+
+        if (this.ability.isCharged) {
+            this.source.isCharged = true;
+        }
     }
 }
 
