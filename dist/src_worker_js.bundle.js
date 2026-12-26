@@ -4037,6 +4037,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var heap_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! heap-js */ "./node_modules/heap-js/dist/heap-js.es5.js");
+/* harmony import */ var _checkBuffExpirationEvent_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./checkBuffExpirationEvent.js */ "./src/combatsimulator/events/checkBuffExpirationEvent.js");
+
 
 
 class EventQueue {
@@ -4068,7 +4070,7 @@ class EventQueue {
     }
 
     clearEventsForUnit(unit) {
-        this.clearMatching((event) => event.source == unit || event.target == unit);
+        this.clearMatching((event) => (event.source == unit || event.target == unit) && event.type != _checkBuffExpirationEvent_js__WEBPACK_IMPORTED_MODULE_1__["default"].type);
     }
 
     clearEventsOfType(type) {

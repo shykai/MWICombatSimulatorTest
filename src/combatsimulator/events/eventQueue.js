@@ -1,4 +1,5 @@
 import Heap from "heap-js";
+import checkBuffExpirationEvent from "./checkBuffExpirationEvent.js";
 
 class EventQueue {
     constructor() {
@@ -29,7 +30,7 @@ class EventQueue {
     }
 
     clearEventsForUnit(unit) {
-        this.clearMatching((event) => event.source == unit || event.target == unit);
+        this.clearMatching((event) => (event.source == unit || event.target == unit) && event.type != checkBuffExpirationEvent.type);
     }
 
     clearEventsOfType(type) {
