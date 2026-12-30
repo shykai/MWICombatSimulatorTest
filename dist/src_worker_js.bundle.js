@@ -2330,6 +2330,11 @@ class CombatSimulator extends EventTarget {
             this.enemies[promotedIndex] = promotedMonster;
         }
 
+        if (!source.isPlayer) {
+            this.simResult.updateTimeSpentAlive(source.hrid, false, this.simulationTime);
+            this.simResult.updateTimeSpentAlive(promotedMonster.hrid, true, this.simulationTime);
+        }
+
         return promotedMonster;
     }
 
@@ -5050,6 +5055,9 @@ class SimResult {
                 this.timeSpentAlive.push({ name: name, timeSpentAlive: 0, spawnedAt: time, alive: true, count: 0 });
             }
         } else {
+            if (i === -1) {
+                return;
+            }
             const timeAlive = time - this.timeSpentAlive[i].spawnedAt;
             this.timeSpentAlive[i].alive = false;
             this.timeSpentAlive[i].timeSpentAlive += timeAlive;

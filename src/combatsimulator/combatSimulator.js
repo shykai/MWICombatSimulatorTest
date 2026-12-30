@@ -1933,6 +1933,11 @@ class CombatSimulator extends EventTarget {
             this.enemies[promotedIndex] = promotedMonster;
         }
 
+        if (!source.isPlayer) {
+            this.simResult.updateTimeSpentAlive(source.hrid, false, this.simulationTime);
+            this.simResult.updateTimeSpentAlive(promotedMonster.hrid, true, this.simulationTime);
+        }
+
         return promotedMonster;
     }
 
